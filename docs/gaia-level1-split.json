@@ -1,0 +1,11 @@
+{
+  "seed": "gaia-eval-v1",
+  "excluded": 20,
+  "selected": 20,
+  "selected_sha256": "22daa891bce78e16dfb658c5c7e8abe5c786900364abbfe3d3b781bc5758a0a1",
+  "reserved": 13,
+  "reserved_sha256": "1fa3bccaf4d880acd1b3eda0b4f2168a1a0de279698bbffed2f1f2d7181dd8c1",
+  "level": 1,
+  "revision": "682dd723ee1e1697e00360edccf2366dc8418dd9",
+  "regression_sha256": "65cbc88630baa803875415c1b0160a01e2449b291dd2ca5249799bb315adb836"
+}

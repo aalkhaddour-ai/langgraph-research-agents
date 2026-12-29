@@ -1,0 +1,162 @@
+<svg width="545pt" height="410pt"
+ viewBox="0.00 0.00 545.00 410.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 395.4)">
+<title>flow</title>
+<!-- question -->
+<g id="node&#45;question" class="node">
+<title>question</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M108.53,-381C108.53,-381 61.37,-381 61.37,-381 55.37,-381 49.37,-375 49.37,-369 49.37,-369 49.37,-357 49.37,-357 49.37,-351 55.37,-345 61.37,-345 61.37,-345 108.53,-345 108.53,-345 114.53,-345 120.53,-351 120.53,-357 120.53,-357 120.53,-369 120.53,-369 120.53,-375 114.53,-381 108.53,-381"/>
+<text xml:space="preserve" text-anchor="middle" x="84.95" y="-358.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">question</text>
+</g>
+<!-- planner -->
+<g id="node&#45;planner" class="node">
+<title>planner</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M105.91,-312C105.91,-312 64,-312 64,-312 58,-312 52,-306 52,-300 52,-300 52,-288 52,-288 52,-282 58,-276 64,-276 64,-276 105.91,-276 105.91,-276 111.91,-276 117.91,-282 117.91,-288 117.91,-288 117.91,-300 117.91,-300 117.91,-306 111.91,-312 105.91,-312"/>
+<text xml:space="preserve" text-anchor="middle" x="84.95" y="-289.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">planner</text>
+</g>
+<!-- question&#45;&gt;planner -->
+<g id="edge1" class="edge">
+<title>question&#45;&gt;planner</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M84.95,-344.75C84.95,-337.3 84.95,-328.44 84.95,-320.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="87.13,-320.44 84.95,-314.24 82.79,-320.44 87.13,-320.44"/>
+</g>
+<!-- director -->
+<g id="node&#45;director" class="node">
+<title>director</title>
+<path fill="#172f49" stroke="#172f49" d="M106.28,-243C106.28,-243 63.62,-243 63.62,-243 57.62,-243 51.62,-237 51.62,-231 51.62,-231 51.62,-219 51.62,-219 51.62,-213 57.62,-207 63.62,-207 63.62,-207 106.28,-207 106.28,-207 112.28,-207 118.28,-213 118.28,-219 118.28,-219 118.28,-231 118.28,-231 118.28,-237 112.28,-243 106.28,-243"/>
+<text xml:space="preserve" text-anchor="middle" x="84.95" y="-220.72" font-family="DejaVu Sans" font-size="12.00" fill="#ffffff">director</text>
+</g>
+<!-- planner&#45;&gt;director -->
+<g id="edge2" class="edge">
+<title>planner&#45;&gt;director</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M84.95,-275.75C84.95,-268.3 84.95,-259.44 84.95,-251.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="87.13,-251.44 84.95,-245.24 82.79,-251.44 87.13,-251.44"/>
+</g>
+<!-- code_writer -->
+<g id="node&#45;code_writer" class="node">
+<title>code_writer</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M357.16,-174C357.16,-174 292.75,-174 292.75,-174 286.75,-174 280.75,-168 280.75,-162 280.75,-162 280.75,-150 280.75,-150 280.75,-144 286.75,-138 292.75,-138 292.75,-138 357.16,-138 357.16,-138 363.16,-138 369.16,-144 369.16,-150 369.16,-150 369.16,-162 369.16,-162 369.16,-168 363.16,-174 357.16,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="324.95" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">code writer</text>
+</g>
+<!-- director&#45;&gt;code_writer -->
+<g id="edge3" class="edge">
+<title>director&#45;&gt;code_writer</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M118.54,-215.55C156.07,-205.98 218.59,-189.68 271.95,-174 272.3,-173.9 272.65,-173.8 273,-173.69"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="273.42,-175.83 278.73,-171.97 272.17,-171.68 273.42,-175.83"/>
+</g>
+<!-- tool_executor -->
+<g id="node&#45;tool_executor" class="node">
+<title>tool_executor</title>
+<path fill="#dbf4ea" stroke="#74bfa8" d="M251.78,-174C251.78,-174 176.12,-174 176.12,-174 170.12,-174 164.12,-168 164.12,-162 164.12,-162 164.12,-150 164.12,-150 164.12,-144 170.12,-138 176.12,-138 176.12,-138 251.78,-138 251.78,-138 257.78,-138 263.78,-144 263.78,-150 263.78,-150 263.78,-162 263.78,-162 263.78,-168 257.78,-174 251.78,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="213.95" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#095847">tool executor</text>
+</g>
+<!-- director&#45;&gt;tool_executor -->
+<g id="edge7" class="edge">
+<title>director&#45;&gt;tool_executor</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M118.51,-206.57C135.38,-197.81 155.96,-187.12 173.68,-177.92"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="174.45,-179.96 178.95,-175.18 172.45,-176.11 174.45,-179.96"/>
+</g>
+<!-- answer_evaluator -->
+<g id="node&#45;answer_evaluator" class="node">
+<title>answer_evaluator</title>
+<path fill="#fdf1da" stroke="#e7b565" d="M135.16,-174C135.16,-174 34.75,-174 34.75,-174 28.75,-174 22.75,-168 22.75,-162 22.75,-162 22.75,-150 22.75,-150 22.75,-144 28.75,-138 34.75,-138 34.75,-138 135.16,-138 135.16,-138 141.16,-138 147.16,-144 147.16,-150 147.16,-150 147.16,-162 147.16,-162 147.16,-168 141.16,-174 135.16,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="84.95" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#79400c">answer evaluator</text>
+</g>
+<!-- director&#45;&gt;answer_evaluator -->
+<g id="edge10" class="edge">
+<title>director&#45;&gt;answer_evaluator</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M79.3,-206.75C78.58,-199.3 78.4,-190.44 78.75,-182.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="80.91,-182.57 79.16,-176.24 76.58,-182.28 80.91,-182.57"/>
+</g>
+<!-- answer_assembler -->
+<g id="node&#45;answer_assembler" class="node">
+<title>answer_assembler</title>
+<path fill="#fdf1da" stroke="#e7b565" d="M503.78,-174C503.78,-174 398.12,-174 398.12,-174 392.12,-174 386.12,-168 386.12,-162 386.12,-162 386.12,-150 386.12,-150 386.12,-144 392.12,-138 398.12,-138 398.12,-138 503.78,-138 503.78,-138 509.78,-138 515.78,-144 515.78,-150 515.78,-150 515.78,-162 515.78,-162 515.78,-168 509.78,-174 503.78,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="450.95" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#79400c">answer assembler</text>
+</g>
+<!-- director&#45;&gt;answer_assembler -->
+<g id="edge12" class="edge">
+<title>director&#45;&gt;answer_assembler</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M118.47,-218.95C171.65,-210.79 278.75,-193.76 377.99,-173.95"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="378.29,-176.1 383.95,-172.75 377.44,-171.84 378.29,-176.1"/>
+</g>
+<!-- python_runner -->
+<g id="node&#45;python_runner" class="node">
+<title>python_runner</title>
+<path fill="#dbf4ea" stroke="#74bfa8" d="M293.78,-105C293.78,-105 212.12,-105 212.12,-105 206.12,-105 200.12,-99 200.12,-93 200.12,-93 200.12,-81 200.12,-81 200.12,-75 206.12,-69 212.12,-69 212.12,-69 293.78,-69 293.78,-69 299.78,-69 305.78,-75 305.78,-81 305.78,-81 305.78,-93 305.78,-93 305.78,-99 299.78,-105 293.78,-105"/>
+<text xml:space="preserve" text-anchor="middle" x="252.95" y="-82.72" font-family="DejaVu Sans" font-size="12.00" fill="#095847">python runner</text>
+</g>
+<!-- code_writer&#45;&gt;python_runner -->
+<g id="edge4" class="edge">
+<title>code_writer&#45;&gt;python_runner</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M306.41,-137.75C297.58,-129.53 286.9,-119.58 277.41,-110.76"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="279.03,-109.3 273.01,-106.67 276.07,-112.48 279.03,-109.3"/>
+</g>
+<!-- program_reviewer -->
+<g id="node&#45;program_reviewer" class="node">
+<title>program_reviewer</title>
+<path fill="#fdf1da" stroke="#e7b565" d="M159.66,-36C159.66,-36 56.25,-36 56.25,-36 50.25,-36 44.25,-30 44.25,-24 44.25,-24 44.25,-12 44.25,-12 44.25,-6 50.25,0 56.25,0 56.25,0 159.66,0 159.66,0 165.66,0 171.66,-6 171.66,-12 171.66,-12 171.66,-24 171.66,-24 171.66,-30 165.66,-36 159.66,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="107.95" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#79400c">program reviewer</text>
+</g>
+<!-- python_runner&#45;&gt;program_reviewer -->
+<g id="edge5" class="edge">
+<title>python_runner&#45;&gt;program_reviewer</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M215.24,-68.57C196.18,-59.77 172.92,-49.02 152.94,-39.78"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="153.92,-37.85 147.39,-37.22 152.1,-41.79 153.92,-37.85"/>
+</g>
+<!-- program_reviewer&#45;&gt;director -->
+<g id="edge6" class="edge">
+<title>program_reviewer&#45;&gt;director</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M57.47,-36.33C41.94,-44.03 26.24,-54.68 15.95,-69 -2.2,-94.29 6.63,-106.99 3.95,-138 2.58,-153.94 -3.84,-160.03 3.95,-174 12.75,-189.77 28.8,-201.19 44.3,-209.09"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="43.19,-210.97 49.72,-211.7 45.07,-207.06 43.19,-210.97"/>
+</g>
+<!-- working_memory -->
+<g id="node&#45;working_memory" class="node">
+<title>working_memory</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M135.03,-105C135.03,-105 36.87,-105 36.87,-105 30.87,-105 24.87,-99 24.87,-93 24.87,-93 24.87,-81 24.87,-81 24.87,-75 30.87,-69 36.87,-69 36.87,-69 135.03,-69 135.03,-69 141.03,-69 147.03,-75 147.03,-81 147.03,-81 147.03,-93 147.03,-93 147.03,-99 141.03,-105 135.03,-105"/>
+<text xml:space="preserve" text-anchor="middle" x="85.95" y="-82.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">working memory</text>
+</g>
+<!-- tool_executor&#45;&gt;working_memory -->
+<g id="edge8" class="edge">
+<title>tool_executor&#45;&gt;working_memory</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M180.66,-137.57C163.92,-128.81 143.5,-118.12 125.92,-108.92"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="127.19,-107.14 120.69,-106.18 125.18,-110.98 127.19,-107.14"/>
+</g>
+<!-- working_memory&#45;&gt;director -->
+<g id="edge9" class="edge">
+<title>working_memory&#45;&gt;director</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M47.33,-105.35C34.29,-113.3 21.22,-124.11 13.95,-138 6.54,-152.18 6.59,-159.8 13.95,-174 20.69,-186.98 32.52,-197.31 44.62,-205.13"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="43.36,-206.9 49.78,-208.27 45.61,-203.19 43.36,-206.9"/>
+</g>
+<!-- answer_evaluator&#45;&gt;director -->
+<g id="edge11" class="edge">
+<title>answer_evaluator&#45;&gt;director</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M90.63,-174.43C91.33,-181.89 91.51,-190.76 91.15,-198.91"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="88.99,-198.6 90.73,-204.93 93.32,-198.9 88.99,-198.6"/>
+</g>
+<!-- formatter -->
+<g id="node&#45;formatter" class="node">
+<title>formatter</title>
+<path fill="#fdf1da" stroke="#e7b565" d="M477.91,-105C477.91,-105 424,-105 424,-105 418,-105 412,-99 412,-93 412,-93 412,-81 412,-81 412,-75 418,-69 424,-69 424,-69 477.91,-69 477.91,-69 483.91,-69 489.91,-75 489.91,-81 489.91,-81 489.91,-93 489.91,-93 489.91,-99 483.91,-105 477.91,-105"/>
+<text xml:space="preserve" text-anchor="middle" x="450.95" y="-82.72" font-family="DejaVu Sans" font-size="12.00" fill="#79400c">formatter</text>
+</g>
+<!-- answer_assembler&#45;&gt;formatter -->
+<g id="edge13" class="edge">
+<title>answer_assembler&#45;&gt;formatter</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M450.95,-137.75C450.95,-130.3 450.95,-121.44 450.95,-113.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="453.13,-113.44 450.95,-107.24 448.79,-113.44 453.13,-113.44"/>
+</g>
+<!-- answer -->
+<g id="node&#45;answer" class="node">
+<title>answer</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M470.78,-36C470.78,-36 431.12,-36 431.12,-36 425.12,-36 419.12,-30 419.12,-24 419.12,-24 419.12,-12 419.12,-12 419.12,-6 425.12,0 431.12,0 431.12,0 470.78,0 470.78,0 476.78,0 482.78,-6 482.78,-12 482.78,-12 482.78,-24 482.78,-24 482.78,-30 476.78,-36 470.78,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="450.95" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">answer</text>
+</g>
+<!-- formatter&#45;&gt;answer -->
+<g id="edge14" class="edge">
+<title>formatter&#45;&gt;answer</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M450.95,-68.75C450.95,-61.3 450.95,-52.44 450.95,-44.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="453.13,-44.44 450.95,-38.24 448.79,-44.44 453.13,-44.44"/>
+</g>
+</g>
+</svg>

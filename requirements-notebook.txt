@@ -1,0 +1,8 @@
+# Local notebook environment. The hosted app does not need Jupyter.
+# Run the install from the project root. The package reads requirements.txt.
+-e .
+ipykernel>=6.29,<8
+jupyterlab>=4,<5
+# The offline notebook test executes a copy of the lesson in a clean kernel.
+nbclient>=0.10,<1
+nbformat>=5.9,<6

@@ -1,0 +1,5 @@
+{
+  "course": {"run": "final-low-7a0803f/course", "size": 20, "reference": "course community", "use": "regression"},
+  "development": {"run": "dev-low-13b71e8", "size": 20, "reference": "GAIA validation", "use": "development"},
+  "holdout": {"run": "final-low-7a0803f/reserved", "size": 13, "reference": "GAIA validation", "use": "consumed"}
+}

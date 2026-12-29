@@ -1,0 +1,126 @@
+<svg width="272pt" height="479pt"
+ viewBox="0.00 0.00 272.00 479.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 464.4)">
+<title>flow</title>
+<!-- failure -->
+<g id="node&#45;failure" class="node">
+<title>failure</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M171.66,-450C171.66,-450 138,-450 138,-450 132,-450 126,-444 126,-438 126,-438 126,-426 126,-426 126,-420 132,-414 138,-414 138,-414 171.66,-414 171.66,-414 177.66,-414 183.66,-420 183.66,-426 183.66,-426 183.66,-438 183.66,-438 183.66,-444 177.66,-450 171.66,-450"/>
+<text xml:space="preserve" text-anchor="middle" x="154.83" y="-427.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">failure</text>
+</g>
+<!-- classify -->
+<g id="node&#45;classify" class="node">
+<title>classify</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M174.28,-381C174.28,-381 135.38,-381 135.38,-381 129.38,-381 123.37,-375 123.37,-369 123.37,-369 123.37,-357 123.37,-357 123.37,-351 129.38,-345 135.38,-345 135.38,-345 174.28,-345 174.28,-345 180.28,-345 186.28,-351 186.28,-357 186.28,-357 186.28,-369 186.28,-369 186.28,-375 180.28,-381 174.28,-381"/>
+<text xml:space="preserve" text-anchor="middle" x="154.83" y="-358.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">classify</text>
+</g>
+<!-- failure&#45;&gt;classify -->
+<g id="edge1" class="edge">
+<title>failure&#45;&gt;classify</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M154.83,-413.75C154.83,-406.3 154.83,-397.44 154.83,-389.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="157,-389.44 154.83,-383.24 152.66,-389.44 157,-389.44"/>
+</g>
+<!-- transient -->
+<g id="node&#45;transient" class="node">
+<title>transient</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M109.53,-312C109.53,-312 60.12,-312 60.12,-312 54.12,-312 48.12,-306 48.12,-300 48.12,-300 48.12,-288 48.12,-288 48.12,-282 54.12,-276 60.12,-276 60.12,-276 109.53,-276 109.53,-276 115.53,-276 121.53,-282 121.53,-288 121.53,-288 121.53,-300 121.53,-300 121.53,-306 115.53,-312 109.53,-312"/>
+<text xml:space="preserve" text-anchor="middle" x="84.83" y="-289.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">transient</text>
+</g>
+<!-- classify&#45;&gt;transient -->
+<g id="edge2" class="edge">
+<title>classify&#45;&gt;transient</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M136.8,-344.75C128.22,-336.53 117.83,-326.58 108.61,-317.76"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="110.33,-316.4 104.35,-313.68 107.33,-319.54 110.33,-316.4"/>
+</g>
+<!-- blocked -->
+<g id="node&#45;blocked" class="node">
+<title>blocked</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M183.16,-174C183.16,-174 140.5,-174 140.5,-174 134.5,-174 128.5,-168 128.5,-162 128.5,-162 128.5,-150 128.5,-150 128.5,-144 134.5,-138 140.5,-138 140.5,-138 183.16,-138 183.16,-138 189.16,-138 195.16,-144 195.16,-150 195.16,-150 195.16,-162 195.16,-162 195.16,-168 189.16,-174 183.16,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="161.83" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">blocked</text>
+</g>
+<!-- classify&#45;&gt;blocked -->
+<g id="edge6" class="edge">
+<title>classify&#45;&gt;blocked</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M155.43,-344.52C156.67,-308.21 159.53,-224.5 160.97,-182.29"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="163.13,-182.52 161.17,-176.25 158.79,-182.37 163.13,-182.52"/>
+</g>
+<!-- quota -->
+<g id="node&#45;quota" class="node">
+<title>quota</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M225.16,-312C225.16,-312 194.5,-312 194.5,-312 188.5,-312 182.5,-306 182.5,-300 182.5,-300 182.5,-288 182.5,-288 182.5,-282 188.5,-276 194.5,-276 194.5,-276 225.16,-276 225.16,-276 231.16,-276 237.16,-282 237.16,-288 237.16,-288 237.16,-300 237.16,-300 237.16,-306 231.16,-312 225.16,-312"/>
+<text xml:space="preserve" text-anchor="middle" x="209.83" y="-289.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">quota</text>
+</g>
+<!-- classify&#45;&gt;quota -->
+<g id="edge8" class="edge">
+<title>classify&#45;&gt;quota</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M168.99,-344.75C175.55,-336.76 183.44,-327.15 190.53,-318.51"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="192.11,-320 194.37,-313.83 188.76,-317.25 192.11,-320"/>
+</g>
+<!-- bounded_retry -->
+<g id="node&#45;bounded_retry" class="node">
+<title>bounded_retry</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M110.28,-243C110.28,-243 29.38,-243 29.38,-243 23.38,-243 17.37,-237 17.37,-231 17.37,-231 17.37,-219 17.37,-219 17.37,-213 23.37,-207 29.37,-207 29.37,-207 110.28,-207 110.28,-207 116.28,-207 122.28,-213 122.28,-219 122.28,-219 122.28,-231 122.28,-231 122.28,-237 116.28,-243 110.28,-243"/>
+<text xml:space="preserve" text-anchor="middle" x="69.83" y="-220.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">bounded retry</text>
+</g>
+<!-- transient&#45;&gt;bounded_retry -->
+<g id="edge3" class="edge">
+<title>transient&#45;&gt;bounded_retry</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M80.97,-275.75C79.28,-268.22 77.28,-259.26 75.43,-251.03"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="77.6,-250.78 74.13,-245.2 73.37,-251.73 77.6,-250.78"/>
+</g>
+<!-- workflow_event -->
+<g id="node&#45;workflow_event" class="node">
+<title>workflow_event</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M99.66,-174C99.66,-174 12,-174 12,-174 6,-174 0,-168 0,-162 0,-162 0,-150 0,-150 0,-144 6,-138 12,-138 12,-138 99.66,-138 99.66,-138 105.66,-138 111.66,-144 111.66,-150 111.66,-150 111.66,-162 111.66,-162 111.66,-168 105.66,-174 99.66,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="55.83" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">workflow event</text>
+</g>
+<!-- bounded_retry&#45;&gt;workflow_event -->
+<g id="edge4" class="edge">
+<title>bounded_retry&#45;&gt;workflow_event</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M66.22,-206.75C64.65,-199.22 62.78,-190.26 61.06,-182.03"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="63.24,-181.83 59.84,-176.21 58.99,-182.72 63.24,-181.83"/>
+</g>
+<!-- director -->
+<g id="node&#45;director" class="node">
+<title>director</title>
+<path fill="#172f49" stroke="#172f49" d="M130.16,-105C130.16,-105 87.5,-105 87.5,-105 81.5,-105 75.5,-99 75.5,-93 75.5,-93 75.5,-81 75.5,-81 75.5,-75 81.5,-69 87.5,-69 87.5,-69 130.16,-69 130.16,-69 136.16,-69 142.16,-75 142.16,-81 142.16,-81 142.16,-93 142.16,-93 142.16,-99 136.16,-105 130.16,-105"/>
+<text xml:space="preserve" text-anchor="middle" x="108.83" y="-82.72" font-family="DejaVu Sans" font-size="12.00" fill="#ffffff">director</text>
+</g>
+<!-- workflow_event&#45;&gt;director -->
+<g id="edge5" class="edge">
+<title>workflow_event&#45;&gt;director</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M69.48,-137.75C75.8,-129.76 83.4,-120.15 90.23,-111.51"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="91.77,-113.06 93.92,-106.85 88.37,-110.37 91.77,-113.06"/>
+</g>
+<!-- change_strategy -->
+<g id="node&#45;change_strategy" class="node">
+<title>change_strategy</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M155.66,-36C155.66,-36 62,-36 62,-36 56,-36 50,-30 50,-24 50,-24 50,-12 50,-12 50,-6 56,0 62,0 62,0 155.66,0 155.66,0 161.66,0 167.66,-6 167.66,-12 167.66,-12 167.66,-24 167.66,-24 167.66,-30 161.66,-36 155.66,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="108.83" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">change strategy</text>
+</g>
+<!-- director&#45;&gt;change_strategy -->
+<g id="edge10" class="edge">
+<title>director&#45;&gt;change_strategy</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M108.83,-68.75C108.83,-61.3 108.83,-52.44 108.83,-44.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="111,-44.44 108.83,-38.24 106.66,-44.44 111,-44.44"/>
+</g>
+<!-- blocked&#45;&gt;director -->
+<g id="edge7" class="edge">
+<title>blocked&#45;&gt;director</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M148.18,-137.75C141.86,-129.76 134.26,-120.15 127.43,-111.51"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="129.29,-110.37 123.74,-106.85 125.89,-113.06 129.29,-110.37"/>
+</g>
+<!-- outage -->
+<g id="node&#45;outage" class="node">
+<title>outage</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M230.91,-243C230.91,-243 192.75,-243 192.75,-243 186.75,-243 180.75,-237 180.75,-231 180.75,-231 180.75,-219 180.75,-219 180.75,-213 186.75,-207 192.75,-207 192.75,-207 230.91,-207 230.91,-207 236.91,-207 242.91,-213 242.91,-219 242.91,-219 242.91,-231 242.91,-231 242.91,-237 236.91,-243 230.91,-243"/>
+<text xml:space="preserve" text-anchor="middle" x="211.83" y="-220.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">outage</text>
+</g>
+<!-- quota&#45;&gt;outage -->
+<g id="edge9" class="edge">
+<title>quota&#45;&gt;outage</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M210.35,-275.75C210.57,-268.3 210.83,-259.44 211.08,-251.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="213.24,-251.51 211.26,-245.24 208.9,-251.38 213.24,-251.51"/>
+</g>
+</g>
+</svg>

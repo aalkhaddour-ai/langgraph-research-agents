@@ -1,0 +1,34 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	planner(planner)
+	director(director)
+	tool_executor(tool_executor)
+	delegated_researcher(delegated_researcher)
+	code_delegate(code_delegate)
+	answer_assembler(answer_assembler)
+	formatter(formatter)
+	answer_evaluator(answer_evaluator)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> planner;
+	answer_assembler --> formatter;
+	answer_evaluator --> director;
+	code_delegate --> director;
+	delegated_researcher --> director;
+	director -.-> answer_assembler;
+	director -.-> answer_evaluator;
+	director -.-> code_delegate;
+	director -.-> delegated_researcher;
+	director -.-> planner;
+	director -.-> tool_executor;
+	planner --> director;
+	tool_executor --> director;
+	formatter --> __end__;
+	director -.-> director;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

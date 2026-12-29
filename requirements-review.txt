@@ -1,0 +1,7 @@
+# Reproduce the offline notebook, release tests and local HTML viewer.
+# System packages for rendering and transfer are Graphviz and GnuPG.
+-r requirements-notebook.txt
+-r requirements-evaluation.txt
+mistune>=3.0,<4
+markdown-it-py>=3,<5
+Pygments>=2.15,<3

@@ -1,0 +1,21 @@
+# Agent and course runner (also used by the Hugging Face Space).
+beautifulsoup4>=4.12,<5
+# Bundled vocabularies keep the first request offline, even in a fresh kernel.
+bpe-openai==0.1.4
+defusedxml>=0.7.1,<1
+gradio[oauth]==6.34.0
+httpx>=0.27,<1
+langchain-core>=1.0,<2
+langchain-openai>=1.0,<2
+langgraph>=1.0,<2
+openai>=2.0,<3
+openpyxl>=3.1.5,<4
+pillow>=10,<14
+pydantic>=2.10,<3
+pypdf>=6.21.4,<7
+python-dotenv>=1.0,<2
+requests>=2.32,<3
+tiktoken>=0.12,<1
+urllib3>=2.2,<3
+# The default extra selects the matching local EJS scripts for this yt-dlp release.
+yt-dlp[default]>=2026.1.1

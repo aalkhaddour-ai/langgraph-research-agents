@@ -1,0 +1,23 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	director(director)
+	code_writer(code_writer)
+	python_runner(python_runner)
+	program_reviewer(program_reviewer)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> code_writer;
+	code_writer --> director;
+	director -. &nbsp;return&nbsp; .-> __end__;
+	director -.-> code_writer;
+	director -.-> program_reviewer;
+	director -.-> python_runner;
+	program_reviewer --> director;
+	python_runner --> director;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

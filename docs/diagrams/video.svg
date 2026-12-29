@@ -1,0 +1,168 @@
+<svg width="418pt" height="686pt"
+ viewBox="0.00 0.00 418.00 686.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 671.4)">
+<title>flow</title>
+<!-- media -->
+<g id="node&#45;media" class="node">
+<title>media</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M245.28,-657C245.28,-657 211.62,-657 211.62,-657 205.62,-657 199.62,-651 199.62,-645 199.62,-645 199.62,-633 199.62,-633 199.62,-627 205.62,-621 211.62,-621 211.62,-621 245.28,-621 245.28,-621 251.28,-621 257.28,-627 257.28,-633 257.28,-633 257.28,-645 257.28,-645 257.28,-651 251.28,-657 245.28,-657"/>
+<text xml:space="preserve" text-anchor="middle" x="228.45" y="-634.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">media</text>
+</g>
+<!-- local_scan -->
+<g id="node&#45;local_scan" class="node">
+<title>local_scan</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M256.16,-588C256.16,-588 200.75,-588 200.75,-588 194.75,-588 188.75,-582 188.75,-576 188.75,-576 188.75,-564 188.75,-564 188.75,-558 194.75,-552 200.75,-552 200.75,-552 256.16,-552 256.16,-552 262.16,-552 268.16,-558 268.16,-564 268.16,-564 268.16,-576 268.16,-576 268.16,-582 262.16,-588 256.16,-588"/>
+<text xml:space="preserve" text-anchor="middle" x="228.45" y="-565.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">local scan</text>
+</g>
+<!-- media&#45;&gt;local_scan -->
+<g id="edge1" class="edge">
+<title>media&#45;&gt;local_scan</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M228.45,-620.75C228.45,-613.3 228.45,-604.44 228.45,-596.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="230.63,-596.44 228.46,-590.24 226.29,-596.44 230.63,-596.44"/>
+</g>
+<!-- sample -->
+<g id="node&#45;sample" class="node">
+<title>sample</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M248.28,-519C248.28,-519 208.62,-519 208.62,-519 202.62,-519 196.62,-513 196.62,-507 196.62,-507 196.62,-495 196.62,-495 196.62,-489 202.62,-483 208.62,-483 208.62,-483 248.28,-483 248.28,-483 254.28,-483 260.28,-489 260.28,-495 260.28,-495 260.28,-507 260.28,-507 260.28,-513 254.28,-519 248.28,-519"/>
+<text xml:space="preserve" text-anchor="middle" x="228.45" y="-496.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">sample</text>
+</g>
+<!-- local_scan&#45;&gt;sample -->
+<g id="edge2" class="edge">
+<title>local_scan&#45;&gt;sample</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M228.45,-551.75C228.45,-544.3 228.45,-535.44 228.45,-527.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="230.63,-527.44 228.46,-521.24 226.29,-527.44 230.63,-527.44"/>
+</g>
+<!-- batched_vision -->
+<g id="node&#45;batched_vision" class="node">
+<title>batched_vision</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M230.66,-450C230.66,-450 148.25,-450 148.25,-450 142.25,-450 136.25,-444 136.25,-438 136.25,-438 136.25,-426 136.25,-426 136.25,-420 142.25,-414 148.25,-414 148.25,-414 230.66,-414 230.66,-414 236.66,-414 242.66,-420 242.66,-426 242.66,-426 242.66,-438 242.66,-438 242.66,-444 236.66,-450 230.66,-450"/>
+<text xml:space="preserve" text-anchor="middle" x="189.45" y="-427.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">batched vision</text>
+</g>
+<!-- sample&#45;&gt;batched_vision -->
+<g id="edge3" class="edge">
+<title>sample&#45;&gt;batched_vision</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M218.41,-482.75C213.9,-474.99 208.49,-465.7 203.58,-457.27"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="205.51,-456.26 200.51,-452 201.76,-458.45 205.51,-456.26"/>
+</g>
+<!-- per_frame_rows -->
+<g id="node&#45;per_frame_rows" class="node">
+<title>per_frame_rows</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M156.66,-381C156.66,-381 68.25,-381 68.25,-381 62.25,-381 56.25,-375 56.25,-369 56.25,-369 56.25,-357 56.25,-357 56.25,-351 62.25,-345 68.25,-345 68.25,-345 156.66,-345 156.66,-345 162.66,-345 168.66,-351 168.66,-357 168.66,-357 168.66,-369 168.66,-369 168.66,-375 162.66,-381 156.66,-381"/>
+<text xml:space="preserve" text-anchor="middle" x="112.45" y="-358.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">per frame rows</text>
+</g>
+<!-- batched_vision&#45;&gt;per_frame_rows -->
+<g id="edge4" class="edge">
+<title>batched_vision&#45;&gt;per_frame_rows</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M169.63,-413.75C160.09,-405.45 148.54,-395.4 138.32,-386.51"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="139.96,-385.05 133.86,-382.62 137.11,-388.33 139.96,-385.05"/>
+</g>
+<!-- align_labels -->
+<g id="node&#45;align_labels" class="node">
+<title>align_labels</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M74.91,-312C74.91,-312 12,-312 12,-312 6,-312 0,-306 0,-300 0,-300 0,-288 0,-288 0,-282 6,-276 12,-276 12,-276 74.91,-276 74.91,-276 80.91,-276 86.91,-282 86.91,-288 86.91,-288 86.91,-300 86.91,-300 86.91,-306 80.91,-312 74.91,-312"/>
+<text xml:space="preserve" text-anchor="middle" x="43.45" y="-289.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">align labels</text>
+</g>
+<!-- per_frame_rows&#45;&gt;align_labels -->
+<g id="edge5" class="edge">
+<title>per_frame_rows&#45;&gt;align_labels</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M94.69,-344.75C86.3,-336.6 76.18,-326.77 67.15,-318.01"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="68.67,-316.46 62.71,-313.69 65.64,-319.57 68.67,-316.46"/>
+</g>
+<!-- report -->
+<g id="node&#45;report" class="node">
+<title>report</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M192.91,-174C192.91,-174 160,-174 160,-174 154,-174 148,-168 148,-162 148,-162 148,-150 148,-150 148,-144 154,-138 160,-138 160,-138 192.91,-138 192.91,-138 198.91,-138 204.91,-144 204.91,-150 204.91,-150 204.91,-162 204.91,-162 204.91,-168 198.91,-174 192.91,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="176.45" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">report</text>
+</g>
+<!-- per_frame_rows&#45;&gt;report -->
+<g id="edge8" class="edge">
+<title>per_frame_rows&#45;&gt;report</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M110.91,-344.78C108.97,-315.15 108.15,-253.22 129.45,-207 134.15,-196.8 141.76,-187.34 149.5,-179.45"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="150.62,-181.39 153.55,-175.51 147.59,-178.28 150.62,-181.39"/>
+</g>
+<!-- calculation -->
+<g id="node&#45;calculation" class="node">
+<title>calculation</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M74.78,-243C74.78,-243 14.12,-243 14.12,-243 8.12,-243 2.12,-237 2.12,-231 2.12,-231 2.12,-219 2.12,-219 2.12,-213 8.12,-207 14.12,-207 14.12,-207 74.78,-207 74.78,-207 80.78,-207 86.78,-213 86.78,-219 86.78,-219 86.78,-231 86.78,-231 86.78,-237 80.78,-243 74.78,-243"/>
+<text xml:space="preserve" text-anchor="middle" x="44.45" y="-220.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">calculation</text>
+</g>
+<!-- align_labels&#45;&gt;calculation -->
+<g id="edge6" class="edge">
+<title>align_labels&#45;&gt;calculation</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M43.71,-275.75C43.82,-268.3 43.96,-259.44 44.08,-251.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="46.24,-251.48 44.17,-245.24 41.91,-251.41 46.24,-251.48"/>
+</g>
+<!-- calculation&#45;&gt;report -->
+<g id="edge7" class="edge">
+<title>calculation&#45;&gt;report</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M78.79,-206.57C97.76,-196.94 121.3,-185 140.51,-175.24"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="141.48,-177.19 146.03,-172.45 139.51,-173.32 141.48,-177.19"/>
+</g>
+<!-- director -->
+<g id="node&#45;director" class="node">
+<title>director</title>
+<path fill="#172f49" stroke="#172f49" d="M212.78,-105C212.78,-105 170.12,-105 170.12,-105 164.12,-105 158.12,-99 158.12,-93 158.12,-93 158.12,-81 158.12,-81 158.12,-75 164.12,-69 170.12,-69 170.12,-69 212.78,-69 212.78,-69 218.78,-69 224.78,-75 224.78,-81 224.78,-81 224.78,-93 224.78,-93 224.78,-99 218.78,-105 212.78,-105"/>
+<text xml:space="preserve" text-anchor="middle" x="191.45" y="-82.72" font-family="DejaVu Sans" font-size="12.00" fill="#ffffff">director</text>
+</g>
+<!-- report&#45;&gt;director -->
+<g id="edge11" class="edge">
+<title>report&#45;&gt;director</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M180.32,-137.75C182,-130.22 184.01,-121.26 185.85,-113.03"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="187.92,-113.73 187.16,-107.2 183.68,-112.78 187.92,-113.73"/>
+</g>
+<!-- coverage -->
+<g id="node&#45;coverage" class="node">
+<title>coverage</title>
+<path fill="#fdf1da" stroke="#e7b565" d="M202.66,-243C202.66,-243 150.25,-243 150.25,-243 144.25,-243 138.25,-237 138.25,-231 138.25,-231 138.25,-219 138.25,-219 138.25,-213 144.25,-207 150.25,-207 150.25,-207 202.66,-207 202.66,-207 208.66,-207 214.66,-213 214.66,-219 214.66,-219 214.66,-231 214.66,-231 214.66,-237 208.66,-243 202.66,-243"/>
+<text xml:space="preserve" text-anchor="middle" x="176.45" y="-220.72" font-family="DejaVu Sans" font-size="12.00" fill="#79400c">coverage</text>
+</g>
+<!-- coverage&#45;&gt;report -->
+<g id="edge9" class="edge">
+<title>coverage&#45;&gt;report</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M176.45,-206.75C176.45,-199.3 176.45,-190.44 176.45,-182.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="178.63,-182.44 176.46,-176.24 174.29,-182.44 178.63,-182.44"/>
+</g>
+<!-- uncertainty -->
+<g id="node&#45;uncertainty" class="node">
+<title>uncertainty</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M307.66,-243C307.66,-243 243.25,-243 243.25,-243 237.25,-243 231.25,-237 231.25,-231 231.25,-231 231.25,-219 231.25,-219 231.25,-213 237.25,-207 243.25,-207 243.25,-207 307.66,-207 307.66,-207 313.66,-207 319.66,-213 319.66,-219 319.66,-219 319.66,-231 319.66,-231 319.66,-237 313.66,-243 307.66,-243"/>
+<text xml:space="preserve" text-anchor="middle" x="275.45" y="-220.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">uncertainty</text>
+</g>
+<!-- uncertainty&#45;&gt;report -->
+<g id="edge10" class="edge">
+<title>uncertainty&#45;&gt;report</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M249.7,-206.57C237.1,-198.04 221.8,-187.69 208.45,-178.66"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="209.93,-177.04 203.58,-175.36 207.5,-180.63 209.93,-177.04"/>
+</g>
+<!-- focused_request -->
+<g id="node&#45;focused_request" class="node">
+<title>focused_request</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M377.53,-36C377.53,-36 285.38,-36 285.38,-36 279.38,-36 273.38,-30 273.38,-24 273.38,-24 273.38,-12 273.38,-12 273.38,-6 279.38,0 285.38,0 285.38,0 377.53,0 377.53,0 383.53,0 389.53,-6 389.53,-12 389.53,-12 389.53,-24 389.53,-24 389.53,-30 383.53,-36 377.53,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="331.45" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">focused request</text>
+</g>
+<!-- director&#45;&gt;focused_request -->
+<g id="edge12" class="edge">
+<title>director&#45;&gt;focused_request</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M224.99,-69.95C243.95,-60.88 267.86,-49.44 288.21,-39.69"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="288.96,-41.74 293.61,-37.11 287.08,-37.83 288.96,-41.74"/>
+</g>
+<!-- proposal -->
+<g id="node&#45;proposal" class="node">
+<title>proposal</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M215.03,-36C215.03,-36 167.88,-36 167.88,-36 161.88,-36 155.88,-30 155.88,-24 155.88,-24 155.88,-12 155.88,-12 155.88,-6 161.88,0 167.88,0 167.88,0 215.03,0 215.03,0 221.03,0 227.03,-6 227.03,-12 227.03,-12 227.03,-24 227.03,-24 227.03,-30 221.03,-36 215.03,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="191.45" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">proposal</text>
+</g>
+<!-- director&#45;&gt;proposal -->
+<g id="edge14" class="edge">
+<title>director&#45;&gt;proposal</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M191.45,-68.75C191.45,-61.3 191.45,-52.44 191.45,-44.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="193.63,-44.44 191.46,-38.24 189.29,-44.44 193.63,-44.44"/>
+</g>
+<!-- focused_request&#45;&gt;sample -->
+<g id="edge13" class="edge">
+<title>focused_request&#45;&gt;sample</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M334.36,-36.12C338.46,-61.84 345.45,-112.04 345.45,-155 345.45,-364 345.45,-364 345.45,-364 345.45,-414.14 299.19,-455 264.85,-478.42"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="264.05,-476.34 260.1,-481.58 266.46,-479.95 264.05,-476.34"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-__NONCE__'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>GAIA · Question explorer</title>
+<style>
+:root{
+ --ink:#192837;--sub:#586878;--faint:#f5f7fa;--line:#dee4eb;--brand:#4649bd;--tint:#efefff;
+ --hit:#087455;--miss:#b43c42;--near:#995500;--error:#87479f;--out:#536477;
+ --green:#e2f5ee;--red:#fdebed;--gold:#fff2cf;--purple:#f2e7fb;--gray:#e8edf2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--faint);color:var(--ink);font:14px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.7px;line-height:1.28}h2{font-size:18px;letter-spacing:-.35px}h3{font-size:14px}
+small,.small{font-size:12px;color:var(--sub)}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:7px;padding:7px 10px}
+button,select{cursor:pointer}button{font-size:13px;font-weight:550;line-height:1.4}
+button:hover,select:hover{border-color:var(--brand);color:var(--brand)}
+button:disabled{opacity:.42;pointer-events:none}
+:focus-visible{outline:3px solid #8789e3;outline-offset:1px}
+svg{display:block;flex:none}
+.fl,.spread,.mid,nav,header .wrap,.tools,.tabs{display:flex;align-items:center;gap:10px}
+.spread,header .wrap{justify-content:space-between}.mid{justify-content:center}.wrap{max-width:1550px;margin:auto;padding:0 3vw}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{height:64px}.logo{font-size:17px;font-weight:720;letter-spacing:-.5px;gap:9px}
+.logo svg{height:30px;width:30px;border-radius:8px}
+nav{height:100%;gap:24px}nav button,.tabs button,.flat{border:0;background:none;color:var(--sub);padding:0}
+nav button,.tabs button{border-radius:0;height:100%;border-bottom:3px solid transparent;padding:3px 1px 0}
+nav button{font-size:14px}button[aria-pressed=true]{color:var(--brand);border-color:var(--brand)}
+.actions{gap:16px}.actions button{display:flex;align-items:center;gap:6px}
+#overview{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 15px}
+.panel,.metric,dialog{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 3px #16224903}
+.metric{padding:13px 17px;text-align:left;overflow:hidden;font-weight:500;min-width:0}
+.metric[aria-pressed=true]{background:#fafaff;box-shadow:0 0 0 1px var(--brand) inset}
+.metric strong{font-size:25px;letter-spacing:-.9px;line-height:1.15;color:var(--ink)}
+.metric .spread{align-items:baseline;gap:3px;flex-wrap:wrap}
+.metric .spread:first-child{margin-bottom:6px;font-weight:650}
+.metric small{font-weight:450}
+.track{display:block;background:var(--gray);height:5px;border-radius:4px;overflow:hidden}
+.track i{display:block;background:var(--brand);height:100%;border-radius:inherit}
+.metric .track{margin-top:11px}
+.tools{flex-wrap:wrap;margin-bottom:16px;font-size:13px;gap:8px}
+.tools select{padding:7px 22px 7px 10px}.tools label{cursor:pointer;gap:6px;margin:0 6px}
+.tools input{accent-color:var(--brand);width:15px;height:15px;margin:0}
+#scope{margin-left:auto;text-align:right}.tools .flat{color:var(--brand)}
+#split{display:grid;grid-template-columns:clamp(265px,24vw,365px) minmax(0,1fr);gap:18px;align-items:start}
+aside{overflow:hidden;position:sticky;top:10px}.railHead{padding:14px 15px 11px}.railHead select{font-size:12px;color:var(--sub);border:0;max-width:145px;padding:3px}
+#find{display:block;width:100%;margin-top:12px;font-size:13px;background:var(--faint);padding:8px 10px}
+#list{max-height:max(52vh,410px);overflow-y:auto;scrollbar-width:thin}
+.question{display:grid;width:100%;grid-template-columns:28px 1fr 44px;padding:12px 15px;align-items:baseline;gap:6px;text-align:left;border:0;border-top:1px solid #edf0f4;border-radius:0;font-weight:500}
+.question.active{background:var(--tint);box-shadow:inset 3px 0 var(--brand);color:var(--brand);font-weight:650}
+.question:hover{background:#f3f4ff}.question:focus-visible{outline-offset:-3px}
+.question .track{grid-column:2/4;height:4px;background:#e8ecf1}.question .track i{background:#74998f}
+.question.active .track i{background:var(--brand)}.qid{font-size:12px;font-weight:650;color:var(--sub)}
+.score{text-align:right;font-size:12px;font-weight:670}.active .qid{color:inherit}
+main{padding-bottom:30px!important}.pad{padding:20px 23px}.muted{color:var(--sub)}.tag,.eyebrow,th{font-size:11px;font-weight:680;letter-spacing:.55px;text-transform:uppercase}
+.tag{color:var(--brand);background:var(--tint);border-radius:5px;padding:3px 7px;white-space:nowrap;display:inline-block}
+.eyebrow{color:var(--sub)}.head{align-items:start;gap:12px}.head .fl{flex-wrap:wrap;gap:8px}
+.arrows{display:flex;gap:5px}.arrows button,.close{padding:4px 10px;font-size:17px;font-weight:450}
+.prompt,.copy{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.58}
+.prompt{margin:12px 0;font-size:15px;overflow:auto;scrollbar-width:thin}
+.ref{display:flex;align-items:baseline;gap:10px;overflow-wrap:anywhere}
+.ref .eyebrow{flex:none}.ref strong,.answertext{font-family:ui-monospace,monospace;font-size:15px;font-weight:600;white-space:pre-wrap}
+.ref strong{color:var(--hit)}.bar{display:flex;height:8px;gap:2px;overflow:hidden;border-radius:4px;flex:1}
+.bar span{background:var(--fg)}.outcome{padding-top:15px}.outcome>.fl>b{font-size:18px;letter-spacing:-.5px}
+.legend{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;background:var(--fg);border-radius:2px}
+.hit{--fg:var(--hit);--bg:var(--green)}.miss{--fg:var(--miss);--bg:var(--red)}.near{--fg:var(--near);--bg:var(--gold)}.error{--fg:var(--error);--bg:var(--purple)}.out{--fg:var(--out);--bg:var(--gray)}
+.note{margin-top:16px;background:#f4f4ff;padding:13px 16px;border-radius:9px;font-size:13px;line-height:1.58;color:#303756}
+.note h3{color:#404398;font-size:13px}.note p{margin:4px 0 8px}.examples{display:flex;gap:6px;flex-wrap:wrap}
+.examples button{color:var(--fg);font-size:12px;padding:3px 7px;border-color:#dfe0ef}
+.tabs{gap:22px;border-bottom:1px solid var(--line);height:45px;padding:0 23px}
+.tabs small{margin-left:auto}.scroll{overflow:auto;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th{color:var(--sub);background:#f8f9fc;white-space:nowrap;padding:11px}
+td{border-bottom:1px solid #edf0f4;padding:9px 11px}tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{padding-left:22px}td:last-child,th:last-child{padding-right:22px}
+th small{font-weight:450;letter-spacing:0;text-transform:none;font-size:11px}
+.answers{table-layout:fixed;min-width:550px}.answers th:first-child{width:142px}
+.answers td{padding:4px 5px}.answers th{padding:9px 7px}.answers td:first-child,.answers th:first-child{padding-left:23px}
+.answers td:last-child,.answers th:last-child{padding-right:22px}
+.answers tr.section td{background:#fff;font-size:12px;font-weight:680;border:0;color:var(--sub);padding-top:11px;padding-bottom:5px}
+.answers .cell{background:var(--bg);color:var(--fg);width:100%;padding:7px 9px;border:1px solid transparent;text-align:left;display:flex;gap:8px;align-items:baseline}
+.cell span,.truncate{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.cell:hover,.dot:hover{box-shadow:0 0 0 1.5px var(--fg) inset}
+.cell b{font-size:12px}.mode{font-size:12px;font-weight:620}.mode small{font-weight:450;margin-left:7px}
+.placeholder{padding:22px;text-align:center;color:var(--sub)}.foot{font-size:12px;line-height:1.6;color:var(--sub);margin:15px 1px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;margin:13px 0}
+.summary>div{background:var(--faint);padding:10px 12px;border-radius:7px}
+.summary b{display:block;font-size:18px;font-weight:650;letter-spacing:-.35px}.summary small{display:block}
+.link{border:0;padding:0;background:transparent;text-align:left;color:var(--brand);font-weight:550;overflow-wrap:anywhere}
+.link:hover{text-decoration:underline}.right{text-align:right}.num{white-space:nowrap}
+.patterns td{overflow-wrap:anywhere}.patterns td:first-child{max-width:34vw;overflow-wrap:anywhere}.patterns .link{color:var(--ink);white-space:pre-wrap}
+.label{font-size:12px;display:inline-block;color:var(--fg);background:var(--bg);padding:3px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.patterns .label{margin-top:4px}
+.map{border-collapse:separate;border-spacing:0;min-width:max-content;border-top:1px solid var(--line)}
+.map td,.map th{padding:3px 1px;text-align:center;font-size:11px;letter-spacing:0}
+.map td:first-child,.map th:first-child{text-align:left;padding-left:14px;position:sticky;left:0;z-index:1;background:white;max-width:225px}
+.map .link{font-weight:500;font-size:12px;color:var(--ink);max-width:215px}
+.map .score{padding:0 6px;font-size:12px}.map .group{border-left:6px solid white}
+.map .start{border-left:2px solid white}.map .model{font-size:13px;padding:8px 0}
+.dot{width:100%;min-width:20px;padding:0;height:24px;font-size:11px;color:var(--fg);background:var(--bg);border-radius:4px;border:0;display:block}
+.standings .track{width:65px;margin-left:9px;display:inline-block}.standings td{white-space:nowrap}
+.standings th button{font:inherit;letter-spacing:inherit;text-transform:inherit}
+.standings tbody tr:hover,.patterns tbody tr:hover{background:#f9f9ff}
+.dialogHead{position:sticky;top:0;background:white;z-index:2;padding:15px 22px;border-bottom:1px solid var(--line)}
+dialog{width:min(780px,95vw);max-width:none;max-height:90vh;padding:0;color:var(--ink);box-shadow:0 10px 60px #10213135}
+dialog::backdrop{background:#13263c66}body:has(dialog[open]){overflow:hidden}
+dialog h3{margin:17px 0 5px}dialog p{margin-top:5px;overflow-wrap:anywhere}dialog h3:first-child{margin-top:0}
+dialog .answertext{background:var(--bg);color:var(--fg);border-radius:8px;padding:12px;margin:9px 0}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+summary{cursor:pointer;font-weight:650}summary:hover{color:var(--brand)}
+.events{list-style:none;padding:0;margin:8px 0;font-size:13px}.events li{padding:9px 0;border-bottom:1px solid var(--line)}
+.events p{white-space:pre-wrap;margin:4px 0;color:var(--sub)}.warn{color:var(--miss)}
+.mobile{display:none}.nowrap{white-space:nowrap}
+@media(min-width:1500px){#list{max-height:62vh}}
+@media(max-width:1100px){
+ .wrap{padding:0 2vw}.metric{padding:12px}.metric small.meta{display:none}
+ .map .link{max-width:150px}.tabs small{display:none}#scope{margin:0}
+ .actions span{display:none}.tools{gap:6px}.actions{gap:10px}.railHead{padding:12px}
+ .question{padding:11px;grid-template-columns:26px 1fr 38px}.pad{padding:17px}
+}
+@media(max-width:850px){
+ header .wrap{height:auto;flex-wrap:wrap;padding-top:10px;gap:4px}
+ nav{order:3;flex:1 0 100%;height:43px;justify-content:center}
+ .actions span{display:block}#split{display:block}aside{display:none}
+ .mobile{display:block;width:100%;margin:0 0 10px;font-size:14px}
+ #overview{gap:7px;margin:12px 0}.metric small.meta{display:none}.metric strong{font-size:21px}
+ .tools{font-size:12px;margin-bottom:10px}.tools select{padding:6px}.wrap{padding:0 12px}
+ .patterns td:first-child{max-width:54vw}
+}
+@media(max-width:600px){
+ #overview{grid-template-columns:1fr 1fr;gap:7px}.metric{padding:9px 11px}.metric .spread:first-child{margin:0}
+ .metric .track{margin-top:6px;height:4px}.metric small{font-size:11px}
+ .actions span{display:none}.logo{font-size:16px}nav{gap:17px}nav button{font-size:13px}
+ #scope{width:100%;text-align:left}.head{gap:5px}.head h1{font-size:20px;flex:1 1 100%}
+ .prompt{font-size:14px}.pad{padding:14px}.note{padding:12px}.ref{flex-wrap:wrap;gap:3px 8px}
+ .legend{gap:4px 10px}.tabs{gap:15px;padding:0 14px}.tabs button{font-size:12px}
+ .answers{min-width:0}.answers th:first-child{width:58px}.answers td:first-child,.answers th:first-child{padding-left:8px}
+ .answers td:last-child,.answers th:last-child{padding-right:7px}.answers th,.answers td{padding:4px 2px}
+ .answers th small,.mode small{display:block;margin:0}.answers .cell{padding:7px 4px;gap:3px;font-size:11px}
+ .answers .cell b{font-size:10px}.answers tr.section td{padding-left:9px}.map .link{max-width:103px}
+ .map th:first-child,.map td:first-child{padding-left:5px}.dialogHead{padding:10px 14px}
+ .summary{grid-template-columns:1fr 1fr}.patterns td:first-child{max-width:44vw}
+ .examples button{font-size:11px}.tools label{margin:0}.tools select{flex:auto}.answers th small{font-size:10px}.mode small{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="logo fl">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#4649bd"/><g fill="white"><rect x="7" y="16" width="4" height="9" rx="1"/><rect x="14" y="11" width="4" height="14" rx="1"/><rect x="21" y="6" width="4" height="19" rx="1"/></g></svg>
+  GAIA <span class="muted">/</span> Run explorer
+ </div>
+ <nav aria-label="Views"><button data-view="questions">Questions</button><button data-view="map">Difficulty map</button><button data-view="configs">Configurations</button></nav>
+ <div class="actions fl">
+  <button class="flat" data-action="guide" aria-label="Scoring guide"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.5"/><path d="M7.5 7.8a2.5 2.5 0 1 1 4.25 1.8Q10 10.5 10 12m0 1.5V15"/></svg><span>Scoring guide</span></button>
+  <button data-action="csv" aria-label="Export CSV"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 1v11m-5-5 5 5 5-5M2 12v5h16v-5"/></svg><span>Export CSV</span></button>
+ </div>
+</div></header>
+<main class="wrap">
+ <div id="overview" aria-label="Filter by model"></div>
+ <div class="tools" aria-label="Run filters">
+  <select id="agent" aria-label="Agent"><option value="">Both agents</option><option value="llm">LLM agent</option><option value="code">Code agent</option></select>
+  <select id="effort" aria-label="Reasoning"><option value="">All reasoning</option><option value="off">Reasoning off</option><option value="low">Low reasoning</option></select>
+  <select id="path" aria-label="Answer path"><option value="">All answer paths</option><option value="review">A · Review</option><option value="direct">B · Direct</option><option value="final">C · Final call</option></select>
+  <label class="fl" title="Same search provider setting and a score for every model in a given question and mode"><input type="checkbox" id="matched"> Matched only</label>
+  <button class="flat" data-action="reset">Reset</button><small id="scope" aria-live="polite"></small>
+ </div>
+ <div id="content"></div>
+ <div class="foot spread"><span id="footer"></span><button class="flat" data-action="guide">Scoring guide</button></div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<script type="application/json" id="data" nonce="__NONCE__">__DATA__</script>
+<script nonce="__NONCE__">
+'use strict';
+
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('data').textContent), qs=db.questions, models=Object.keys(db.models);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=x=>x.toLocaleString('en-US'), usd=(x,d=2)=>'$'+x.toFixed(d);
+const qid=i=>'Q'+String(i).padStart(2,'0');
+const agents={llm:'LLM',code:'Code'}, paths={review:'A · Review',direct:'B · Direct',final:'C · Final call'};
+const mode=r=>[cap(r.model),agents[r.agent],cap(r.effort),paths[r.path].slice(4)].join(' · ');
+const keys=['hit','miss','near','error','out'];
+const labels={hit:'Exact',miss:'Other answer',near:'Format flag',error:'Run error',out:'Outage'};
+const symbols={hit:'✓',miss:'×',near:'≈',error:'!',out:'–'};
+const kind=r=>r.hit===null?'out':r.hit?'hit':r.error?'error':r.same?'near':'miss';
+const shown=r=>r.answer||r.code||r.error||'Empty answer';
+const label=r=>'<span class="label '+kind(r)+'">'+symbols[kind(r)]+' '+(r.same||labels[kind(r)])+'</span>';
+const sum=(rs,f)=>rs.reduce((total,r)=>total+f(r),0);
+const count=(rs,f)=>rs.filter(f).length;
+const group=(rs,key)=>{
+ const g=new Map();
+ for(const r of rs){const k=key(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)}
+ return g;
+};
+function score(rs){
+ const ok=count(rs,r=>r.hit===true), scored=count(rs,r=>r.hit!==null), rate=scored?ok/scored:null;
+ return {ok,scored,rate,percent:rate===null?'—':(100*rate).toFixed(1)+'%',frac:ok+' / '+scored};
+}
+const track=s=>'<div class="track"><i style="width:'+100*(s.rate||0)+'%"></i></div>';
+const setting=r=>[r.model,r.path,r.agent,r.effort].join('/');
+const slot=r=>[r.i,r.path,r.agent,r.effort].join('/');
+const all=qs.flatMap(q=>q.runs.map(r=>Object.assign(r,{i:q.i})));
+const lookup=new Map(all.map(r=>[r.id,r]));
+// Match the complete group before any user filters, even when viewing only one model.
+const common=new Set();
+for(const [id,rs] of group(all,slot)){
+ if(rs.length===models.length&&rs.every(r=>r.hit!==null&&r.search===rs[0].search))common.add(id);
+}
+const hash=location.hash.slice(1);
+let view=['map','configs'].includes(hash)?hash:'questions', model='', tab='answers', order='hard', search='';
+let selected=qs.find(q=>qid(q.i)===hash)?.i??null;
+let sortKey='rate', ascending=false, pool=[], subset=[], byQuestion, ranking=[], visibleModels=[];
+const byIndex=i=>byQuestion.get(i)||[];
+const compare=(a,b)=>a<b?-1:a>b?1:0;
+const orders={hard:'Hardest first',easy:'Easiest first',index:'Question ID',split:'Model gap',out:'Most outages'};
+const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+k+'" '+(v===k?'selected':'')+'>'+t+'</option>').join('');
+function ranked(){
+ const rows=qs.map(q=>{
+  const rs=byIndex(q.i),s=score(rs);
+  const rates=Array.from(group(rs,r=>r.model).values(),a=>score(a).rate).filter(x=>x!==null);
+  const gap=rates.length?Math.max(...rates)-Math.min(...rates):0;
+  return {q,rs,s,key:{index:q.i,hard:s.rate??2,easy:-(s.rate??-1),split:-gap,out:s.scored-rs.length}[order]};
+ });
+ return rows.sort((a,b)=>a.key-b.key||a.q.i-b.q.i);
+}
+function refresh(){
+ pool=all.filter(r=>['agent','effort','path'].every(f=>!$(f).value||$(f).value===r[f])&&(!$('matched').checked||common.has(slot(r))));
+ subset=pool.filter(r=>!model||r.model===model);
+ visibleModels=model?[model]:models;
+ byQuestion=group(subset,r=>r.i);
+ ranking=ranked();
+ if(selected===null)selected=ranking[0].q.i;
+ $('overview').innerHTML=['',...models].map(m=>{
+  const rs=pool.filter(r=>!m||r.model===m),s=score(rs);
+  return '<button class="metric" data-model="'+esc(m)+'" aria-pressed="'+(m===model)+'"><div class="spread"><span>'+
+   (m?cap(m):'All models')+'</span><small class="meta">'+(m?esc(db.models[m]):'Exact match')+
+   '</small></div><div class="spread"><strong>'+s.percent+'</strong><small>'+s.frac+' exact</small></div>'+track(s)+'</button>';
+ }).join('');
+ const outages=count(subset,r=>r.hit===null);
+ $('scope').textContent=byQuestion.size+' questions  ·  '+group(subset,setting).size+' settings  ·  '+subset.length+' attempts  ·  '+outages+' excluded';
+ $('footer').textContent=$('matched').checked?'Matched only includes settings with the same search setup and a score for every model.':
+   count(subset,r=>r.search==='public')+' of '+subset.length+' attempts used public search only. Matched only keeps comparable, scored runs across models.';
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ if(view==='questions')questionsView();
+ if(view==='map')mapView();
+ if(view==='configs')configView();
+}
+function legend(rs){
+ return '<div class="legend">'+keys.map(k=>'<span class="'+k+'"><i></i>'+
+   (rs?'<b>'+count(rs,r=>kind(r)===k)+'</b> ':'')+labels[k]+'</span>').join('')+'</div>';
+}
+function distribution(rs){
+ const s=score(rs);
+ return '<div class="outcome"><div class="fl"><b>'+s.percent+'</b><small>'+s.frac+' exact</small><div class="bar">'+
+ keys.map(k=>{const c=count(rs,r=>kind(r)===k);return c?'<span class="'+k+'" style="flex:'+c+'"></span>':''}).join('')+
+ '</div></div>'+legend(rs)+'</div>';
+}
+const chooseOrder=()=>'<select id="order" aria-label="Sort questions">'+options(orders,order)+'</select>';
+function questionsView(){
+ const top=$('list')?.scrollTop||0;
+ $('content').innerHTML='<select class="mobile" id="jump" aria-label="Question">'+ranking.map(({q,s})=>'<option value="'+q.i+'" '+
+  (q.i===selected?'selected':'')+'>'+qid(q.i)+' · '+esc(q.title)+' · '+s.percent+'</option>').join('')+'</select>'+
+  '<div id="split"><aside class="panel"><div class="railHead"><div class="spread"><h2>Questions</h2>'+chooseOrder()+
+  '</div><input id="find" type="search" aria-label="Find a question" placeholder="Search by topic or ID" value="'+esc(search)+
+  '"></div><div id="list"></div></aside><article class="panel" id="question"></article></div>';
+ questionList();$('list').scrollTop=top;renderQuestion();
+}
+function questionList(){
+ const matches=ranking.filter(({q})=>(qid(q.i)+' '+q.title+' '+q.text).toLowerCase().includes(search.trim().toLowerCase()));
+ $('list').innerHTML=matches.map(({q,s})=>'<button class="question '+(q.i===selected?'active':'')+'" data-q="'+q.i+
+  '" aria-current="'+(q.i===selected)+'"><span class="qid">'+qid(q.i)+'</span><span>'+esc(q.title)+
+  '</span><span class="score">'+s.percent+'</span>'+track(s)+'</button>').join('')||'<p class="placeholder">No matching questions</p>';
+}
+function pick(i){
+ selected=i;
+ if(view!=='questions'){view='questions';search='';tab='answers';refresh()}
+ else{questionList();$('jump').value=i;renderQuestion()}
+ const row=document.querySelector('.question.active'),list=$('list');
+ if(row&&row.offsetHeight){
+  if(row.offsetTop<list.offsetTop+list.scrollTop) list.scrollTop=row.offsetTop-list.offsetTop;
+  if(row.offsetTop+row.offsetHeight>list.offsetTop+list.scrollTop+list.clientHeight)
+   list.scrollTop=row.offsetTop+row.offsetHeight-list.offsetTop-list.clientHeight;
+ }
+ if($('question').getBoundingClientRect().top<0)$('question').scrollIntoView();
+}
+function promptText(text){
+ // Convert only a plain pipe table. All cells and other text remain inert.
+ return text.split(/\n\n/).map(block=>{
+  const lines=block.split('\n');
+  if(lines.length<3||!lines.every(x=>x.startsWith('|')&&x.endsWith('|'))||!/^[|: -]+$/.test(lines[1]))return esc(block);
+  return '<div class="scroll"><table style="width:auto">'+lines.filter((_,i)=>i!==1).map(l=>
+   '<tr>'+l.slice(1,-1).split('|').map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+ }).join('\n\n');
+}
+function renderQuestion(){
+ const q=qs[selected],rs=byIndex(q.i),pos=ranking.findIndex(x=>x.q.i===selected);
+ const examples=q.examples.map(id=>lookup.get(id)).map(r=>'<button class="'+kind(r)+'" data-run="'+esc(r.id)+'">'+
+  symbols[kind(r)]+' '+esc(mode(r))+' ↗</button>').join('');
+ $('question').innerHTML='<div class="pad"><div class="spread head"><div class="fl"><span class="tag">'+qid(q.i)+
+  '</span><h1>'+esc(q.title)+'</h1>'+(q.file?'<span class="tag">'+esc(q.file)+'</span>':'')+'</div><div class="arrows">'+
+  '<button aria-label="Previous question" data-step="-1" '+(!pos?'disabled':'')+'>‹</button><button aria-label="Next question" data-step="1" '+
+  (pos===ranking.length-1?'disabled':'')+'>›</button></div></div>'+
+  '<div class="prompt">'+promptText(q.text)+'</div><div class="ref"><span class="eyebrow">Reference</span><strong>'+esc(q.reference)+
+  '</strong></div>'+(rs.length?distribution(rs):'<p class="placeholder">No attempts in this selection. Try clearing Matched only.</p>')+
+  (q.note?'<div class="note"><div class="spread"><h3>What the runs show</h3><small>All '+q.runs.length+' attempts</small></div><p>'+
+  esc(q.note)+'</p><div class="examples">'+examples+'</div></div>':'')+'</div>'+
+  '<div class="tabs">'+Object.entries({answers:'Answers',patterns:'Answer patterns',signals:'Diagnostics'}).map(([k,t])=>
+  '<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+t+'</button>').join('')+'<small>Click an answer for run details</small></div>'+
+  '<div id="pane">'+(!rs.length?'':tab==='answers'?answers(rs):tab==='patterns'?patterns(rs):diagnostics(rs))+'</div>';
+}
+function cell(r,tiny=false){
+ if(!r)return '<td><span class="muted" title="Outside selection">·</span></td>';
+ const k=kind(r),desc=qid(r.i)+' · '+mode(r)+' · '+labels[k]+' · '+shown(r);
+ return '<td><button class="'+(tiny?'dot ':'cell ')+k+'" data-run="'+esc(r.id)+'" aria-label="'+esc(desc)+'" title="'+esc(desc)+'">'+
+  (tiny?symbols[k]:'<b>'+symbols[k]+'</b><span>'+esc(shown(r))+'</span>')+'</button></td>';
+}
+function answers(rs){
+ let body='';
+ for(const [path,runs] of group(rs,r=>r.path)){
+  body+='<tr class="section"><td colspan="'+(1+visibleModels.length)+'">'+paths[path]+'</td></tr>';
+  for(const rows of group(runs,slot).values()){
+   body+='<tr><td class="mode">'+agents[rows[0].agent]+' <small>'+cap(rows[0].effort)+'</small></td>'+
+    visibleModels.map(m=>cell(rows.find(r=>r.model===m))).join('')+'</tr>';
+  }
+ }
+ return '<div class="scroll" style="padding-bottom:14px"><table class="answers"><thead><tr><th>Mode</th>'+
+  visibleModels.map(m=>{const s=score(rs.filter(r=>r.model===m));return '<th>'+esc(cap(m))+' <small>'+s.frac+' · '+s.percent+'</small></th>'}).join('')+
+  '</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+function patternGroups(rs){
+ return [...group(rs,r=>JSON.stringify([r.answer,r.error,r.code])).values()].sort((a,b)=>b.length-a.length||Number(b[0].hit)-Number(a[0].hit));
+}
+function patterns(rs){
+ return '<div class="scroll"><table class="patterns"><thead><tr><th>Submitted answer</th><th>Total</th>'+
+  visibleModels.map(m=>'<th>'+esc(cap(m))+'</th>').join('')+'</tr></thead><tbody>'+
+  patternGroups(rs).map((rows,j)=>'<tr><td><button class="link" data-pattern="'+j+'">'+esc(shown(rows[0]))+
+  ' ↗</button><br>'+label(rows[0])+'</td><td><b>'+rows.length+'</b></td>'+visibleModels.map(m=>'<td>'+count(rows,r=>r.model===m)+
+  '</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+
+function stats(cards){
+ return '<div class="summary">'+cards.map(([name,value])=>'<div><small>'+esc(name)+'</small><b>'+esc(value)+'</b></div>').join('')+'</div>';
+}
+const used=(rs,field)=>Array.from(new Set(rs.flatMap(r=>Object.keys(r[field]))));
+const signals=rs=>[
+ ['Format flag',r=>r.same],['Run error',r=>r.hit===false&&r.error],['Tool outage',r=>r.hit===null],
+ ['Recorded model error',r=>r.modelErrors.length],['Reached call limit',r=>r.calls>=r.limit],['Tool budget warning',r=>r.toolErrors.budget],
+ ['Public search only',r=>r.search==='public'],['Search timeout',r=>r.requests.timeout],
+ ['At least one failed tool call',r=>Object.keys(r.toolErrors).length],
+ ['Reviewer approved',r=>r.approved],['Review path with no assessment',r=>r.path==='review'&&!r.reviews.some(x=>x.accepted!==null)],
+ ['Wrong proposal → exact',r=>['rescue','rescued'].includes(r.effect)],
+ ['Exact proposal → wrong',r=>['harm','lost'].includes(r.effect)],
+ ...used(rs,'tools').sort().map(k=>['Used '+k,r=>r.tools[k]])];
+function breakdown(rs){
+ const fields=[['model',m=>cap(m)],['agent',a=>agents[a]+' agent'],['effort',v=>'Reasoning '+v],['path',p=>paths[p]]];
+ const rows=fields.map(([key,title])=>{
+  const groups=group(rs,r=>r[key]);
+  if(groups.size<=1)return '';
+  return Array.from(groups,([key,runs])=>{
+   const s=score(runs);
+   return '<tr><td>'+esc(title(key))+'</td><td>'+s.frac+'</td><td>'+s.percent+'</td><td>'+track(s)+'</td></tr>';
+  }).join('');
+ }).join('');
+ return rows?'<div class="scroll"><table><thead><tr><th>Breakdown</th><th>Exact / scored</th><th>Accuracy</th><th style="width:28%"></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'';
+}
+function diagnostics(rs){
+ const approved=rs.filter(r=>r.approved),s=score(approved);
+ return '<div class="pad">'+breakdown(rs)+'<h3 style="margin-top:16px">Signals in the selected runs</h3><p class="small">A run can appear in several rows. Select a row to compare its answers. A signal can occur in successful and failed runs.</p>'+
+ stats([['Approved answers',approved.length],['Approved and exact',s.ok],['Mean model calls',(sum(rs,r=>r.calls)/rs.length).toFixed(1)],['Est. cost',usd(sum(rs,r=>r.cost))]])+
+ '<div class="scroll"><table><thead><tr><th>Observation</th><th>Attempts</th><th>Exact / scored</th><th>Accuracy</th></tr></thead><tbody>'+
+ signals(rs).map(([name,test],i)=>{
+  const rows=rs.filter(test),s=score(rows);
+  return rows.length?'<tr><td><button class="link" data-signal="'+i+'">'+esc(name.replaceAll('_',' '))+' ↗</button></td><td>'+
+   rows.length+'</td><td>'+s.frac+'</td><td>'+s.percent+'</td></tr>':'';
+ }).join('')+'</tbody></table></div></div>';
+}
+function mapView(){
+ const modes=Array.from(group(pool,r=>[r.path,r.agent,r.effort].join('/')).values(),a=>a[0]);
+ const cols=visibleModels.flatMap(m=>modes.map(r=>({...r,model:m})));
+ const byPath=group(modes,r=>r.path);
+ const table=cols.length?'<div class="scroll"><table class="map"><thead><tr><th></th><th></th>'+
+  visibleModels.map(m=>'<th class="group model" colspan="'+modes.length+'">'+esc(cap(m))+'</th>').join('')+
+  '</tr><tr><th></th><th></th>'+visibleModels.map(()=>Array.from(byPath,([k,rs],j)=>'<th class="'+(j?'start':'group')+
+   '" colspan="'+rs.length+'">'+(rs.length>1?paths[k]:paths[k][0])+'</th>').join('')).join('')+
+  '</tr><tr><th>Question</th><th>Exact</th>'+cols.map(c=>'<th title="'+esc(mode(c))+'">'+(c.agent==='llm'?'L':'C')+(c.effort==='off'?'−':'+')+'</th>').join('')+
+  '</tr></thead><tbody>'+ranking.map(({q,rs,s})=>{
+   const runs=new Map(rs.map(r=>[setting(r),r]));
+   return '<tr><td><button class="link truncate" data-q="'+q.i+'" title="'+esc(q.title)+'">'+qid(q.i)+' · '+esc(q.title)+
+    '</button></td><td class="score">'+s.percent+'</td>'+cols.map((c,j)=>{
+     const cls=!j||c.model!==cols[j-1].model?'group':c.path!==cols[j-1].path?'start':'';
+     return cell(runs.get(setting(c)),true).replace('<td>','<td class="'+cls+'">');
+    }).join('')+'</tr>';
+  }).join('')+'</tbody></table></div>':'<div class="placeholder">No runs in this selection.</div>';
+ $('content').innerHTML='<section class="panel"><div class="pad"><div class="spread"><h1>Difficulty map</h1>'+chooseOrder()+
+  '</div><p class="muted" style="margin-top:7px">L = LLM, C = Code &nbsp; · &nbsp; − = reasoning off, + = low &nbsp; · &nbsp; Select a square to inspect the run or a question to compare answers.</p>'+
+  legend()+($('matched').checked?'<small>Dots mark settings outside the matched set.</small>':'')+'</div>'+table+'</section>';
+}
+const fields={model:'Model',path:'Path',agent:'Agent',effort:'Reasoning',rate:'Accuracy',ok:'Exact / scored',out:'Outages',errors:'Errors',calls:'Avg. calls',tokens:'Tokens',cost:'Est. USD'};
+function configs(){
+ return Array.from(group(subset,setting).values(),rs=>{
+  const r=rs[0],s=score(rs);
+  return {model:r.model,path:paths[r.path],agent:r.agent,effort:r.effort,rs,s,rate:s.rate??-1,ok:s.ok,out:rs.length-s.scored,
+   errors:count(rs,r=>r.hit===false&&r.error),calls:sum(rs,r=>r.calls)/rs.length,tokens:sum(rs,r=>r.tokens),cost:sum(rs,r=>r.cost)};
+ }).sort((a,b)=>(ascending?1:-1)*compare(a[sortKey],b[sortKey])||b.rate-a.rate||a.cost-b.cost);
+}
+function configView(){
+ const rows=configs();
+ $('content').innerHTML='<section class="panel"><div class="pad"><h1>Configurations</h1><p class="muted" style="margin-top:5px">'+
+  rows.length+' settings · Select a column to sort or a model name to inspect its question results.</p>'+
+  stats([['Exact / scored',score(subset).frac],['Model calls',n(sum(subset,r=>r.calls))],['Tokens',n(sum(subset,r=>r.tokens))],['Estimated cost',usd(sum(subset,r=>r.cost))]])+
+  '</div><div class="scroll"><table class="standings"><thead><tr>'+Object.entries(fields).map(([k,t])=>'<th aria-sort="'+
+  (sortKey!==k?'none':ascending?'ascending':'descending')+'"><button class="flat" data-sort="'+k+'">'+t+(sortKey===k?(ascending?' ↑':' ↓'):'')+'</button></th>').join('')+
+  '</tr></thead><tbody>'+rows.map((r,j)=>'<tr><td><button class="link" data-config="'+j+'">'+esc(cap(r.model))+' ↗</button></td><td>'+
+  r.path+'</td><td>'+agents[r.agent]+'</td><td>'+cap(r.effort)+'</td><td><b>'+r.s.percent+'</b>'+track(r.s)+'</td><td>'+r.s.frac+
+  '</td><td>'+r.out+'</td><td>'+r.errors+'</td><td>'+r.calls.toFixed(1)+'</td><td>'+n(r.tokens)+'</td><td>'+usd(r.cost)+'</td></tr>').join('')+
+  '</tbody></table></div></section>';
+}
+// One native dialog is shared by filtered run lists and the individual run log.
+let back=null;
+function modal(title,body,returnTo=null){
+ back=returnTo;
+ const m=$('modal');
+ m.innerHTML='<div class="dialogHead spread"><div class="fl">'+(back?'<button data-action="back" aria-label="Back to results">←</button>':'')+
+  '<h2 id="modalTitle">'+esc(title)+'</h2></div><button class="close" aria-label="Close" data-action="close">×</button></div><div class="pad">'+body+'</div>';
+ if(!m.open)m.showModal();
+ m.scrollTop=0;m.querySelector('.close').focus({preventScroll:true});
+}
+let previousList=null;
+function runList(title,rs){
+ previousList=()=>runList(title,rs);
+ const one=rs.every(r=>r.i===rs[0].i);
+ modal(title,(one?'<h3>'+esc(qs[rs[0].i].title)+'</h3>':'')+distribution(rs)+
+  '<div class="scroll" style="margin-top:16px"><table class="patterns"><thead><tr><th>'+(one?'Configuration':'Question')+'</th><th>Answer</th><th>Reference</th></tr></thead><tbody>'+
+   rs.map(r=>'<tr><td><button class="link" data-run="'+esc(r.id)+'">'+esc(one?mode(r):qid(r.i)+' · '+qs[r.i].title)+' ↗</button></td><td class="copy">'+
+   esc(shown(r))+'<br>'+label(r)+'</td><td class="copy">'+esc(qs[r.i].reference)+'</td></tr>').join('')+'</tbody></table></div>');
+}
+const changes={rescue:'Wrong → exact',rescued:'Wrong → exact',harm:'Exact → wrong',lost:'Exact → wrong',
+ retained:'Stayed exact',still_exact:'Stayed exact',still_wrong:'Stayed incorrect',missed:'Stayed incorrect'};
+const counts=obj=>Object.entries(obj).map(([k,v])=>esc(k.replaceAll('_',' '))+' × '+esc(v)).join('  ·  ');
+function reviewText(r){
+ const effect=changes[r.effect];
+ let body=effect?'<p>First proposal → submitted answer &nbsp; <b>'+effect+'</b></p>':'';
+ if(r.path==='direct')return '<p>Direct mode has no answer reviewer.</p>';
+ if(r.path==='final')return body+(r.draft?'<p class="copy">First formatted proposal &nbsp; <b>'+esc(r.draft)+'</b></p>':'<p>No first formatted proposal was recorded.</p>');
+ body+='<p>'+(r.approved?'The reviewer approved the submitted answer.':'The submitted answer has no recorded approval.')+'</p>';
+ return body+r.reviews.map((v,i)=>'<details '+(!i?'open':'')+'><summary>Proposal '+(i+1)+' · '+
+  (v.accepted===null?'No verdict':v.accepted?'Supported':'Insufficient')+(v.confidence?' · '+esc(v.confidence)+' confidence':'')+
+  '</summary><p class="copy">'+esc(v.answer)+'</p>'+(v.support?'<p><b>Support</b> &nbsp;'+esc(v.support)+'</p>':'')+
+  (v.gap?'<p><b>Gap</b> &nbsp;'+esc(v.gap)+'</p>':'')+'</details>').join('');
+}
+function runDetail(r){
+ const q=qs[r.i];
+ const trace=Number.isInteger(r.traceSlot)?'<p><a class="link" href="./'+r.path+'/index.html#q='+r.i+'&amp;run='+r.traceSlot+
+  '" target="_blank" rel="noopener">Open full local trace ↗</a> <small>Requires the original report folder</small></p>':'';
+ const log=r.events.map(([llm,name,status,ms,detail],i)=>
+  '<li><div class="spread"><span><small>'+(i+1)+' · '+(llm?'Model':'Tool')+'</small> &nbsp; <b>'+esc(name.replaceAll('_',' '))+'</b></span>'+
+  '<small class="nowrap '+(status===200?'':'warn')+'">'+(status===200?'':esc(status??'Unknown')+' · ')+(ms===null?'':(ms/1000).toFixed(2)+' s')+
+  '</small></div>'+(detail?'<p>'+esc(detail)+'</p>':'')+'</li>').join('');
+ modal(qid(r.i)+' · '+mode(r),
+  '<div class="spread"><b>'+esc(q.title)+'</b>'+label(r)+'</div><p class="copy">'+esc(q.text)+'</p>'+
+  '<h3>Submitted answer</h3><p class="copy answertext '+kind(r)+'">'+esc(r.answer||'No submission')+'</p>'+
+  '<p class="copy"><b>Reference</b> &nbsp;'+esc(q.reference)+'</p>'+
+  (r.error?'<p class="warn">'+[r.error,r.failed,r.code].filter(Boolean).map(esc).join(' · ')+'</p>':'')+
+  (r.site?'<p class="small">Failure location &nbsp; '+esc(r.site)+'</p>':'')+
+  (r.modelErrors.length?'<p class="warn">Model errors &nbsp; '+r.modelErrors.map(([role,status])=>esc(role)+' · '+esc(status||'no status')).join(', ')+'</p>':'')+
+  (r.issue?'<p>Output check &nbsp; '+esc(r.issue)+'</p>':'')+
+  (r.stopped?'<p>Stop reason &nbsp; '+esc(r.stopped)+'</p>':'')+
+  stats([['Model calls',r.calls+' / '+r.limit],['Elapsed',r.seconds.toFixed(1)+' s'],['Tokens',n(r.tokens)],['Est. cost',usd(r.cost,4)]])+
+  '<p class="small">'+n(r.inputs)+' input · '+n(r.cached)+' cached input · '+n(r.outputs)+' output'+(r.partial?' · Partial usage records':'')+
+  '</p>'+trace+'<h3>'+(r.path==='review'?'Reviewer assessments':'Answer path')+'</h3>'+reviewText(r)+
+  '<h3>Tools and search</h3><p>'+esc(r.search==='auto'?'Automatic search':'Public search only')+' · '+r.brave+' successful Brave requests</p>'+
+  (counts(r.tools)?'<p>'+counts(r.tools)+'</p>':'')+(counts(r.requests)?'<p>Search outcomes &nbsp; '+counts(r.requests)+'</p>':'')+
+  (counts(r.toolErrors)?'<p class="warn">Tool issues &nbsp; '+counts(r.toolErrors)+'</p>':'')+
+  '<details open><summary>Activity log · '+r.events.length+' events</summary><p class="small">Recorded model usage, tool queries and short excerpts. An ellipsis indicates a shortened observation.</p><ol class="events">'+log+'</ol></details>'+
+  '<p class="small">'+esc(r.id)+' · '+esc(db.models[r.model])+' · commit '+esc(r.commit)+'</p>',$('modal').open?previousList:null);
+}
+function guide(){
+ modal('Scoring guide',
+  '<h3>What is being compared?</h3><p>The original '+qs.length+' GAIA course questions, each attempted once per configuration. Each model ran with two agents, two reasoning settings and three answer paths. These are repeated measurements on a small set. A low rate describes difficulty for these runs.</p>'+
+  '<h3>How to read the scores</h3><p>Accuracy is exact matches divided by scored attempts. The scorer ignores case and outer whitespace. Other punctuation, units and internal spacing matter. A dash means no scored attempts. The model cards reflect all filters except model selection. Select a card to narrow the views below.</p>'+
+  legend()+'<p>Format flags are misses where the numeric value is the same after removing currency or separators, or only spacing differs. They do not change the score. Errors count as misses. Tool outages are excluded. The diagnostics count overlapping observations. The model gap sort uses the difference between the highest and lowest scored model rates.</p>'+
+  '<h3>Agents and reasoning</h3><p>The LLM agent chooses actions in a language workflow. The Code agent builds and runs programs. Both can call tools. Off and low refer to native model reasoning effort.</p>'+
+  '<h3>Answer paths</h3><p><b>A · Review</b> evaluates proposals and can ask for more evidence or revisions. The reviewer can accept an incorrect answer. Its verdict is separate from the benchmark score.</p><p><b>B · Direct</b> sends the first proposal through the shared formatter.</p><p><b>C · Final call</b> gives the model one tool-free decision on the proposal before formatting. Runs can end early or use a budget fallback.</p>'+
+  '<h3>Search and matching</h3><p>All runs started with clean local state. '+count(all,r=>r.search==='public')+' attempts used only public search indexes during a Brave quota interruption. Matched only keeps '+common.size+' question and mode combinations with identical search settings and a score for every model. This subset can favor questions run earlier. It cannot guarantee identical web results.</p>'+
+  '<h3>Notes, usage and privacy</h3><p>Question notes and their linked examples always cover the original unfiltered attempts. Scores and CSV exports follow the run filters. The search box only narrows the question list. Costs estimate model usage and successful Brave requests before credits. Some requests lack usage records.</p>'+
+  '<p>Keep this offline report and exports private. They contain questions, answers and trace excerpts.</p><p class="small">'+esc(db.name)+'</p>');
+}
+
+function exportCSV(){
+ const cols=['id','question','reference','model','agent','effort','path','search','answer','hit','same','error','code','approved','effect','calls','seconds','inputs','outputs','cached','tokens','cost','partial'];
+ const quote=x=>{
+  let s=String(x??'');
+  if(/^\s*[=+@＝＋－＠-]/.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+ };
+ const lines=subset.map(r=>{
+  const data={...r,model:db.models[r.model],question:qs[r.i].text,reference:qs[r.i].reference,approved:r.path==='review'?r.approved:null};
+  return cols.map(k=>quote(data[k])).join(',');
+ });
+ const url=URL.createObjectURL(new Blob(['\ufeff'+[cols.join(','),...lines].join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='gaia-selection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function reset(){
+ for(const id of ['agent','effort','path'])$(id).value='';
+ $('matched').checked=false;model='';search='';order='hard';sortKey='rate';ascending=false;
+ refresh();
+}
+document.addEventListener('change',e=>{
+ const id=e.target.id;
+ if(['agent','effort','path','matched'].includes(id))refresh();
+ if(id==='order'){order=e.target.value;refresh();if($('list'))$('list').scrollTop=0}
+ if(id==='jump')pick(Number(e.target.value));
+});
+document.addEventListener('input',e=>{if(e.target.id==='find'){search=e.target.value;questionList()}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const d=b.dataset;
+ if(d.view){view=d.view;refresh()}
+ if(d.model!==undefined){model=model===d.model?'':d.model;refresh()}
+ if(d.q)pick(+d.q);
+ if(d.step)pick(ranking[ranking.findIndex(x=>x.q.i===selected)+Number(d.step)].q.i);
+ if(d.tab){tab=d.tab;renderQuestion()}
+ if(d.run)runDetail(lookup.get(d.run));
+ if(d.pattern)runList(qid(selected)+' · Answer pattern',patternGroups(byIndex(selected))[+d.pattern]);
+ if(d.signal){
+  const rs=byIndex(selected),[title,test]=signals(rs)[+d.signal];
+  runList(qid(selected)+' · '+title.replaceAll('_',' '),rs.filter(test));
+ }
+ if(d.sort){ascending=sortKey===d.sort?!ascending:['model','path','agent','effort','cost','calls','tokens','out','errors'].includes(d.sort);sortKey=d.sort;configView()}
+ if(d.config){const c=configs()[+d.config];runList(mode(c.rs[0]),c.rs)}
+ if(d.action)({guide,reset,csv:exportCSV,back,close:()=>$('modal').close()})[d.action]();
+});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+refresh();
+</script>
+</body>
+</html>

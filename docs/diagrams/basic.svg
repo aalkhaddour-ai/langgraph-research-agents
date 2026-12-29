@@ -1,0 +1,54 @@
+<svg width="275pt" height="118pt"
+ viewBox="0.00 0.00 275.00 118.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 103.4)">
+<title>flow</title>
+<!-- __start__ -->
+<g id="node&#45;__start__" class="node">
+<title>__start__</title>
+<path fill="#e9edf4" stroke="#c5cfdb" d="M42,-89C42,-89 12,-89 12,-89 6,-89 0,-83 0,-77 0,-77 0,-65 0,-65 0,-59 6,-53 12,-53 12,-53 42,-53 42,-53 48,-53 54,-59 54,-65 54,-65 54,-77 54,-77 54,-83 48,-89 42,-89"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-66.72" font-family="DejaVu Sans" font-size="12.00" fill="#46566f">start</text>
+</g>
+<!-- assistant -->
+<g id="node&#45;assistant" class="node">
+<title>assistant</title>
+<path fill="#172f49" stroke="#172f49" d="M147.66,-89C147.66,-89 99,-89 99,-89 93,-89 87,-83 87,-77 87,-77 87,-65 87,-65 87,-59 93,-53 99,-53 99,-53 147.66,-53 147.66,-53 153.66,-53 159.66,-59 159.66,-65 159.66,-65 159.66,-77 159.66,-77 159.66,-83 153.66,-89 147.66,-89"/>
+<text xml:space="preserve" text-anchor="middle" x="123.33" y="-66.72" font-family="DejaVu Sans" font-size="12.00" fill="#ffffff">assistant</text>
+</g>
+<!-- __start__&#45;&gt;assistant -->
+<g id="edge1" class="edge">
+<title>__start__&#45;&gt;assistant</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M54.28,-71C61.88,-71 70.39,-71 78.74,-71"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="78.66,-73.17 84.86,-71 78.66,-68.83 78.66,-73.17"/>
+</g>
+<!-- tools -->
+<g id="node&#45;tools" class="node">
+<title>tools</title>
+<path fill="#dbf4ea" stroke="#74bfa8" d="M234.66,-89C234.66,-89 204.66,-89 204.66,-89 198.66,-89 192.66,-83 192.66,-77 192.66,-77 192.66,-65 192.66,-65 192.66,-59 198.66,-53 204.66,-53 204.66,-53 234.66,-53 234.66,-53 240.66,-53 246.66,-59 246.66,-65 246.66,-65 246.66,-77 246.66,-77 246.66,-83 240.66,-89 234.66,-89"/>
+<text xml:space="preserve" text-anchor="middle" x="219.66" y="-66.72" font-family="DejaVu Sans" font-size="12.00" fill="#095847">tools</text>
+</g>
+<!-- assistant&#45;&gt;tools -->
+<g id="edge3" class="edge">
+<title>assistant&#45;&gt;tools</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" stroke-dasharray="5,2" d="M159.99,-64.8C168.05,-64.55 176.59,-64.57 184.58,-64.85"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="184.25,-67 190.54,-65.13 184.45,-62.67 184.25,-67"/>
+</g>
+<!-- __end__ -->
+<g id="node&#45;__end__" class="node">
+<title>__end__</title>
+<path fill="#e9edf4" stroke="#c5cfdb" d="M234.66,-36C234.66,-36 204.66,-36 204.66,-36 198.66,-36 192.66,-30 192.66,-24 192.66,-24 192.66,-12 192.66,-12 192.66,-6 198.66,0 204.66,0 204.66,0 234.66,0 234.66,0 240.66,0 246.66,-6 246.66,-12 246.66,-12 246.66,-24 246.66,-24 246.66,-30 240.66,-36 234.66,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="219.66" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#46566f">end</text>
+</g>
+<!-- assistant&#45;&gt;__end__ -->
+<g id="edge2" class="edge">
+<title>assistant&#45;&gt;__end__</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" stroke-dasharray="5,2" d="M157.06,-52.61C166.22,-47.47 176.18,-41.87 185.37,-36.7"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="186.3,-38.67 190.64,-33.74 184.17,-34.89 186.3,-38.67"/>
+</g>
+<!-- tools&#45;&gt;assistant -->
+<g id="edge4" class="edge">
+<title>tools&#45;&gt;assistant</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M192.36,-76.78C184.76,-77.24 176.26,-77.44 167.92,-77.36"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="168.05,-75.19 161.81,-77.24 167.96,-79.53 168.05,-75.19"/>
+</g>
+</g>
+</svg>

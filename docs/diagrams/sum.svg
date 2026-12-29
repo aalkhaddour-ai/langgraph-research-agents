@@ -1,0 +1,102 @@
+<svg width="689pt" height="118pt"
+ viewBox="0.00 0.00 689.00 118.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 103.4)">
+<title>flow</title>
+<!-- source -->
+<g id="node&#45;source" class="node">
+<title>source</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M47.91,-62C47.91,-62 12,-62 12,-62 6,-62 0,-56 0,-50 0,-50 0,-38 0,-38 0,-32 6,-26 12,-26 12,-26 47.91,-26 47.91,-26 53.91,-26 59.91,-32 59.91,-38 59.91,-38 59.91,-50 59.91,-50 59.91,-56 53.91,-62 47.91,-62"/>
+<text xml:space="preserve" text-anchor="middle" x="29.96" y="-39.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">source</text>
+</g>
+<!-- select_amounts -->
+<g id="node&#45;select_amounts" class="node">
+<title>select_amounts</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M192.57,-86C192.57,-86 104.91,-86 104.91,-86 98.91,-86 92.91,-80 92.91,-74 92.91,-74 92.91,-62 92.91,-62 92.91,-56 98.91,-50 104.91,-50 104.91,-50 192.57,-50 192.57,-50 198.57,-50 204.57,-56 204.57,-62 204.57,-62 204.57,-74 204.57,-74 204.57,-80 198.57,-86 192.57,-86"/>
+<text xml:space="preserve" text-anchor="middle" x="148.74" y="-63.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">select amounts</text>
+</g>
+<!-- source&#45;&gt;select_amounts -->
+<g id="edge1" class="edge">
+<title>source&#45;&gt;select_amounts</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M60.12,-49.99C67.75,-51.56 76.28,-53.31 84.93,-55.09"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="84.27,-57.17 90.78,-56.29 85.14,-52.92 84.27,-57.17"/>
+</g>
+<!-- independent_read -->
+<g id="node&#45;independent_read" class="node">
+<title>independent_read</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M351.48,-36C351.48,-36 249.57,-36 249.57,-36 243.57,-36 237.57,-30 237.57,-24 237.57,-24 237.57,-12 237.57,-12 237.57,-6 243.57,0 249.57,0 249.57,0 351.48,0 351.48,0 357.48,0 363.48,-6 363.48,-12 363.48,-12 363.48,-24 363.48,-24 363.48,-30 357.48,-36 351.48,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="300.53" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">independent read</text>
+</g>
+<!-- source&#45;&gt;independent_read -->
+<g id="edge5" class="edge">
+<title>source&#45;&gt;independent_read</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M60.21,-41.17C100.44,-37.27 174.12,-30.14 229.14,-24.81"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="229.35,-26.97 235.31,-24.22 228.93,-22.65 229.35,-26.97"/>
+</g>
+<!-- calculate -->
+<g id="node&#45;calculate" class="node">
+<title>calculate</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M325.61,-89C325.61,-89 275.45,-89 275.45,-89 269.45,-89 263.45,-83 263.45,-77 263.45,-77 263.45,-65 263.45,-65 263.45,-59 269.45,-53 275.45,-53 275.45,-53 325.61,-53 325.61,-53 331.61,-53 337.61,-59 337.61,-65 337.61,-65 337.61,-77 337.61,-77 337.61,-83 331.61,-89 325.61,-89"/>
+<text xml:space="preserve" text-anchor="middle" x="300.53" y="-66.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">calculate</text>
+</g>
+<!-- select_amounts&#45;&gt;calculate -->
+<g id="edge2" class="edge">
+<title>select_amounts&#45;&gt;calculate</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M204.66,-69.1C221.45,-69.44 239.69,-69.8 255.64,-70.12"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="255.22,-72.28 261.46,-70.24 255.3,-67.94 255.22,-72.28"/>
+</g>
+<!-- replay -->
+<g id="node&#45;replay" class="node">
+<title>replay</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M441.39,-86C441.39,-86 408.48,-86 408.48,-86 402.48,-86 396.48,-80 396.48,-74 396.48,-74 396.48,-62 396.48,-62 396.48,-56 402.48,-50 408.48,-50 408.48,-50 441.39,-50 441.39,-50 447.39,-50 453.39,-56 453.39,-62 453.39,-62 453.39,-74 453.39,-74 453.39,-80 447.39,-86 441.39,-86"/>
+<text xml:space="preserve" text-anchor="middle" x="424.94" y="-63.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">replay</text>
+</g>
+<!-- calculate&#45;&gt;replay -->
+<g id="edge3" class="edge">
+<title>calculate&#45;&gt;replay</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M337.92,-70.11C353.76,-69.72 372.28,-69.27 388.06,-68.88"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="388.08,-71.05 394.22,-68.73 387.97,-66.71 388.08,-71.05"/>
+</g>
+<!-- compare -->
+<g id="node&#45;compare" class="node">
+<title>compare</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M547.8,-62C547.8,-62 498.39,-62 498.39,-62 492.39,-62 486.39,-56 486.39,-50 486.39,-50 486.39,-38 486.39,-38 486.39,-32 492.39,-26 498.39,-26 498.39,-26 547.8,-26 547.8,-26 553.8,-26 559.8,-32 559.8,-38 559.8,-38 559.8,-50 559.8,-50 559.8,-56 553.8,-62 547.8,-62"/>
+<text xml:space="preserve" text-anchor="middle" x="523.1" y="-39.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">compare</text>
+</g>
+<!-- replay&#45;&gt;compare -->
+<g id="edge4" class="edge">
+<title>replay&#45;&gt;compare</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M453.75,-61.06C461.48,-59.13 470.06,-56.99 478.46,-54.89"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="478.85,-57.03 484.34,-53.42 477.8,-52.82 478.85,-57.03"/>
+</g>
+<!-- accept -->
+<g id="node&#45;accept" class="node">
+<title>accept</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M644.84,-89C644.84,-89 608.17,-89 608.17,-89 602.17,-89 596.17,-83 596.17,-77 596.17,-77 596.17,-65 596.17,-65 596.17,-59 602.17,-53 608.17,-53 608.17,-53 644.84,-53 644.84,-53 650.84,-53 656.84,-59 656.84,-65 656.84,-65 656.84,-77 656.84,-77 656.84,-83 650.84,-89 644.84,-89"/>
+<text xml:space="preserve" text-anchor="middle" x="626.5" y="-66.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">accept</text>
+</g>
+<!-- compare&#45;&gt;accept -->
+<g id="edge7" class="edge">
+<title>compare&#45;&gt;accept</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M560.13,-53.6C569.3,-56.03 579.16,-58.66 588.37,-61.11"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="587.63,-63.16 594.18,-62.66 588.74,-58.97 587.63,-63.16"/>
+</g>
+<!-- recheck -->
+<g id="node&#45;recheck" class="node">
+<title>recheck</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M648.21,-36C648.21,-36 604.8,-36 604.8,-36 598.8,-36 592.8,-30 592.8,-24 592.8,-24 592.8,-12 592.8,-12 592.8,-6 598.8,0 604.8,0 604.8,0 648.21,0 648.21,0 654.21,0 660.21,-6 660.21,-12 660.21,-12 660.21,-24 660.21,-24 660.21,-30 654.21,-36 648.21,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="626.5" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">recheck</text>
+</g>
+<!-- compare&#45;&gt;recheck -->
+<g id="edge8" class="edge">
+<title>compare&#45;&gt;recheck</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M560.13,-34.76C568.16,-32.7 576.72,-30.51 584.91,-28.41"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="585.4,-30.52 590.87,-26.88 584.32,-26.32 585.4,-30.52"/>
+</g>
+<!-- independent_read&#45;&gt;compare -->
+<g id="edge6" class="edge">
+<title>independent_read&#45;&gt;compare</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M363.85,-25.35C400.41,-29.66 445.7,-35 478.45,-38.86"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="477.86,-40.97 484.27,-39.54 478.37,-36.66 477.86,-40.97"/>
+</g>
+</g>
+</svg>

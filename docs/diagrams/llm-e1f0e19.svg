@@ -1,0 +1,126 @@
+<svg width="498pt" height="224pt"
+ viewBox="0.00 0.00 498.00 224.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 209.4)">
+<title>flow</title>
+<!-- __start__ -->
+<g id="node&#45;__start__" class="node">
+<title>__start__</title>
+<path fill="#e9edf4" stroke="#c5cfdb" d="M42,-142C42,-142 12,-142 12,-142 6,-142 0,-136 0,-130 0,-130 0,-118 0,-118 0,-112 6,-106 12,-106 12,-106 42,-106 42,-106 48,-106 54,-112 54,-118 54,-118 54,-130 54,-130 54,-136 48,-142 42,-142"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-119.72" font-family="DejaVu Sans" font-size="12.00" fill="#46566f">start</text>
+</g>
+<!-- planner -->
+<g id="node&#45;planner" class="node">
+<title>planner</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M140.91,-142C140.91,-142 99,-142 99,-142 93,-142 87,-136 87,-130 87,-130 87,-118 87,-118 87,-112 93,-106 99,-106 99,-106 140.91,-106 140.91,-106 146.91,-106 152.91,-112 152.91,-118 152.91,-118 152.91,-130 152.91,-130 152.91,-136 146.91,-142 140.91,-142"/>
+<text xml:space="preserve" text-anchor="middle" x="119.95" y="-119.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">planner</text>
+</g>
+<!-- __start__&#45;&gt;planner -->
+<g id="edge1" class="edge">
+<title>__start__&#45;&gt;planner</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M54.31,-124C61.94,-124 70.46,-124 78.74,-124"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="78.55,-126.17 84.75,-124 78.55,-121.83 78.55,-126.17"/>
+</g>
+<!-- assistant -->
+<g id="node&#45;assistant" class="node">
+<title>assistant</title>
+<path fill="#172f49" stroke="#172f49" d="M246.57,-142C246.57,-142 197.91,-142 197.91,-142 191.91,-142 185.91,-136 185.91,-130 185.91,-130 185.91,-118 185.91,-118 185.91,-112 191.91,-106 197.91,-106 197.91,-106 246.57,-106 246.57,-106 252.57,-106 258.57,-112 258.57,-118 258.57,-118 258.57,-130 258.57,-130 258.57,-136 252.57,-142 246.57,-142"/>
+<text xml:space="preserve" text-anchor="middle" x="222.24" y="-119.72" font-family="DejaVu Sans" font-size="12.00" fill="#ffffff">assistant</text>
+</g>
+<!-- planner&#45;&gt;assistant -->
+<g id="edge10" class="edge">
+<title>planner&#45;&gt;assistant</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M153.24,-118C161.05,-117.66 169.52,-117.55 177.76,-117.68"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="177.48,-119.84 183.73,-117.82 177.58,-115.5 177.48,-119.84"/>
+</g>
+<!-- assistant&#45;&gt;planner -->
+<g id="edge6" class="edge">
+<title>assistant&#45;&gt;planner</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" stroke-dasharray="5,2" d="M185.54,-130.13C177.64,-130.4 169.22,-130.45 161.15,-130.26"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="161.32,-128.1 155.05,-130.06 161.18,-132.43 161.32,-128.1"/>
+</g>
+<!-- assistant&#45;&gt;assistant -->
+<g id="edge2" class="edge">
+<title>assistant&#45;&gt;assistant</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" stroke-dasharray="5,2" d="M203.53,-142.37C201.22,-151.2 207.46,-159 222.24,-159 232.4,-159 238.53,-155.31 240.61,-150.14"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="242.77,-150.47 240.87,-144.18 238.43,-150.28 242.77,-150.47"/>
+</g>
+<!-- tools -->
+<g id="node&#45;tools" class="node">
+<title>tools</title>
+<path fill="#dbf4ea" stroke="#74bfa8" d="M351.9,-195C351.9,-195 321.9,-195 321.9,-195 315.9,-195 309.9,-189 309.9,-183 309.9,-183 309.9,-171 309.9,-171 309.9,-165 315.9,-159 321.9,-159 321.9,-159 351.9,-159 351.9,-159 357.9,-159 363.9,-165 363.9,-171 363.9,-171 363.9,-183 363.9,-183 363.9,-189 357.9,-195 351.9,-195"/>
+<text xml:space="preserve" text-anchor="middle" x="336.9" y="-172.72" font-family="DejaVu Sans" font-size="12.00" fill="#095847">tools</text>
+</g>
+<!-- assistant&#45;&gt;tools -->
+<g id="edge7" class="edge">
+<title>assistant&#45;&gt;tools</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" stroke-dasharray="5,2" d="M258.89,-134.79C272.83,-140.79 288.74,-148.31 302.46,-155.39"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="301.31,-157.23 307.81,-158.19 303.33,-153.39 301.31,-157.23"/>
+</g>
+<!-- investigator -->
+<g id="node&#45;investigator" class="node">
+<title>investigator</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M370.23,-142C370.23,-142 303.57,-142 303.57,-142 297.57,-142 291.57,-136 291.57,-130 291.57,-130 291.57,-118 291.57,-118 291.57,-112 297.57,-106 303.57,-106 303.57,-106 370.23,-106 370.23,-106 376.23,-106 382.23,-112 382.23,-118 382.23,-118 382.23,-130 382.23,-130 382.23,-136 376.23,-142 370.23,-142"/>
+<text xml:space="preserve" text-anchor="middle" x="336.9" y="-119.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">investigator</text>
+</g>
+<!-- assistant&#45;&gt;investigator -->
+<g id="edge5" class="edge">
+<title>assistant&#45;&gt;investigator</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" stroke-dasharray="5,2" d="M258.89,-118.02C266.7,-117.71 275.14,-117.58 283.46,-117.64"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="283.33,-119.81 289.56,-117.73 283.39,-115.47 283.33,-119.81"/>
+</g>
+<!-- evaluator -->
+<g id="node&#45;evaluator" class="node">
+<title>evaluator</title>
+<path fill="#fdf1da" stroke="#e7b565" d="M363.48,-89C363.48,-89 310.32,-89 310.32,-89 304.32,-89 298.32,-83 298.32,-77 298.32,-77 298.32,-65 298.32,-65 298.32,-59 304.32,-53 310.32,-53 310.32,-53 363.48,-53 363.48,-53 369.48,-53 375.48,-59 375.48,-65 375.48,-65 375.48,-77 375.48,-77 375.48,-83 369.48,-89 363.48,-89"/>
+<text xml:space="preserve" text-anchor="middle" x="336.9" y="-66.72" font-family="DejaVu Sans" font-size="12.00" fill="#79400c">evaluator</text>
+</g>
+<!-- assistant&#45;&gt;evaluator -->
+<g id="edge3" class="edge">
+<title>assistant&#45;&gt;evaluator</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" stroke-dasharray="5,2" d="M250.51,-105.62C262.71,-99.12 277.42,-91.97 291.16,-85.79"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="291.78,-87.89 296.58,-83.4 290.03,-83.92 291.78,-87.89"/>
+</g>
+<!-- finalizer -->
+<g id="node&#45;finalizer" class="node">
+<title>finalizer</title>
+<path fill="#fdf1da" stroke="#e7b565" d="M358.6,-36C358.6,-36 315.19,-36 315.19,-36 309.19,-36 303.19,-30 303.19,-24 303.19,-24 303.19,-12 303.19,-12 303.19,-6 309.19,0 315.19,0 315.19,0 358.6,0 358.6,0 364.6,0 370.6,-6 370.6,-12 370.6,-12 370.6,-24 370.6,-24 370.6,-30 364.6,-36 358.6,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="336.9" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#79400c">finalizer</text>
+</g>
+<!-- assistant&#45;&gt;finalizer -->
+<g id="edge4" class="edge">
+<title>assistant&#45;&gt;finalizer</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" stroke-dasharray="5,2" d="M236.49,-105.62C249.33,-88.61 269.98,-63.28 291.57,-45 293.25,-43.58 295.01,-42.19 296.82,-40.83"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="297.85,-42.76 301.65,-37.4 295.34,-39.22 297.85,-42.76"/>
+</g>
+<!-- tools&#45;&gt;assistant -->
+<g id="edge11" class="edge">
+<title>tools&#45;&gt;assistant</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M309.66,-170.14C294.11,-163.85 274.25,-154.64 257.49,-146.03"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="258.62,-144.17 252.12,-143.22 256.61,-148.02 258.62,-144.17"/>
+</g>
+<!-- investigator&#45;&gt;assistant -->
+<g id="edge9" class="edge">
+<title>investigator&#45;&gt;assistant</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M291.37,-130.25C283.29,-130.42 274.86,-130.42 266.8,-130.23"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="266.97,-128.06 260.7,-130.03 266.83,-132.4 266.97,-128.06"/>
+</g>
+<!-- evaluator&#45;&gt;assistant -->
+<g id="edge8" class="edge">
+<title>evaluator&#45;&gt;assistant</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M308.7,-89.34C295.96,-96.13 280.48,-103.64 266.22,-110"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="265.36,-108 260.55,-112.48 267.1,-111.98 265.36,-108"/>
+</g>
+<!-- __end__ -->
+<g id="node&#45;__end__" class="node">
+<title>__end__</title>
+<path fill="#e9edf4" stroke="#c5cfdb" d="M457.23,-36C457.23,-36 427.23,-36 427.23,-36 421.23,-36 415.23,-30 415.23,-24 415.23,-24 415.23,-12 415.23,-12 415.23,-6 421.23,0 427.23,0 427.23,0 457.23,0 457.23,0 463.23,0 469.23,-6 469.23,-12 469.23,-12 469.23,-24 469.23,-24 469.23,-30 463.23,-36 457.23,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="442.23" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#46566f">end</text>
+</g>
+<!-- finalizer&#45;&gt;__end__ -->
+<g id="edge12" class="edge">
+<title>finalizer&#45;&gt;__end__</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M370.88,-18C382.4,-18 395.34,-18 406.96,-18"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="406.75,-20.17 412.95,-18 406.75,-15.83 406.75,-20.17"/>
+</g>
+</g>
+</svg>

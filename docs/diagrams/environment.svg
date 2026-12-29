@@ -1,0 +1,78 @@
+<svg width="659pt" height="87pt"
+ viewBox="0.00 0.00 659.00 87.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 72.4)">
+<title>flow</title>
+<!-- workspace -->
+<g id="node&#45;workspace" class="node">
+<title>workspace</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M72.66,-36C72.66,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 72.66,0 72.66,0 78.66,0 84.66,-6 84.66,-12 84.66,-12 84.66,-24 84.66,-24 84.66,-30 78.66,-36 72.66,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="42.33" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">workspace</text>
+</g>
+<!-- inspect -->
+<g id="node&#45;inspect" class="node">
+<title>inspect</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M168.57,-36C168.57,-36 129.66,-36 129.66,-36 123.66,-36 117.66,-30 117.66,-24 117.66,-24 117.66,-12 117.66,-12 117.66,-6 123.66,0 129.66,0 129.66,0 168.57,0 168.57,0 174.57,0 180.57,-6 180.57,-12 180.57,-12 180.57,-24 180.57,-24 180.57,-30 174.57,-36 168.57,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="149.12" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">inspect</text>
+</g>
+<!-- workspace&#45;&gt;inspect -->
+<g id="edge1" class="edge">
+<title>workspace&#45;&gt;inspect</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M85.04,-18C93.09,-18 101.49,-18 109.44,-18"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="109.18,-20.17 115.38,-18 109.18,-15.83 109.18,-20.17"/>
+</g>
+<!-- install_if_needed -->
+<g id="node&#45;install_if_needed" class="node">
+<title>install_if_needed</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M316.23,-58C316.23,-58 225.57,-58 225.57,-58 219.57,-58 213.57,-52 213.57,-46 213.57,-46 213.57,-34 213.57,-34 213.57,-28 219.57,-22 225.57,-22 225.57,-22 316.23,-22 316.23,-22 322.23,-22 328.23,-28 328.23,-34 328.23,-34 328.23,-46 328.23,-46 328.23,-52 322.23,-58 316.23,-58"/>
+<text xml:space="preserve" text-anchor="middle" x="270.9" y="-35.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">install if needed</text>
+</g>
+<!-- inspect&#45;&gt;install_if_needed -->
+<g id="edge2" class="edge">
+<title>inspect&#45;&gt;install_if_needed</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M180.96,-23.67C188.5,-25.05 196.84,-26.58 205.32,-28.14"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="204.84,-30.26 211.33,-29.24 205.62,-25.99 204.84,-30.26"/>
+</g>
+<!-- execute -->
+<g id="node&#45;execute" class="node">
+<title>execute</title>
+<path fill="#dbf4ea" stroke="#74bfa8" d="M417.39,-36C417.39,-36 373.23,-36 373.23,-36 367.23,-36 361.23,-30 361.23,-24 361.23,-24 361.23,-12 361.23,-12 361.23,-6 367.23,0 373.23,0 373.23,0 417.39,0 417.39,0 423.39,0 429.39,-6 429.39,-12 429.39,-12 429.39,-24 429.39,-24 429.39,-30 423.39,-36 417.39,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="395.31" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#095847">execute</text>
+</g>
+<!-- inspect&#45;&gt;execute -->
+<g id="edge6" class="edge">
+<title>inspect&#45;&gt;execute</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M180.76,-15.68C191.17,-14.99 202.87,-14.34 213.57,-14 264.5,-12.4 277.29,-12.46 328.23,-14 336.33,-14.24 344.97,-14.66 353.25,-15.13"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="352.92,-17.28 359.24,-15.48 353.18,-12.95 352.92,-17.28"/>
+</g>
+<!-- install_if_needed&#45;&gt;execute -->
+<g id="edge3" class="edge">
+<title>install_if_needed&#45;&gt;execute</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M328.45,-29.84C336.81,-28.33 345.29,-26.81 353.26,-25.38"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="353.52,-27.54 359.24,-24.3 352.76,-23.26 353.52,-27.54"/>
+</g>
+<!-- receipts -->
+<g id="node&#45;receipts" class="node">
+<title>receipts</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M517.8,-36C517.8,-36 474.39,-36 474.39,-36 468.39,-36 462.39,-30 462.39,-24 462.39,-24 462.39,-12 462.39,-12 462.39,-6 468.39,0 474.39,0 474.39,0 517.8,0 517.8,0 523.8,0 529.8,-6 529.8,-12 529.8,-12 529.8,-24 529.8,-24 529.8,-30 523.8,-36 517.8,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="496.1" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">receipts</text>
+</g>
+<!-- execute&#45;&gt;receipts -->
+<g id="edge4" class="edge">
+<title>execute&#45;&gt;receipts</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M429.75,-18C437.56,-18 445.97,-18 454.06,-18"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="454,-20.17 460.2,-18 454,-15.83 454,-20.17"/>
+</g>
+<!-- cleanup -->
+<g id="node&#45;cleanup" class="node">
+<title>cleanup</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M618.21,-36C618.21,-36 574.8,-36 574.8,-36 568.8,-36 562.8,-30 562.8,-24 562.8,-24 562.8,-12 562.8,-12 562.8,-6 568.8,0 574.8,0 574.8,0 618.21,0 618.21,0 624.21,0 630.21,-6 630.21,-12 630.21,-12 630.21,-24 630.21,-24 630.21,-30 624.21,-36 618.21,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="596.5" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">cleanup</text>
+</g>
+<!-- receipts&#45;&gt;cleanup -->
+<g id="edge5" class="edge">
+<title>receipts&#45;&gt;cleanup</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M530.14,-18C537.93,-18 546.32,-18 554.42,-18"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="554.37,-20.17 560.57,-18 554.37,-15.83 554.37,-20.17"/>
+</g>
+</g>
+</svg>

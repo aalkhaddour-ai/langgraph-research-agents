@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-__NONCE__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAIA experiment</title>
+<style>
+:root {--ink:#17243c;--sub:#54657b;--line:#dce3ed;--bg:#f4f6fa;--indigo:#5245c3;--pale:#eeecff;
+  --mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+* {box-sizing:border-box}
+body {margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+[hidden] {display:none!important}
+a {color:var(--indigo);text-decoration:none}
+button,select,input,.btn {padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit;background:#fff}
+select,input {height:37px;font-size:13px;max-width:100%}
+button,select,.btn {cursor:pointer}
+button:disabled {opacity:.5;cursor:default}
+button:not(:disabled):hover,.btn:hover,select:hover {border-color:#9b93dc;background:#faf9ff}
+:focus-visible {outline:3px solid #8277ef;outline-offset:1px}
+.wrap {width:min(1360px,94%);margin:auto}
+header {background:#16233e;color:white}
+header .wrap {min-height:53px;display:flex;align-items:center;gap:12px}
+header a {display:flex;align-items:center;gap:10px;font-size:16px;color:white;font-weight:650}
+header a span {font-weight:400;color:#d6ddeb;border-left:1px solid #5b6884;padding-left:12px}
+#commit {font:13px var(--mono);color:#c7d7f0}
+.private {margin-left:auto;color:#b9f4dc;font-size:12px;font-weight:600}
+.dim,small {color:var(--sub)}
+small {font-size:12px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.04em;margin-bottom:6px;overflow-wrap:anywhere}
+h2 {font-size:17px;letter-spacing:-.02em}
+h3 {font-size:15px}
+.row,.tools {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row {justify-content:space-between}
+.heading {margin:22px 0 16px}
+#metadata {font-size:13px;overflow-wrap:anywhere}
+.panel {background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 3px #16244104;margin-bottom:16px}
+.pad {padding:14px 18px}
+.metrics {display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.metric {padding:14px 19px;min-width:0}
+.metric+.metric {border-left:1px solid var(--line)}
+.metric strong {display:block;font-size:clamp(17px,2.1vw,25px);letter-spacing:-.035em;margin-top:3px}
+.metric span {font-size:12px;color:var(--sub);font-weight:550}
+.mono {font-family:var(--mono)}
+.chip {font-size:12px;padding:3px 8px;display:inline-flex;align-items:center;gap:6px;border-radius:6px;white-space:nowrap;font-weight:600}
+.good,.match {color:#106447;background:#dcf6e9}
+.bad,.miss {color:#a5363a;background:#ffe8e5}
+.warn,.error {color:#97501a;background:#fff0d6}
+.wait,.pending {color:#627288;background:#eef2f8}
+.info,.unscored {color:#4739ac;background:var(--pale)}
+.outage {color:#8b345f;background:#ffe4f2}
+.table {overflow:auto;border-radius:0 0 12px 12px}
+table {border-collapse:collapse;font-size:13px;white-space:nowrap;width:100%;text-align:right}
+td,th {padding:6px 12px;border-top:1px solid #edf0f5;font-weight:400}
+th {background:#f7f9fc;padding-block:7px;font-size:12px;font-weight:600;color:var(--sub)}
+.left {text-align:left}
+tbody tr:hover {background:#f9faff}
+.sep td {border-top:2px solid var(--line)}
+.bar {display:inline-flex;vertical-align:middle;background:#e8eaf3;width:64px;height:7px;overflow:hidden;border-radius:4px;margin-right:10px}
+.bar i {height:100%;background:#6458d6}
+.bar.alt i {background:#167e88}
+.pct {display:inline-block;min-width:43px;text-align:right;font-size:12px;margin-left:6px}
+.note {font-size:12px;color:var(--sub);padding:10px 18px;border-top:1px solid var(--line)}
+#matrix {table-layout:fixed;min-width:905px}
+#matrix th,#matrix td {text-align:center;padding:4px}
+#matrix .question {text-align:left}
+#matrix a {display:block;padding:4px 8px;border-radius:6px;font-weight:650}
+#matrix a:hover {box-shadow:inset 0 0 0 2px var(--indigo)}
+#matrix a.highlight {outline:2px solid var(--indigo)}
+#matrix .question a {font-weight:450;color:var(--ink);text-overflow:ellipsis;overflow:hidden}
+#matrix .id {width:52px;color:var(--sub);font:12px var(--mono)}
+#matrix .total {width:66px}
+#matrix .model {background:#eeeffb;color:#4339a7}
+#matrix .model.alt {background:#e2f2f4;color:#165c67}
+#matrix th.group {border-left:5px solid white;width:23%}
+#matrix td.group {border-left:5px solid white}
+#matrix th.question {padding-left:12px}
+#legend {display:flex;flex-wrap:wrap;gap:7px;margin:0 17px 12px}
+#legend .chip {font-weight:500}
+.foot {font-size:12px;color:var(--sub);margin:14px 0 26px}
+#nav {margin:16px 0}
+#nav select {width:min(380px,55vw)}
+#nav .btn {font-weight:600;color:var(--indigo)}
+#prompt {font-size:17px;letter-spacing:-.01em;line-height:1.5;font-weight:550;white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;margin-top:6px}
+#reference,#answer {font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+#reference {color:#145c50}
+#dispute {margin-top:10px;padding:10px 12px;border-radius:6px;overflow-wrap:anywhere}
+#variants {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.variant {padding:9px 11px;text-align:left;overflow:hidden;background:white}
+.variant[aria-pressed=true],.entry[aria-pressed=true] {border-color:var(--indigo);background:#f3f2ff;box-shadow:0 0 0 1px var(--indigo)}
+.variant .row {gap:4px;font-size:12px}
+.variant .clip {display:block;margin-top:5px;font-weight:550}
+.clip {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+#focus {margin:16px 0;overflow-wrap:anywhere}
+#focus .tools {margin-bottom:5px}
+#focus small {display:block;margin-top:7px}
+#answer {max-height:200px;overflow:auto}
+.trace {display:grid;grid-template-columns:minmax(255px,27%) minmax(0,1fr);gap:14px;align-items:start}
+.trace .panel {overflow:hidden}
+#eventList {max-height:min(70vh,780px);overflow:auto;padding:2px 10px 10px}
+#eventList>small {display:block;text-align:center;padding:14px}
+.entry {display:block;width:100%;margin-bottom:5px;text-align:left;padding:8px;border-color:transparent}
+.entry .row {flex-wrap:nowrap;gap:6px;justify-content:start}
+.entry .clip {font-weight:600;font-size:13px}
+.entry .type {font-size:11px;padding:2px 5px}
+.entry .hint {margin:4px 0 0 25px;display:block;font-size:12px}
+.entry .elapsed {margin-left:auto}
+.entry.failed {border-left:3px solid #d45e4c}
+#steps {margin-bottom:9px}
+#eventFilter {width:100%}
+#traceHead {padding:15px 16px 10px;overflow-wrap:anywhere}
+#tabs {display:flex;flex-wrap:wrap;gap:4px;padding:0 11px 9px;border-bottom:1px solid var(--line)}
+#tabs button {font-size:13px;padding:6px 9px;font-weight:580;border:none;color:#526174}
+#tabs button[aria-pressed=true] {background:var(--pale);color:var(--indigo)}
+#inspector {padding:14px 17px;overflow:auto;max-height:min(72vh,850px)}
+#inspector h3 {font-size:12px;color:var(--sub);font-weight:650;margin-bottom:5px;letter-spacing:.025em}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:13px/1.56 var(--mono);padding:13px 15px;border-radius:8px;background:#f5f7fb;color:#243651;margin:0 0 16px}
+pre:last-child {margin-bottom:0}
+pre.program {background:#172440;color:#e5e9f4}
+pre.summary {background:#edf1ff;color:#37357d;font-family:inherit}
+#fatal {color:#923530}
+@media (max-width:960px) {
+  .metrics {grid-template-columns:repeat(3,1fr);gap:0}
+  .metric {padding:10px 13px}
+  .metric:nth-child(4) {border:0}
+  #variants {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pad {padding:12px}
+  #matrix .question {position:sticky;left:0;background:white;box-shadow:3px 0 4px #203c5a12}
+  #matrix th.question {background:#f7f9fc}
+}
+@media (max-width:700px) {
+  .trace {grid-template-columns:1fr;gap:0}
+  #eventList {max-height:225px}
+  .metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric:nth-child(odd) {border:0}
+  .metric:nth-child(4) {border-left:1px solid var(--line)}
+  #nav select {width:calc(100vw - 150px)}
+  #matrix {min-width:885px}
+  #matrix th.group {width:31%}
+  .private {display:none}
+  #commit {margin-left:auto}
+  #inspector {max-height:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#overview" aria-label="GAIA experiment overview">
+    <svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true">
+      <path d="M5 19 13 6 22 17 5 19" fill="none" stroke="#99a9d8" stroke-width="2"/>
+      <circle cx="5" cy="19" r="4" fill="#9d91ff"/><circle cx="13" cy="6" r="4" fill="#c6d6fc"/><circle cx="22" cy="17" r="4" fill="#62dfc1"/>
+    </svg>
+    GAIA <span>Experiment explorer</span>
+  </a>
+  <span class="private">Private report</span><span id="commit"></span>
+</div></header>
+<main class="wrap">
+  <p id="fatal" role="alert"></p>
+  <section id="overview">
+    <div class="heading row">
+      <div><h1 id="name"></h1><p class="dim" id="metadata"></p></div>
+      <span class="chip" id="progress"></span>
+    </div>
+    <div class="panel metrics" id="metrics"></div>
+    <div class="panel">
+      <div class="row pad"><h2>Configurations</h2><small id="scope">First attempts · Reasoning off or low</small></div>
+      <div class="table"><table id="summary" aria-label="Model, agent and reasoning comparison"></table></div>
+      <p class="note" id="totalsNote"></p>
+    </div>
+    <div class="panel">
+      <div class="row pad">
+        <h2>Questions <small id="count"></small></h2>
+        <div class="tools">
+          <input type="search" id="find" placeholder="Search questions or answers" aria-label="Search questions or answers">
+          <select id="issue" aria-label="Filter by reported issue and number of affected attempts">
+            <option value="">All issue types</option>
+          </select>
+          <select id="filter" aria-label="Filter questions">
+            <option value="all">All results</option>
+            <option value="mixed">Mixed results</option>
+            <option value="miss">Any miss</option>
+            <option value="none">No matches</option>
+            <option value="approved">Approved misses</option>
+            <option value="unapproved">Unapproved matches</option>
+            <option value="unreviewed">No answer review</option>
+            <option value="tools">Tool issues</option>
+            <option value="error">Errors or outages</option>
+            <option value="open">Unfinished</option>
+          </select>
+        </div>
+      </div>
+      <div id="legend"></div>
+      <div class="table"><table id="matrix" aria-label="Results by question and configuration"></table></div>
+      <p class="note">Select a cell to compare answers and inspect its trace. Numbers are zero-based question indices. Refresh this page after rebuilding the report to see new attempts.</p>
+    </div>
+  </section>
+  <section id="detail" hidden>
+    <div class="row" id="nav">
+      <a class="btn" href="#overview">← Comparison</a>
+      <div class="tools">
+        <button id="prev" aria-label="Previous question">←</button>
+        <select id="questions" aria-label="Select question"></select>
+        <button id="next" aria-label="Next question">→</button>
+      </div>
+    </div>
+    <div class="panel pad">
+      <div class="row"><small id="questionMeta"></small><small id="file"></small></div>
+      <h2 id="prompt"></h2>
+      <p style="margin-top:9px"><small>Reference &nbsp;</small><span id="reference"></span></p>
+      <p class="warn" id="dispute" hidden></p>
+    </div>
+    <div id="variants" aria-label="Compare answers"></div>
+    <div class="panel pad" id="focus"></div>
+    <div class="trace" id="trace">
+      <aside class="panel">
+        <div class="pad">
+          <div class="row" id="steps"><h2>Timeline</h2><small id="size"></small></div>
+          <select id="eventFilter" aria-label="Filter events">
+            <option value="all">All events</option>
+            <option value="llm">Model requests</option>
+            <option value="tool">Tool calls</option>
+            <option value="research">Web research</option>
+            <option value="review">Reviews</option>
+            <option value="failed">Failed or incomplete</option>
+          </select>
+        </div>
+        <div id="eventList"></div>
+      </aside>
+      <article class="panel">
+        <div id="traceHead"></div>
+        <div id="tabs"></div>
+        <div id="inspector"></div>
+      </article>
+    </div>
+    <div id="compat" hidden class="panel pad"></div>
+  </section>
+  <p class="foot">This local snapshot contains private prompts and answers. Treat source text and code as untrusted. Only public model summaries are shown where available. Local cache checks do not include provider prompt caching.</p>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script nonce="__NONCE__">
+'use strict';
+// Render all captured text with textContent, including model code and web excerpts.
+const $ = id => document.getElementById(id);
+function add(parent, tag, text='', cls='') {
+  const item=document.createElement(tag);
+  item.textContent=text; item.className=cls; parent.append(item);
+  return item;
+}
+const chip = (parent,text,cls) => add(parent,'span',text,'chip '+cls);
+const clear = id => {const node=$(id); node.replaceChildren(); return node};
+const data=JSON.parse($('data').textContent);
+$('data').remove();
+const {configs,questions}=data;
+const groupSize=data.comparison?2:Math.min(4,configs.length);
+const n = v => Number(v||0).toLocaleString('en-US');
+const pad = i => String(i).padStart(2,'0');
+const sum = (rs,key) => rs.reduce((s,r)=>s+Number(r[key]||0),0);
+const amount = rs => rs.length ? '$'+sum(rs,'cost').toFixed(4)+(rs.some(r=>r.incomplete)?'†':'') : '—';
+const issues = r => Object.values(r?.tool_errors||{}).reduce((s,v)=>s+Number(v),0);
+const agent = c => c.agent==='llm'?'LLM':'Code';
+const effort = c => c.mode==='on'?'low':'off';
+const model = c => c.key[0].toUpperCase()+c.key.slice(1);
+const title = c => [model(c),agent(c),effort(c)].join(' · ');
+const url = (i,j) => '#q='+i+'&run='+j;
+const scored = rs => rs.filter(r=>typeof r?.match==='boolean');
+const hits = rs => rs.filter(r=>r?.match).length;
+const state = r => !r ? 'pending' : r.error==='ToolUnavailable' ? 'outage' :
+  r.error ? 'error' : r.match ? 'match' : r.match===false ? 'miss' : 'unscored';
+const labels={match:['✓','Exact'],miss:['×','Miss'],error:['!','Error'],outage:['U','Unavailable'],
+              unscored:['•','Unscored'],pending:['–','Pending']};
+
+function summary() {
+  const measured=data.comparison?groupSize:configs.length;
+  const all=questions.flatMap(q=>q.runs.slice(0,measured).filter(Boolean)), total=measured*questions.length;
+  const done=all.length===total, judged=scored(all);
+  const outages=all.some(r=>r.match===null);
+  document.title=data.name+' · GAIA';
+  $('commit').textContent=data.commit.slice(0,8); $('commit').title=data.commit;
+  $('name').textContent=data.label||(data.comparison?'Development comparison':configs.filter((_,j)=>j%groupSize===0).map(model).join(' vs '));
+  if(data.comparison) $('scope').textContent='Top totals cover the current run only. Select an answer for details.';
+  $('metadata').textContent=[data.name,data.cohort,data.started_at].filter(Boolean).join(' · ');
+  $('progress').textContent=done?'All attempts saved':'Partial snapshot';
+  $('progress').classList.add(done?'good':'info');
+  const metrics=[['Attempts saved', all.length+' / '+total],['Exact matches',judged.length?hits(judged)+' / '+judged.length:'Unscored'],
+    ['Model calls',n(sum(all,'calls'))],['Tokens',n(sum(all,'tokens'))],['Estimated USD',amount(all)]];
+  for (const [label,value] of metrics) {
+    const item=add($('metrics'),'div','','metric');
+    add(item,'span',label); add(item,'strong',value);
+    if (label==='Exact matches'&&outages&&all.every(r=>'match' in r)) {
+      add(item,'small',hits(all)+' / '+all.length+' including outages');
+    }
+  }
+  const header=$('summary').createTHead().insertRow();
+  [data.comparison?'Run':'Model','Agent','Effort','Saved','Exact match',...(outages?['All attempts']:[]),
+    'Reached review','Approved','Approved misses','Unapproved matches','Errors','Unavailable','Tool errors','Calls','Tokens','Mean time','Est. USD']
+    .forEach((label,i)=>add(header,'th',label,i<3?'left':''));
+  const body=$('summary').createTBody();
+  configs.forEach((c,j)=>{
+    const rows=questions.map(q=>q.runs[j]).filter(Boolean), count=rows.length;
+    const judged=scored(rows), pct=100*hits(judged)/judged.length, tr=body.insertRow();
+    if (j&&j%groupSize===0) tr.className='sep';
+    [data.comparison?model(c):c.model,agent(c),effort(c)].forEach(v=>add(tr,'td',v,'left'));
+    add(tr,'td',count+'/'+questions.length);
+    const cell=add(tr,'td','—');
+    if (judged.length) {
+      cell.replaceChildren();
+      add(add(cell,'span','',Math.floor(j/groupSize)%2?'bar alt':'bar'),'i').style.width=pct+'%';
+      add(cell,'strong',hits(judged)+'/'+judged.length);
+      add(cell,'span',Number(pct.toFixed(1))+'%','pct');
+    }
+    // Never mark an unscored prediction wrong while a batch is still in progress.
+    if (outages) add(tr,'td',count&&rows.every(r=>'match' in r)?hits(rows)+'/'+count:'—');
+    const countState=s=>rows.filter(r=>state(r)===s).length;
+    const reviews=rows.filter(r=>Number.isInteger(r.attempts_reviewed));
+    add(tr,'td',reviews.length?reviews.filter(r=>r.attempts_reviewed>0).length+'/'+reviews.length:'—');
+    [rows.filter(r=>r.verified).length,judged.filter(r=>r.verified&&!r.match).length,
+      judged.filter(r=>!r.verified&&r.match).length,countState('error'),countState('outage'),
+      rows.reduce((s,r)=>s+issues(r),0),sum(rows,'calls'),sum(rows,'tokens')]
+      .forEach(v=>add(tr,'td',count?n(v):'—'));
+    add(tr,'td',count?(sum(rows,'seconds')/count).toFixed(1)+'s':'—');
+    add(tr,'td',amount(rows));
+  });
+  $('totalsNote').textContent='Exact match ignores case and outer whitespace. Errors count as misses. '+
+    (outages?'Only the “All attempts” rate includes tool outages. ':'Tool outages are unscored. ')+
+    'Approval is the agent’s own assessment. Tokens include vision. † Partial pricing.';
+}
+
+function setupMatrix() {
+  for (const [s,[symbol,label]] of Object.entries(labels)) chip($('legend'),symbol+' '+label,s);
+  const head=$('matrix').createTHead(), first=head.insertRow(), second=head.insertRow();
+  add(first,'th','#','id').rowSpan=2;
+  add(first,'th','Question','question').rowSpan=2;
+  add(first,'th','Exact','total').rowSpan=2;
+  configs.forEach((c,j)=>{
+    if (j%groupSize===0) add(first,'th',model(c),Math.floor(j/groupSize)%2?'group model alt':'group model').colSpan=groupSize;
+    add(second,'th',agent(c)+' '+effort(c));
+  });
+  const body=$('matrix').createTBody();
+  if(questions.some(q=>q.dispute)) add($('filter'),'option','Disputed references').value='disputed';
+  for (const {index:i,question,runs,dispute} of questions) {
+    add($('questions'),'option',pad(i)+' · '+question.slice(0,100)).value=i;
+    const tr=body.insertRow(), judged=scored(runs);
+    add(tr,'td',pad(i),'id');
+    const prompt=add(add(tr,'td','','question'),'a');
+    if(dispute) chip(prompt,'Disputed reference','warn');
+    prompt.append(dispute?' '+question:question);
+    prompt.title=question; prompt.href=url(i,Math.max(0,runs.findIndex(Boolean)));
+    add(tr,'td',judged.length?hits(judged)+'/'+judged.length:'—');
+    runs.forEach((run,j)=>{
+      const s=state(run), [symbol,label]=labels[s];
+      const link=add(add(tr,'td','',j%groupSize?'':'group'),'a',symbol,s);
+      link.href=url(i,j);
+      link.title=[title(configs[j]),label,run?.error||run?.answer].filter(Boolean).join(' · ');
+      link.setAttribute('aria-label','Question '+i+' · '+link.title);
+    });
+  }
+  const counts=new Map();
+  for (const q of questions) for (const run of q.runs) {
+    for (const label of Object.keys(run?.issues||{})) counts.set(label,1+(counts.get(label)||0));
+  }
+  for (const [label,total] of [...counts].sort((a,b)=>b[1]-a[1])) {
+    add($('issue'),'option',label+' ('+total+')').value=label;
+  }
+  $('issue').onchange=$('filter').onchange=$('find').oninput=filterMatrix;
+  filterMatrix();
+}
+function filterMatrix() {
+  const pattern=$('find').value.trim().toLowerCase();
+  const filters={
+    all:()=>true,
+    mixed:rs=>hits(rs)>0&&hits(rs)<scored(rs).length,
+    miss:rs=>rs.some(r=>r?.match===false),
+    none:rs=>scored(rs).length>0&&!hits(rs),
+    approved:rs=>rs.some(r=>r?.verified&&r.match===false),
+    unapproved:rs=>rs.some(r=>r?.match===true&&!r.verified),
+    unreviewed:rs=>rs.some(r=>r?.attempts_reviewed===0),
+    disputed:(_,i)=>Boolean(questions[i].dispute),
+    tools:rs=>rs.some(r=>issues(r)||r?.failed_tool),
+    error:rs=>rs.some(r=>r?.error),
+    open:rs=>rs.some(r=>!r||state(r)==='unscored')
+  };
+  let count=0;
+  questions.forEach(({question,index,task_id,reference,runs},i)=>{
+    const text=[pad(index),question,task_id,reference,...runs.flatMap(r=>[r?.answer,r?.error])];
+    const row=$('matrix').tBodies[0].rows[i], issue=$('issue').value;
+    const affected=r=>issue&&r?.issues?.[issue]!=null;
+    const focus=runs.findIndex(issue?affected:Boolean);
+    row.cells[1].firstChild.href=url(i,Math.max(0,focus));
+    runs.forEach((r,j)=>row.cells[j+3].firstChild.classList.toggle('highlight',!!affected(r)));
+    const visible=(!issue||focus>=0)&&filters[$('filter').value](runs,i)&&text.join('\n').toLowerCase().includes(pattern);
+    row.hidden=!visible;
+    if (visible) count++;
+  });
+  $('count').textContent=count+' of '+questions.length;
+}
+
+// Hash links let the user bookmark any question × configuration pair.
+function compare(i,j) {
+  const q=questions[i], r=q.runs[j], c=configs[j];
+  $('prev').disabled=i===0; $('next').disabled=i===questions.length-1;
+  $('prev').onclick=()=>location.hash=url(i-1,j);
+  $('next').onclick=()=>location.hash=url(i+1,j);
+  $('questions').value=i;
+  $('questions').onchange=()=>location.hash=url($('questions').value,j);
+  $('questionMeta').textContent='Question '+pad(i)+' · '+q.task_id;
+  $('file').textContent=q.file_name;
+  $('prompt').textContent=q.question;
+  $('reference').textContent=q.reference??'Not scored yet';
+  $('dispute').hidden=!q.dispute;
+  $('dispute').textContent=q.dispute?'Disputed reference · Included in scoring. '+q.dispute:'';
+  clear('variants');
+  q.runs.forEach((run,k)=>{
+    const btn=add($('variants'),'button','','variant'), heading=add(btn,'div','','row');
+    btn.setAttribute('aria-pressed',j===k);
+    add(heading,'strong',title(configs[k]));
+    chip(heading,labels[state(run)][1],state(run));
+    btn.title=run?.error||run?.answer||(run?'No answer':'Awaiting attempt');
+    add(btn,'span',btn.title,'clip');
+    btn.onclick=()=>location.hash=url(i,k);
+  });
+  const focus=clear('focus'), line=add(focus,'div','','row'), tools=add(line,'div','','tools');
+  add(tools,'h2',title(c));
+  chip(tools,labels[state(r)][1],state(r));
+  if (!r) return;
+  chip(tools,r.verified?'Agent approved':'Unverified',r.verified?'good':'wait');
+  if (issues(r)) chip(tools,issues(r)+' tool errors','warn');
+  if (r.link) {
+    const link=add(line,'a','Open in Langfuse ↗','btn');
+    link.href=r.link; link.target='_blank'; link.rel='noreferrer noopener';
+  }
+  add(focus,'p',r.answer||r.error||'No answer').id='answer';
+  if (r.error) add(focus,'small',[r.failure_site,r.failed_tool,r.tool_error_code].filter(Boolean).join(' · '));
+  add(focus,'small',[n(r.calls)+' calls',n(r.input_tokens)+' input ('+n(r.cached_tokens)+' cached)',
+    n(r.output_tokens)+' output ('+n(r.reasoning_tokens)+' reasoning)',amount([r]),n(r.seconds)+'s',
+    r.cache_cleared?'Local cache cleared':'No cache confirmation'].join(' · '));
+}
+
+function parsed(value) {
+  if (typeof value==='string' && /^[\s]*[\[{]/.test(value)) {
+    try {return JSON.parse(value)} catch { /* Plain text containing brackets. */ }
+  }
+  return value;
+}
+function block(label,value,cls='') {
+  if (value==null || value==='') return;
+  add($('inspector'),'h3',label);
+  add($('inspector'),'pre',typeof value==='string'?value:JSON.stringify(value,null,2),cls);
+}
+function payload(label,value) {
+  const obj=parsed(value);
+  // Make generated programs readable without extracting or evaluating arbitrary HTML.
+  if (obj && typeof obj==='object' && !Array.isArray(obj)) {
+    for (const [k,v] of Object.entries(obj)) {
+      if (/^(program|python|code|script)$/.test(k)&&typeof v==='string') block(k,v,'program');
+    }
+  }
+  block(label,obj);
+}
+function messages(items) {
+  if (!Array.isArray(items)) return payload('Message',items);
+  for (const item of items) {
+    if (item.type==='reasoning') {
+      for (const s of item.summary||[]) block('Public reasoning summary',s.text,'summary');
+    } else if (Array.isArray(item.content)) {
+      for (const part of item.content) payload(item.role||part.type,part.text??part);
+    } else payload(item.role||item.type||'Message',item.content??item);
+  }
+}
+function result(e) {
+  const out=e.output||{};
+  if (e.kind==='tool') {
+    const {text,...details}=out;
+    payload('Observation',text);
+    block('Tool result',details);
+  } else {
+    if (out.incomplete_details) block('Incomplete response',out.incomplete_details);
+    if (out.output?.length) messages(out.output);
+    if (!$('inspector').childElementCount) block('Response',out);
+  }
+}
+function request(e) {
+  if (e.kind==='tool') return payload('Tool input',e.input);
+  const {input,instructions,text,...settings}=e.input||{};
+  block('Instructions',instructions);
+  messages(input);
+  block('Request settings',settings);
+}
+const failed = e => !(e.status>=200&&e.status<300) || e.output?.failed ||
+  e.output?.error || (e.kind==='llm'&&e.output?.status&&e.output.status!=='completed');
+const time = e => e.duration_ms>=1000?(e.duration_ms/1000).toFixed(2)+'s':n(e.duration_ms)+'ms';
+function inspect(e,k,run,diagnostics) {
+  const header=clear('traceHead'), tabs=clear('tabs');
+  const pages={};
+  if (e) {
+    const row=add(header,'div','','row');
+    add(row,'h2',pad(k+1)+' · '+e.name);
+    const status=e.kind==='llm'?(e.output?.status||e.status||'No response'):(failed(e)?'Failed':'Completed');
+    chip(row,status,failed(e)?'warn':'good');
+    add(header,'small',[e.input?.model,e.started_at,time(e)].filter(Boolean).join(' · '));
+    pages.Result=()=>result(e);
+    pages.Input=()=>request(e);
+    if (e.kind==='llm') {
+      if (e.input?.text) pages.Schema=()=>block('Requested output format',e.input.text);
+      pages.Usage=()=>{
+        block('Usage receipt',e.usage||{});
+        block('Provider usage',e.output?.usage);
+      };
+    }
+    pages['Raw JSON']=()=>block('Captured event',e);
+  } else add(header,'h2','Attempt details');
+  pages.Attempt=()=>{
+    const {packed,link,...summary}=run;
+    block('Attempt summary',summary);
+    for (const [field,v] of Object.entries(diagnostics)) block(field,v);
+  };
+  for (const [name,render] of Object.entries(pages)) {
+    const btn=add(tabs,'button',name);
+    btn.onclick=()=>{
+      for (const node of tabs.children) node.setAttribute('aria-pressed',node===btn);
+      clear('inspector').scrollTop=0; render();
+    };
+  }
+  tabs.firstChild.click();
+}
+
+function timeline({events,diagnostics},run) {
+  const list=$('eventList'), select=$('eventFilter');
+  select.value='all';
+  select.onchange=()=>{
+    clear('eventList').scrollTop=0;
+    let selected;
+    events.forEach((e,k)=>{
+      const show={all:true,llm:e.kind==='llm',tool:e.kind==='tool',failed:failed(e),
+        research:e.name==='web_search'||/^research[._]/.test(e.name),
+        review:/review|evaluat|verif|validat/i.test(e.name)}[select.value];
+      if (!show) return;
+      const btn=add(list,'button','',failed(e)?'entry failed':'entry');
+      if (run.issues?.[$('issue').value]===k) selected=btn;
+      const row=add(btn,'div','','row');
+      add(row,'small',pad(k+1),'mono');
+      chip(row,e.kind==='llm'?'LLM':'Tool','type '+(failed(e)?'bad':e.kind==='llm'?'info':'good'));
+      add(row,'span',e.name,'clip');
+      add(row,'small',time(e),'elapsed');
+      const usage=e.output?.usage||e.usage||{};
+      const hint=e.kind==='llm' ? [usage.input_tokens!=null?n(usage.input_tokens)+' in · '+n(usage.output_tokens)+' out':'',e.output?.status].filter(Boolean).join(' · ')
+        : (e.output?.error?.code||e.output?.error||e.input?.query||e.input?.text||e.output?.text||'');
+      if (hint) add(btn,'small',String(hint).slice(0,200),'hint clip');
+      btn.onclick=()=>{
+        for (const step of list.children) step.setAttribute('aria-pressed',step===btn);
+        inspect(e,k,run,diagnostics);
+      };
+    });
+    $('size').textContent=list.childElementCount+' of '+events.length;
+    if (list.firstChild) {
+      (selected||list.firstChild).click();
+      if (selected) list.scrollTop=selected.getBoundingClientRect().top-list.getBoundingClientRect().top;
+    }
+    else {
+      add(list,'small',events.length?'No matching events':'No captured events');
+      inspect(null,null,run,diagnostics);
+    }
+  };
+  select.onchange();
+}
+
+let version=0, restoreY=0;
+async function route() {
+  const current=++version, params=new URLSearchParams(location.hash.slice(1));
+  const i=Number(params.get('q')), j=Number(params.get('run'));
+  const detail=params.has('q')&&!!questions[i]&&!!configs[j];
+  if (detail&&!$('overview').hidden) restoreY=scrollY;
+  $('overview').hidden=detail; $('detail').hidden=!detail;
+  if (!detail) {window.scrollTo(0,restoreY); return}
+  window.scrollTo(0,0);
+  compare(i,j);
+  const run=questions[i].runs[j], compat=$('compat');
+  $('trace').hidden=true; compat.hidden=false;
+  if (!run) {compat.textContent='Awaiting this attempt.'; return}
+  compat.textContent='Loading captured events…';
+  try {
+    // Decompress only the active attempt. A later selection supersedes pending work.
+    const bytes=Uint8Array.from(atob(run.packed),s=>s.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const record=await new Response(stream).json();
+    if (version!==current) return;
+    timeline(record,run);
+    $('trace').hidden=false; compat.hidden=true;
+  } catch {
+    if (version===current) compat.textContent='Could not open this trace. Use a current browser with gzip DecompressionStream support.';
+  }
+}
+try {
+  summary(); setupMatrix(); window.onhashchange=route; route();
+} catch {
+  $('fatal').textContent='Could not display this snapshot. Rebuild the report and refresh.';
+}
+</script>
+</body>
+</html>

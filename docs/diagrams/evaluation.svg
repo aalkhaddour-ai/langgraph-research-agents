@@ -1,0 +1,108 @@
+<svg width="292pt" height="410pt"
+ viewBox="0.00 0.00 292.00 410.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 395.4)">
+<title>flow</title>
+<!-- questions -->
+<g id="node&#45;questions" class="node">
+<title>questions</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M65.16,-381C65.16,-381 12,-381 12,-381 6,-381 0,-375 0,-369 0,-369 0,-357 0,-357 0,-351 6,-345 12,-345 12,-345 65.16,-345 65.16,-345 71.16,-345 77.16,-351 77.16,-357 77.16,-357 77.16,-369 77.16,-369 77.16,-375 71.16,-381 65.16,-381"/>
+<text xml:space="preserve" text-anchor="middle" x="38.58" y="-358.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">questions</text>
+</g>
+<!-- fresh_agent -->
+<g id="node&#45;fresh_agent" class="node">
+<title>fresh_agent</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M122.78,-312C122.78,-312 58.38,-312 58.38,-312 52.38,-312 46.38,-306 46.38,-300 46.38,-300 46.38,-288 46.38,-288 46.38,-282 52.38,-276 58.38,-276 58.38,-276 122.78,-276 122.78,-276 128.78,-276 134.78,-282 134.78,-288 134.78,-288 134.78,-300 134.78,-300 134.78,-306 128.78,-312 122.78,-312"/>
+<text xml:space="preserve" text-anchor="middle" x="90.58" y="-289.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">fresh agent</text>
+</g>
+<!-- questions&#45;&gt;fresh_agent -->
+<g id="edge1" class="edge">
+<title>questions&#45;&gt;fresh_agent</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M51.97,-344.75C58.11,-336.84 65.49,-327.33 72.14,-318.76"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="73.85,-320.09 75.94,-313.86 70.42,-317.43 73.85,-320.09"/>
+</g>
+<!-- predictions -->
+<g id="node&#45;predictions" class="node">
+<title>predictions</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M121.28,-243C121.28,-243 59.88,-243 59.88,-243 53.88,-243 47.88,-237 47.88,-231 47.88,-231 47.88,-219 47.88,-219 47.88,-213 53.88,-207 59.88,-207 59.88,-207 121.28,-207 121.28,-207 127.28,-207 133.28,-213 133.28,-219 133.28,-219 133.28,-231 133.28,-231 133.28,-237 127.28,-243 121.28,-243"/>
+<text xml:space="preserve" text-anchor="middle" x="90.58" y="-220.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">predictions</text>
+</g>
+<!-- fresh_agent&#45;&gt;predictions -->
+<g id="edge2" class="edge">
+<title>fresh_agent&#45;&gt;predictions</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M90.58,-275.75C90.58,-268.3 90.58,-259.44 90.58,-251.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="92.75,-251.44 90.58,-245.24 88.41,-251.44 92.75,-251.44"/>
+</g>
+<!-- seal -->
+<g id="node&#45;seal" class="node">
+<title>seal</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M67.58,-174C67.58,-174 37.58,-174 37.58,-174 31.58,-174 25.58,-168 25.58,-162 25.58,-162 25.58,-150 25.58,-150 25.58,-144 31.58,-138 37.58,-138 37.58,-138 67.58,-138 67.58,-138 73.58,-138 79.58,-144 79.58,-150 79.58,-150 79.58,-162 79.58,-162 79.58,-168 73.58,-174 67.58,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="52.58" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">seal</text>
+</g>
+<!-- predictions&#45;&gt;seal -->
+<g id="edge3" class="edge">
+<title>predictions&#45;&gt;seal</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M80.79,-206.75C76.4,-198.99 71.13,-189.7 66.34,-181.27"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="68.31,-180.33 63.36,-176.01 64.53,-182.47 68.31,-180.33"/>
+</g>
+<!-- cost_log -->
+<g id="node&#45;cost_log" class="node">
+<title>cost_log</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M150.91,-174C150.91,-174 108.25,-174 108.25,-174 102.25,-174 96.25,-168 96.25,-162 96.25,-162 96.25,-150 96.25,-150 96.25,-144 102.25,-138 108.25,-138 108.25,-138 150.91,-138 150.91,-138 156.91,-138 162.91,-144 162.91,-150 162.91,-150 162.91,-162 162.91,-162 162.91,-168 156.91,-174 150.91,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="129.58" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">cost log</text>
+</g>
+<!-- predictions&#45;&gt;cost_log -->
+<g id="edge8" class="edge">
+<title>predictions&#45;&gt;cost_log</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M100.62,-206.75C105.14,-198.99 110.54,-189.7 115.46,-181.27"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="117.28,-182.45 118.52,-176 113.53,-180.26 117.28,-182.45"/>
+</g>
+<!-- score -->
+<g id="node&#45;score" class="node">
+<title>score</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M151.58,-105C151.58,-105 121.58,-105 121.58,-105 115.58,-105 109.58,-99 109.58,-93 109.58,-93 109.58,-81 109.58,-81 109.58,-75 115.58,-69 121.58,-69 121.58,-69 151.58,-69 151.58,-69 157.58,-69 163.58,-75 163.58,-81 163.58,-81 163.58,-93 163.58,-93 163.58,-99 157.58,-105 151.58,-105"/>
+<text xml:space="preserve" text-anchor="middle" x="136.58" y="-82.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">score</text>
+</g>
+<!-- seal&#45;&gt;score -->
+<g id="edge4" class="edge">
+<title>seal&#45;&gt;score</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M74.21,-137.75C84.71,-129.37 97.45,-119.21 108.67,-110.26"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="109.82,-112.12 113.31,-106.56 107.11,-108.73 109.82,-112.12"/>
+</g>
+<!-- report -->
+<g id="node&#45;report" class="node">
+<title>report</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M153.03,-36C153.03,-36 120.12,-36 120.12,-36 114.12,-36 108.12,-30 108.12,-24 108.12,-24 108.12,-12 108.12,-12 108.12,-6 114.12,0 120.12,0 120.12,0 153.03,0 153.03,0 159.03,0 165.03,-6 165.03,-12 165.03,-12 165.03,-24 165.03,-24 165.03,-30 159.03,-36 153.03,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="136.58" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">report</text>
+</g>
+<!-- score&#45;&gt;report -->
+<g id="edge5" class="edge">
+<title>score&#45;&gt;report</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M136.58,-68.75C136.58,-61.3 136.58,-52.44 136.58,-44.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="138.75,-44.44 136.58,-38.24 134.41,-44.44 138.75,-44.44"/>
+</g>
+<!-- attachments -->
+<g id="node&#45;attachments" class="node">
+<title>attachments</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M178.53,-381C178.53,-381 106.62,-381 106.62,-381 100.62,-381 94.62,-375 94.62,-369 94.62,-369 94.62,-357 94.62,-357 94.62,-351 100.62,-345 106.62,-345 106.62,-345 178.53,-345 178.53,-345 184.53,-345 190.53,-351 190.53,-357 190.53,-357 190.53,-369 190.53,-369 190.53,-375 184.53,-381 178.53,-381"/>
+<text xml:space="preserve" text-anchor="middle" x="142.58" y="-358.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">attachments</text>
+</g>
+<!-- attachments&#45;&gt;fresh_agent -->
+<g id="edge6" class="edge">
+<title>attachments&#45;&gt;fresh_agent</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M129.19,-344.75C123.05,-336.84 115.67,-327.33 109.02,-318.76"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="110.74,-317.43 105.22,-313.86 107.31,-320.09 110.74,-317.43"/>
+</g>
+<!-- references -->
+<g id="node&#45;references" class="node">
+<title>references</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M251.53,-174C251.53,-174 191.62,-174 191.62,-174 185.62,-174 179.62,-168 179.62,-162 179.62,-162 179.62,-150 179.62,-150 179.62,-144 185.62,-138 191.62,-138 191.62,-138 251.53,-138 251.53,-138 257.53,-138 263.53,-144 263.53,-150 263.53,-150 263.53,-162 263.53,-162 263.53,-168 257.53,-174 251.53,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="221.58" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">references</text>
+</g>
+<!-- references&#45;&gt;score -->
+<g id="edge7" class="edge">
+<title>references&#45;&gt;score</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M199.69,-137.75C189.07,-129.37 176.17,-119.21 164.82,-110.26"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="166.33,-108.69 160.12,-106.55 163.64,-112.1 166.33,-108.69"/>
+</g>
+</g>
+</svg>

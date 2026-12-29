@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GAIA · Agent field guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fa;color:#1c3147;font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#11283c;color:white}header>div,main{max-width:1512px;padding:0 4vw;margin:auto}header>div,.row,nav,.tabs,.stat{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{padding-block:14px;justify-content:space-between}nav{gap:4px}nav button{color:#c9d6e5;background:none;border:0}nav button.on,nav button:hover{background:#29465d;color:white}header b{font-size:18px;letter-spacing:-.4px}header b span{color:#76e4ca}main{padding-block:26px 56px}
+h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(25px,3vw,39px);line-height:1.16;letter-spacing:-1.1px}h2{font-size:21px;letter-spacing:-.4px}h3{font-size:17px}p{max-width:83ch}
+small,.sub{color:#597086;font-size:13px}.eyebrow{font:bold 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px;color:#08735e;margin-bottom:8px}header small{font-size:11px;color:#b1ccdf;letter-spacing:1.3px}
+a{color:#2455a1;text-decoration:underline;text-underline-offset:3px}button,select,input{font:inherit;font-size:14px;border:1px solid #d5dfe9;background:white;color:#1b3c58;padding:8px 12px;border-radius:8px;cursor:pointer;max-width:100%}button:disabled{opacity:.45;cursor:default}button:hover,button.on{color:#154da2;background:#eff5ff;border-color:#789fdb}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #36b299}button.primary{background:#185c53;color:#fff;border:0}.row{margin-bottom:14px}.push{margin-left:auto}.grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:238px minmax(0,1fr)}section,aside,.card,article{background:white;border:1px solid #dae2eb;border-radius:14px;padding:20px;min-width:0}aside{padding:10px;height:max-content;max-height:80vh;overflow:auto;position:sticky;top:15px}aside button,aside a{display:block;width:100%;text-align:left;border:1px solid transparent;text-decoration:none;padding:7px 10px;font-size:14px}aside a:hover{background:#ecf3f9}.label{margin:14px 8px 4px;font-size:11px;letter-spacing:1px;font-weight:bold;text-transform:uppercase;color:#697f92}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{border-radius:5px;padding:3px 8px;background:#edf1f7;color:#46617d;font-size:12px;font-weight:600}.hit{color:#086449;background:#ddf6eb}.miss{color:#a5362b;background:#ffebe7}.warn{color:#865213;background:#fff2d6}
+.map{background:#fafbfd;border-radius:10px;border:1px solid #e6ecf5;overflow:auto;padding:12px;text-align:center;margin:15px 0}.map svg,.figure svg{width:100%;height:auto;max-height:460px;vertical-align:middle}.map.large svg{max-height:none;min-width:980px}.node{cursor:pointer}.node.active path,.node:hover path{stroke:#00765c;stroke-width:3}.node.active{filter:drop-shadow(0 2px 3px #68bc9bba)}.node.seen:not(.active) path{stroke:#23a284;stroke-width:2}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#51667a}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ink);margin-right:6px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:570px;overflow:auto;background:#12273b;color:#e3edf6;padding:15px;border-radius:8px;font:13px/1.55 ui-monospace,monospace}code{font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}p code,li code,td code{background:#edf1f7;color:#244781;border-radius:4px;padding:2px 4px}summary{cursor:pointer;font-weight:600}.stats{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}.stat{padding:15px 17px;gap:3px;display:grid}.stat b{font-size:26px;letter-spacing:-.6px}.intro{background:linear-gradient(112deg,#18364f,#123d43);color:#fff;padding:27px;border-radius:15px;margin-bottom:18px}.intro p{color:#e0eaf3}.intro .eyebrow{color:#80ead2}.intro h1{max-width:28ch}.intro button{background:#c9f3e7;color:#15423a;font-weight:600;border:0;margin:6px 6px 0 0}
+.scroller{overflow:auto}table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e7ecf2}th{background:#f3f6fa;font-weight:600;white-space:nowrap}tr:last-child td{border-bottom:0}.chart{display:grid;gap:13px}.chartrow{font-size:13px;display:grid;align-items:center;gap:9px;grid-template-columns:130px 1fr 78px}.rail{background:#edf0f6;border-radius:4px;height:11px}.bar{height:100%;border-radius:4px;background:#4970b0}.green{background:#138573}.metric{font-variant-numeric:tabular-nums;text-align:right;font-size:12px}
+article{max-width:1000px;padding:clamp(17px,3vw,41px);font-size:16px;line-height:1.7;overflow-wrap:anywhere}article h2{scroll-margin:20px;margin-top:35px;padding-top:22px;border-top:1px solid #dfe5ec;font-size:25px}article h3{margin-top:24px}article p{margin-bottom:14px}article blockquote{margin:20px 0;background:#edf9f5;border-left:3px solid #008473;padding:16px}article blockquote p{margin:0}article ul,article ol{padding-left:22px}article li{margin:7px 0}article table{display:block;overflow:auto;margin:18px 0;font-size:14px}.figure{display:block;width:100%;padding:16px;background:#fafbfd}.figure small{display:block;text-align:left;margin-top:10px}.result{font-size:20px;font-weight:bold;margin:8px 0;overflow-wrap:anywhere}
+.traceview .map svg{max-height:290px}.traceview .map.large svg{max-height:none}.traceview{margin-top:14px;padding:16px}.tabs{gap:4px;margin:12px 0}.tabs button{padding:6px 9px;font-size:12px}.event{width:100%;text-align:left;font-size:13px}.traceview pre{margin:0;font-size:12px;max-height:460px}.qbox{max-height:255px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.qbox p{max-width:none}.traceview .row{gap:6px}.traceview input{width:100%;padding:0;accent-color:#00765c}.arrow{padding:5px 10px}.note{border-left:3px solid #4f80c9;padding:9px 15px;background:#eef5ff;margin:14px 0}.traceview select{flex:1;min-width:0}details{margin-top:12px}.hide{display:none!important}.distinct{padding-bottom:12px;border-bottom:1px solid #e4e9f1}
+@media(max-width:920px){.grid{grid-template-columns:1fr}aside{position:static;max-height:200px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header>div{gap:7px}main{padding-block:15px}nav button{padding:7px}header small{display:none}header nav{width:100%}.card,section{padding:14px}}
+@media(max-width:480px){main{padding-inline:10px}.chartrow{grid-template-columns:100px 1fr 65px}.stat b{font-size:21px}.stat{padding:11px}.row{gap:7px}.intro{padding:19px}.traceview{padding:10px}.legend{gap:6px}nav button{font-size:13px}.map{padding:4px}}
+</style>
+<header><div><b><span>◈</span> GAIA / Agent field guide</b><nav id="nav"></nav><small>PRIVATE · OFFLINE</small></div></header>
+<main id="app"></main><script type="application/json" id="data">/*DATA*/</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id), app=$('app');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=n=>n.toLocaleString('en-US'), usd=x=>x==null?'—':'$'+Number(x).toFixed(4), sum=(rows,k)=>rows.reduce((s,r)=>s+Number(r[k]||0),0);
+const names={home:'Overview',map:'Workflows',trace:'Trace lab',compare:'Experiments',study:'Case study'};
+const opts=(items,v)=>items.map(([k,t])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(t)}</option>`).join('');
+const stat=(k,v,t)=>`<div class="card stat"><small>${k}</small><b>${v}</b><small>${t}</small></div>`;
+const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`;
+const title=(t,p)=>`<h1>${t}</h1><p class="sub">${p}</p>`;
+const legend=`<div class="legend"><span style="--ink:#172f49">Routing</span><span style="--ink:#a5ace5">Processing</span><span style="--ink:#74bfa8">Tools</span><span style="--ink:#e7b565">Review & output</span>Dashed arrow · conditional</div>`;
+const labels={'basic':'Basic assistant','page':'Page reader',web:'Web research',delegate:'Delegated computation','llm-review':'LLM · review','code-review':'Code · review','llm-direct':'LLM · direct','code-direct':'Code · direct','llm-final':'LLM · final call','code-final':'Code · final call','code-e1f0e19':'First Code graph','llm-e1f0e19':'First LLM graph','code-f1547c1':'Solver delegation','code-ce60747':'Shared formatting','code-2a87085':'Before execution audit',planning:'Planning',evidence:'Evidence library',environment:'Workspace',audit:'Program validation',verification:'Evidence review',decisions:'Answer modes',video:'Video analysis',image:'Visual state',format:'Formatting',recovery:'Recovery',evaluation:'Evaluation',system:'Whole system',sum:'Sum verification',classification:'Item audit',ranked:'Ranked search'};
+const graphKind={compiled:'LangGraph · current',historical:'LangGraph · historical',explanatory:'Explanatory flow'};
+const svg=(name,id)=>data.graphs[name].svg.replace(/id="/g,'id="'+id+'-');
+function displayMap(name,id){return `<div class="map" id="${id}">${svg(name,id)}</div>`}
+function bars(values,max){return `<div class="chart">${values.map(([k,n,t,g])=>`<div class="chartrow"><span>${esc(k)}</span><div class="rail"><div class="bar ${g?'green':''}" style="width:${max?100*n/max:0}%"></div></div><b class="metric">${esc(t)}</b></div>`).join('')}</div>`}
+function home(){
+ app.innerHTML=`<div class="intro"><div class="eyebrow">Engineering notebook · GAIA Level 1</div><h1>From question to verified answer</h1><p>Follow a LangGraph agent through planning, evidence, execution and review. Inspect a recorded run alongside the Python that routes it.</p><button onclick="go('map')">Explore the Code agent →</button><button onclick="go('trace')">Replay a run</button></div>
+ <div class="stats">${stat('Course · Code','19 / 20','95% · community reference')}${stat('Holdout · Code','10 / 13','76.9% · validation')}${stat('Holdout · LLM','9 / 13','69.2% · validation')}${stat('Model cost · 66 attempts','$1.03','4 missing usage records')}</div>
+ <div class="grid"><section><div class="eyebrow">Compiled graph</div><h2>Code agent · review enabled</h2>${displayMap('code-review','overview')}${legend}</section>
+ <section><div class="eyebrow">Paired development runs</div><h2>Correct answers across both agents</h2><p class="sub">40 attempts per revision · 20 questions × 2 agents · Luna low</p>
+ ${bars([['eac0cb8',17,'17 / 40'],['2a87085',20,'20 / 40'],['13b71e8',22,'22 / 40',1]],40)}
+ <h3 style="margin-top:30px">Model calls</h3>${bars([['eac0cb8',529,'529'],['2a87085',742,'742'],['13b71e8',613,'613',1]],800)}
+ <p class="note">Two more matches and 129 fewer calls in the last comparison. The earliest run had different retrieval and budget settings.</p>
+ <p class="sub">The course, development and holdout sets are distinct. The sealed results at 7a0803f predate the final offline checks. No official leaderboard score is implied.</p>
+ <button onclick="go('study')">Read the engineering decisions →</button></section></div>`
+}
+let chart='code-review';
+function workflow(name=chart){
+ chart=name;
+ const g=data.graphs[name];
+ app.innerHTML=`<div class="grid layout"><aside>${Object.entries(graphKind).map(([v,t])=>`<div class="label">${t}</div>`+Object.keys(labels).filter(k=>data.graphs[k].origin===v).map(k=>`<button data-name="${k}" class="${name===k?'on':''}">${labels[k]}</button>`).join('')).join('')}</aside>
+ <section><div class="eyebrow">${graphKind[g.origin]} ${g.origin==='historical'?'· '+name.split('-')[1]:''}</div><div class="row"><h2>${labels[name]}</h2><button class="push" id="zoom">Zoom</button></div>
+ <p class="sub">${g.origin==='compiled'?'Select a node for the current Python implementation. The diagram shows reachable paths.':g.origin==='historical'?'Pinned graph builder recompiled with inert nodes. The archived topology may differ from the current source.':'Conceptual operations within or between nodes. Arrows explain data flow and possible outcomes.'}</p>${displayMap(name,'big')}${legend}<div id="source"></div>
+ ${g.mermaid?'<details><summary>LangGraph draw_mermaid() output</summary><pre>'+esc(g.mermaid)+'</pre></details>':''}</section></div>`
+ $('zoom').onclick=()=>$('big').classList.toggle('large')
+ document.querySelectorAll('aside button').forEach(b=>b.onclick=()=>workflow(b.dataset.name))
+ const selected=document.querySelector('aside .on');selected.parentElement.scrollTop=selected.offsetTop-80;
+ const code=(el)=>{let key=el.querySelector('title').textContent;let src=data.source[name.split('-')[0]+'.'+key]||data.source[key];
+ $('big').querySelectorAll('.node').forEach(n=>n.classList.toggle('active',n===el))
+ $('source').innerHTML=`<div class="note"><b>${esc(key)}</b><br>${esc(g.edges.filter(e=>e[0]===key).map(e=>'→ '+e[1]).join('  ')||'End of path')}</div>`+(src&&g.origin==='compiled'?`<small>${esc(src.file)} · line ${src.line}</small><pre>${esc(src.code)}</pre>`:'')
+ };
+ $('big').querySelectorAll('.node').forEach(el=>{el.onclick=()=>code(el);el.setAttribute('tabindex','0');el.onkeydown=e=>{if(e.key==='Enter')code(el)}})
+ if(g.origin==='compiled')code([...$('big').querySelectorAll('.node')].find(n=>!n.querySelector('title').textContent.startsWith('__')))
+}
+
+let cohort='course',q=3,other='llm',pos=[0,0],tab=['Result','Result'];
+const variants=()=>cohort==='development'?['code','llm','prior-code','prior-llm']:['code','llm'];
+let who=['code','llm'];
+const get=(a)=>data.runs[`${a.startsWith('prior')?'earlier':cohort}-${q}-${a.split('-').pop()}`];
+const historicalDecision={planner:'planner',assistant:'assistant',researcher:'research',program_reviewer:'reviewer',compiler:'compiler',evaluator:'evaluator',investigator:'investigator',final_decision:'finalizer'};
+const currentDecision={planner:'planner',assistant:'director',researcher:'researcher',program_reviewer:'program_reviewer',compiler:'code_writer',evaluator:'answer_evaluator',investigator:'delegated_researcher',final_decision:'director',state_reader:'code_writer',execute_python:'python_runner',capability_planner:'director',solver_tools:'director'};
+const toolStage={research_intent:'interpret','research.search_batch':'discover','research.rank_fusion':'rank',research_rank:'rank','research.read_sources':'read',research_reader:'read',research_coverage:'coverage'};
+function displayValue(x){if(Array.isArray(x)&&x.length===1&&typeof x[0]==='string')return displayValue(x[0]);if(typeof x==='string'){try{return JSON.stringify(JSON.parse(x),null,2)}catch{return x}}return JSON.stringify(x,null,2)??'Unavailable in this trace'}
+function result(e){
+ const parts=e.output?.output?.filter?.(x=>x.type==='message').flatMap(x=>x.content.map(y=>y.text));
+ return parts?.length===1?parts[0]:parts?.length?parts:e.output
+}
+function pane(j){
+ const a=who[j],r=get(a),i=pos[j],e=r.events[i], subset=!!toolStage[e?.name],agent=r.agent;
+ const key=subset?'web':a==='prior-code'?'code-2a87085':agent+'-review', steps=r.events;
+ const node=x=>{
+  if(subset)return toolStage[x.name];
+  if(a==='prior-code')return historicalDecision[x.name]||({capability_planner:'planner',solver_tools:'planner',state_reader:'compiler',execute_python:'execute'}[x.name])||'acquire';
+  if(agent==='llm'&&['compiler','state_reader','program_reviewer','execute_python'].includes(x.name))return 'code_delegate';
+  return currentDecision[x.name]||'tool_executor';
+ };
+
+ const summaries=e?.output?.output?.flatMap?.(v=>v.type==='reasoning'?v.summary?.map(s=>s.text)||[]:[])||[];
+ const tabs=['Result','Input','Instructions','Schema','Public summary','Usage','Program','Executions','Reviews','Raw'];
+ const input=e?.input??{};
+ const values={Result:e?result(e):null,Input:input.input??input,Instructions:input.instructions,Schema:input.text?.format,Usage:e?.usage,'Public summary':summaries.length?summaries:null,Program:r.audit.programs?.length?r.audit.programs:null,Executions:r.audit.executions?.length?r.audit.executions:null,Reviews:r.audit.attempts?.length?r.audit.attempts:null,Raw:e};
+ const z=$('pane'+j);
+ z.innerHTML=`<div class="row"><select aria-label="Run ${j+1}" id="profile${j}">${opts(variants().map(v=>[v,(v.includes('code')?'Code':'LLM')+' · '+(v.startsWith('prior')?'2a87085':cohort==='development'?'13b71e8':'7a0803f')]),a)}</select>
+ ${r.exact_match==null?tag('Outage','warn'):r.exact_match?tag('Match','hit'):tag('Miss','miss')}${tag(r.verified?'Approved':'Unapproved',r.verified?'hit':'')}</div>
+ <div class="result">${esc(r.answer||r.error)}</div><small>${r.calls} calls · ${f(r.tokens)} tokens · ${usd(r.cost)} · ${Number(r.seconds).toFixed(1)}s · ${r.errors} tool errors</small>
+ ${displayMap(key,'tr'+j)}<p class="sub">${subset?'Web research subgraph':'Parent graph'} · ${esc(e?node(e):'No mapping')} · inferred location</p>
+ <div class="row"><button class="arrow" id="prev${j}" ${i===0?'disabled':''} aria-label="Previous event">←</button><select class="event" id="event${j}" aria-label="Recorded event">${opts(steps.map((d,k)=>[k,(k+1)+' · '+d.kind+' · '+d.name+(d.status>=400?' ⚠':'')]),i)}</select><button class="arrow" id="next${j}" ${i>=steps.length-1?'disabled':''} aria-label="Next event">→</button></div>
+ <input type="range" min="0" max="${steps.length-1}" value="${i}" id="slider${j}" aria-label="Event number">
+ <small>Event ${i+1} of ${steps.length} · ${esc(e?.status)} · ${Math.round(e?.duration_ms||0)} ms · ${usd(e?.usage?.estimated_usd)}</small>
+ <div class="tabs">${tabs.map(t=>`<button class="${t===tab[j]?'on':''}" ${values[t]==null?'disabled':''}>${t}</button>`).join('')}</div>
+ <pre>${esc(displayValue(values[tab[j]]))}</pre>`;
+ const change=k=>{pos[j]=k;tab[j]='Result';pane(j)};
+ $('profile'+j).onchange=ev=>{who[j]=ev.target.value;change(0)}
+ $('prev'+j).onclick=()=>change(i-1);$('next'+j).onclick=()=>change(i+1);
+ $('event'+j).onchange=ev=>change(+ev.target.value);$('slider'+j).onchange=ev=>change(+ev.target.value);
+ z.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab[j]=b.textContent;pane(j)})
+ z.querySelectorAll('.node').forEach(n=>{
+   const k=n.querySelector('title').textContent;
+   if(e&&node(e)===k)n.classList.add('active');
+   if(steps.slice(0,i).some(x=>node(x)===k))n.classList.add('seen');
+   const found=steps.findIndex(x=>node(x)===k);if(found>=0)n.onclick=()=>change(found)
+ })
+}
+function trace(){
+ let questions=data.questions[cohort],item=questions[q];
+ app.innerHTML=title('Trace lab','Luna · low effort · review enabled. Compare two runs of the same question. Event order is recorded. Highlights show corresponding roles in the current graphs. The earlier Code run uses its pinned graph. Unlogged transitions are omitted.')+
+ `<div class="row"><select id="set" aria-label="Cohort">${opts([['course','Course · 20'],['development','Development · 20'],['holdout','Holdout · 13']],cohort)}</select><select id="question" style="flex:1;min-width:120px" aria-label="Question">${opts(questions.map((t,i)=>[i,'#'+i+' · '+t.text.slice(0,84)]),q)}</select></div>
+ <section class="qbox"><p>${esc(item.text)}</p><b>Reference · ${esc(item.ref)}</b> <small> / ${cohort==='course'?'Community':'GAIA validation'} ${item.files.length?' · Attachment '+esc(item.files[0]):''}</small></section>
+ <div class="grid"><section id="pane0" class="traceview"></section><section id="pane1" class="traceview"></section></div>
+ <p class="sub">Result and input belong to one event. Program, executions and reviews cover the entire attempt. Public summaries appear only when supplied by the provider. Figures exclude search fees and missing receipts. The earlier Code graph reviewed programs before execution. Select a highlighted node to jump to its first mapped event.</p>`;
+ $('set').onchange=e=>{cohort=e.target.value;q=0;who=['code',cohort==='development'?'prior-code':'llm'];trace()}
+ $('question').onchange=e=>{q=+e.target.value;trace()};pos=[0,0];tab=['Result','Result'];pane(0);pane(1)
+}
+let group='Three decision modes',metric='accuracy',model='All',effort='All',kind='All';
+const metrics={accuracy:'Exact match %',tokens:'Total tokens',calls:'Calls per attempt',cost:'Model cost USD',unit:'USD per match',falsePos:'Wrong approvals',falseNeg:'Correct unapproved',errors:'Tool errors'};
+function compare(){
+ const all=data.rows.filter(r=>r.group===group);
+ const filter=(id,k,v)=>`<select aria-label="${k}" id="${id}">${opts(['All',...new Set(all.map(r=>r[k]))].map(x=>[x,x==='All'?'All '+k+'s':x]),v)}</select>`;
+ const rows=all.filter(x=>(model==='All'||x.model===model)&&(effort==='All'||x.effort===effort)&&(kind==='All'||x.agent===kind));
+ const groups={};for(const r of rows){let k=[r.model.replace('gpt-5.','5.').replace('-Q4_K_M',''),r.agent,r.effort,r.mode].join(' · ');(groups[k]??=[]).push(r)}
+ const items=Object.entries(groups).map(([k,a])=>{
+  let good=a.filter(x=>x.ok).length,n=a.length,missing=a.filter(x=>x.ok===null).length, cost=a.every(x=>x.cost!=null)?sum(a,'cost'):null;
+  return {k,good,n,missing,accuracy:good*100/n,calls:sum(a,'calls')/n,cost,unit:good&&cost!=null?cost/good:null,tokens:sum(a,'tokens'),errors:sum(a,'errors'),falsePos:a.filter(x=>x.ok===false&&x.approved).length,falseNeg:a.filter(x=>x.ok&&!x.approved).length}
+ }).sort((a,b)=>metric==='accuracy'?b.accuracy-a.accuracy:(a[metric]??Infinity)-(b[metric]??Infinity));
+ let vals=items.map(o=>[o.k,o[metric],o[metric]==null?'—':metric==='accuracy'?o.accuracy.toFixed(1)+'%':['unit','cost'].includes(metric)?usd(o[metric]):f(+o[metric].toFixed(2)),o.k.includes('code')])
+ app.innerHTML=title('Experiment explorer','Choose a single comparison. Each row represents one configuration. Historical groups differ in models, retrieval, budgets and available evidence.')+
+ `<div class="row"><select id="group" aria-label="Comparison">${opts([...new Set(data.rows.map(r=>r.group))].map(x=>[x,x]),group)}</select>${filter('model','model',model)}${filter('kind','agent',kind)}${filter('effort','effort',effort)}</div>
+ <div class="row"><select aria-label="Chart metric" id="metric">${opts(Object.entries(metrics),metric)}</select><small>${rows.length} attempts · Blue for LLM, green for Code</small></div>
+ <div class="grid"><section><h2>${metrics[metric]}</h2>${bars(vals,Math.max(1,...vals.map(v=>v[1]||0)))}</section>
+ <section class="scroller"><h2>Run details</h2><table><thead><tr><th>Agent</th><th>Hits</th><th>Outages</th><th>Calls / Q</th><th>USD</th><th>Wrong ✓</th><th>Right ?</th></tr></thead><tbody>${items.map(o=>`<tr><td>${esc(o.k)}</td><td>${o.good}/${o.n}</td><td>${o.missing}</td><td>${o.calls.toFixed(1)}</td><td>${usd(o.cost)}</td><td>${o.falsePos}</td><td>${o.falseNeg}</td></tr>`).join('')}</tbody></table>
+ <p class="sub">Wrong ✓ means approved misses. Right ? includes correct answers that never reached review. Direct and Final Call skip answer review by design. On means low for GPT. Local models exclude hardware cost.</p>
+ <p class="note">Matches use all selected attempts, including outages in the denominator. Model cost reflects available receipts. Errors count tool events, including recovered failures. Missing historical counters contribute zero to totals.</p></section></div>`
+ $('group').onchange=e=>{group=e.target.value;kind=effort=model='All';compare()};$('metric').onchange=e=>{metric=e.target.value;compare()};$('kind').onchange=e=>{kind=e.target.value;compare()};$('model').onchange=e=>{model=e.target.value;compare()};$('effort').onchange=e=>{effort=e.target.value;compare()}
+}
+function read(page){
+ app.innerHTML=`<div class="grid layout"><aside id="toc"><div class="label">${names[page]}</div></aside><article>${data[page]}</article></div>`
+ document.querySelectorAll('article h2').forEach((el,i)=>{const a=document.createElement('button');a.textContent=el.textContent;a.onclick=()=>el.scrollIntoView();$('toc').append(a)})
+ document.querySelectorAll('article .figure').forEach((b,i)=>{let k=b.dataset.diagram;b.innerHTML=svg(k,'fig'+i)+`<small>${graphKind[data.graphs[k].origin]} · ${labels[k]} · Explore →</small>`;b.onclick=()=>{chart=k;go('map')}})
+}
+function go(name){if(!Object.hasOwn(names,name))name='home';
+ $('nav').innerHTML=Object.entries(names).map(([k,t])=>`<button id="nav-${k}" class="${k===name?'on':''}" onclick="go('${k}')">${t}</button>`).join('');
+ location.hash=name;window.scrollTo(0,0);({home,map:()=>workflow(),trace,compare,study:()=>read('study')})[name]();
+}
+go(location.hash.slice(1));window.onhashchange=()=>{if(!$('nav-'+location.hash.slice(1))?.classList.contains('on'))go(location.hash.slice(1))}
+</script></html>

@@ -1,0 +1,126 @@
+<svg width="340pt" height="548pt"
+ viewBox="0.00 0.00 340.00 548.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 533.4)">
+<title>flow</title>
+<!-- source -->
+<g id="node&#45;source" class="node">
+<title>source</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M191.78,-519C191.78,-519 155.87,-519 155.87,-519 149.87,-519 143.87,-513 143.87,-507 143.87,-507 143.87,-495 143.87,-495 143.87,-489 149.87,-483 155.87,-483 155.87,-483 191.78,-483 191.78,-483 197.78,-483 203.78,-489 203.78,-495 203.78,-495 203.78,-507 203.78,-507 203.78,-513 197.78,-519 191.78,-519"/>
+<text xml:space="preserve" text-anchor="middle" x="173.83" y="-496.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">source</text>
+</g>
+<!-- loader -->
+<g id="node&#45;loader" class="node">
+<title>loader</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M191.03,-450C191.03,-450 156.62,-450 156.62,-450 150.62,-450 144.62,-444 144.62,-438 144.62,-438 144.62,-426 144.62,-426 144.62,-420 150.62,-414 156.62,-414 156.62,-414 191.03,-414 191.03,-414 197.03,-414 203.03,-420 203.03,-426 203.03,-426 203.03,-438 203.03,-438 203.03,-444 197.03,-450 191.03,-450"/>
+<text xml:space="preserve" text-anchor="middle" x="173.83" y="-427.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">loader</text>
+</g>
+<!-- source&#45;&gt;loader -->
+<g id="edge1" class="edge">
+<title>source&#45;&gt;loader</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M173.83,-482.75C173.83,-475.3 173.83,-466.44 173.83,-458.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="176,-458.44 173.83,-452.24 171.66,-458.44 176,-458.44"/>
+</g>
+<!-- artifact -->
+<g id="node&#45;artifact" class="node">
+<title>artifact</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M193.66,-381C193.66,-381 154,-381 154,-381 148,-381 142,-375 142,-369 142,-369 142,-357 142,-357 142,-351 148,-345 154,-345 154,-345 193.66,-345 193.66,-345 199.66,-345 205.66,-351 205.66,-357 205.66,-357 205.66,-369 205.66,-369 205.66,-375 199.66,-381 193.66,-381"/>
+<text xml:space="preserve" text-anchor="middle" x="173.83" y="-358.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">artifact</text>
+</g>
+<!-- loader&#45;&gt;artifact -->
+<g id="edge2" class="edge">
+<title>loader&#45;&gt;artifact</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M173.83,-413.75C173.83,-406.3 173.83,-397.44 173.83,-389.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="176,-389.44 173.83,-383.24 171.66,-389.44 176,-389.44"/>
+</g>
+<!-- reader -->
+<g id="node&#45;reader" class="node">
+<title>reader</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M191.78,-312C191.78,-312 155.87,-312 155.87,-312 149.87,-312 143.87,-306 143.87,-300 143.87,-300 143.87,-288 143.87,-288 143.87,-282 149.87,-276 155.87,-276 155.87,-276 191.78,-276 191.78,-276 197.78,-276 203.78,-282 203.78,-288 203.78,-288 203.78,-300 203.78,-300 203.78,-306 197.78,-312 191.78,-312"/>
+<text xml:space="preserve" text-anchor="middle" x="173.83" y="-289.73" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">reader</text>
+</g>
+<!-- artifact&#45;&gt;reader -->
+<g id="edge3" class="edge">
+<title>artifact&#45;&gt;reader</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M173.83,-344.75C173.83,-337.3 173.83,-328.44 173.83,-320.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="176,-320.44 173.83,-314.24 171.66,-320.44 176,-320.44"/>
+</g>
+<!-- recorder -->
+<g id="node&#45;recorder" class="node">
+<title>recorder</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M197.41,-243C197.41,-243 150.25,-243 150.25,-243 144.25,-243 138.25,-237 138.25,-231 138.25,-231 138.25,-219 138.25,-219 138.25,-213 144.25,-207 150.25,-207 150.25,-207 197.41,-207 197.41,-207 203.41,-207 209.41,-213 209.41,-219 209.41,-219 209.41,-231 209.41,-231 209.41,-237 203.41,-243 197.41,-243"/>
+<text xml:space="preserve" text-anchor="middle" x="173.83" y="-220.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">recorder</text>
+</g>
+<!-- reader&#45;&gt;recorder -->
+<g id="edge4" class="edge">
+<title>reader&#45;&gt;recorder</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M173.83,-275.75C173.83,-268.3 173.83,-259.44 173.83,-251.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="176,-251.44 173.83,-245.24 171.66,-251.44 176,-251.44"/>
+</g>
+<!-- workflow_event -->
+<g id="node&#45;workflow_event" class="node">
+<title>workflow_event</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M99.66,-174C99.66,-174 12,-174 12,-174 6,-174 0,-168 0,-162 0,-162 0,-150 0,-150 0,-144 6,-138 12,-138 12,-138 99.66,-138 99.66,-138 105.66,-138 111.66,-144 111.66,-150 111.66,-150 111.66,-162 111.66,-162 111.66,-168 105.66,-174 99.66,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="55.83" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">workflow event</text>
+</g>
+<!-- recorder&#45;&gt;workflow_event -->
+<g id="edge5" class="edge">
+<title>recorder&#45;&gt;workflow_event</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M143.13,-206.57C127.84,-197.89 109.22,-187.31 93.11,-178.16"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="94.41,-176.41 87.95,-175.24 92.27,-180.19 94.41,-176.41"/>
+</g>
+<!-- observation -->
+<g id="node&#45;observation" class="node">
+<title>observation</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M207.16,-174C207.16,-174 140.5,-174 140.5,-174 134.5,-174 128.5,-168 128.5,-162 128.5,-162 128.5,-150 128.5,-150 128.5,-144 134.5,-138 140.5,-138 140.5,-138 207.16,-138 207.16,-138 213.16,-138 219.16,-144 219.16,-150 219.16,-150 219.16,-162 219.16,-162 219.16,-168 213.16,-174 207.16,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="173.83" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">observation</text>
+</g>
+<!-- recorder&#45;&gt;observation -->
+<g id="edge7" class="edge">
+<title>recorder&#45;&gt;observation</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M173.83,-206.75C173.83,-199.3 173.83,-190.44 173.83,-182.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="176,-182.44 173.83,-176.24 171.66,-182.44 176,-182.44"/>
+</g>
+<!-- full_result -->
+<g id="node&#45;full_result" class="node">
+<title>full_result</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M299.28,-174C299.28,-174 248.38,-174 248.38,-174 242.38,-174 236.38,-168 236.38,-162 236.38,-162 236.38,-150 236.38,-150 236.38,-144 242.38,-138 248.38,-138 248.38,-138 299.28,-138 299.28,-138 305.28,-138 311.28,-144 311.28,-150 311.28,-150 311.28,-162 311.28,-162 311.28,-168 305.28,-174 299.28,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="273.83" y="-151.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">full result</text>
+</g>
+<!-- recorder&#45;&gt;full_result -->
+<g id="edge9" class="edge">
+<title>recorder&#45;&gt;full_result</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M199.84,-206.57C212.57,-198.04 228.02,-187.69 241.51,-178.66"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="242.5,-180.61 246.44,-175.35 240.08,-177 242.5,-180.61"/>
+</g>
+<!-- context_builder -->
+<g id="node&#45;context_builder" class="node">
+<title>context_builder</title>
+<path fill="#edf0ff" stroke="#a5ace5" d="M157.91,-105C157.91,-105 71.75,-105 71.75,-105 65.75,-105 59.75,-99 59.75,-93 59.75,-93 59.75,-81 59.75,-81 59.75,-75 65.75,-69 71.75,-69 71.75,-69 157.91,-69 157.91,-69 163.91,-69 169.91,-75 169.91,-81 169.91,-81 169.91,-93 169.91,-93 169.91,-99 163.91,-105 157.91,-105"/>
+<text xml:space="preserve" text-anchor="middle" x="114.83" y="-82.72" font-family="DejaVu Sans" font-size="12.00" fill="#2d3989">context builder</text>
+</g>
+<!-- workflow_event&#45;&gt;context_builder -->
+<g id="edge6" class="edge">
+<title>workflow_event&#45;&gt;context_builder</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M71.02,-137.75C78.13,-129.68 86.69,-119.96 94.35,-111.26"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="95.81,-112.88 98.28,-106.79 92.56,-110.01 95.81,-112.88"/>
+</g>
+<!-- director -->
+<g id="node&#45;director" class="node">
+<title>director</title>
+<path fill="#172f49" stroke="#172f49" d="M136.16,-36C136.16,-36 93.5,-36 93.5,-36 87.5,-36 81.5,-30 81.5,-24 81.5,-24 81.5,-12 81.5,-12 81.5,-6 87.5,0 93.5,0 93.5,0 136.16,0 136.16,0 142.16,0 148.16,-6 148.16,-12 148.16,-12 148.16,-24 148.16,-24 148.16,-30 142.16,-36 136.16,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="114.83" y="-13.72" font-family="DejaVu Sans" font-size="12.00" fill="#ffffff">director</text>
+</g>
+<!-- context_builder&#45;&gt;director -->
+<g id="edge10" class="edge">
+<title>context_builder&#45;&gt;director</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M114.83,-68.75C114.83,-61.3 114.83,-52.44 114.83,-44.28"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="117,-44.44 114.83,-38.24 112.66,-44.44 117,-44.44"/>
+</g>
+<!-- observation&#45;&gt;context_builder -->
+<g id="edge8" class="edge">
+<title>observation&#45;&gt;context_builder</title>
+<path fill="none" stroke="#75849e" stroke-width="1.2" d="M158.64,-137.75C151.53,-129.68 142.97,-119.96 135.31,-111.26"/>
+<polygon fill="#75849e" stroke="#75849e" stroke-width="1.2" points="137.1,-110.01 131.38,-106.79 133.85,-112.88 137.1,-110.01"/>
+</g>
+</g>
+</svg>

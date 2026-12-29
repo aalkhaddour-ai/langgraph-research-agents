@@ -1,0 +1,21 @@
+Northwind Hosting · Support terms for 2026
+Fictional agreement for the service credit example
+
+1. Response clock
+Measure elapsed time from ticket opening to the first reply by a human
+engineer. The clock runs continuously in UTC, including weekends. Automated
+receipts do not stop the clock. A reply exactly at the target is on time.
+
+2. Targets and credits
+For critical incidents (P1), the target is 15 minutes. A late reply earns
+5% of the monthly fee. For major incidents (P2), the target is 60 minutes.
+A late reply earns 2% of the monthly fee.
+
+3. Eligible incidents
+Use the month in which the incident opened, even when the reply came in
+the next month. Exclude planned maintenance. Repeated exports of the same
+incident ID count once.
+
+4. Monthly limit
+The monthly fee is USD 2,400. Add all eligible credits for the month,
+then cap the total credit at 12% of the monthly fee.

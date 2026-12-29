@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Build a Python assistant that checks its answers</title>
+<style>
+*{box-sizing:border-box}html{--ink:#172e36;--muted:#526972;--green:#00695b;--line:#dce4e2;--nav:250px;--panel:0px;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif;background:#fff}
+a{color:var(--green);text-decoration-color:#9bbfba;text-underline-offset:3px}a:hover{text-decoration-color:currentColor}button,input{font:inherit;color:inherit}button{border:1px solid #c8d6d3;border-radius:6px;padding:5px 10px;background:white;cursor:pointer;font-size:13px;font-weight:600}button:hover{background:#e2f6f0}
+header{height:56px;display:flex;align-items:center;gap:14px;position:fixed;inset:0 0 auto;z-index:5;background:#142f37;color:#f8fffb;padding:0 22px}
+header b{font-size:15px;letter-spacing:-.3px}header span{font-size:12px;color:#a8cec8}header button{color:white;border-color:#48737b;background:transparent}header button:hover{background:#28625b}
+header .last{margin-left:auto}#progress{position:fixed;height:3px;top:54px;background:#48ceb1;left:0;z-index:6}
+nav{position:fixed;inset:56px auto 0 0;width:var(--nav);overflow-y:auto;border-right:1px solid var(--line);background:#f5f8f7;padding:15px 11px 40px;z-index:4}
+nav a{display:flex;align-items:baseline;color:#35515a;text-decoration:none;padding:7px 9px;border-radius:6px;font-size:13px;line-height:1.55}nav i{font:12px ui-monospace,monospace;min-width:28px;color:#597982}nav a:hover,nav a.active{background:#dcf0ea;color:#005c50}nav a.active{font-weight:680}
+.label,small,.eyebrow{display:block;color:var(--green);font:700 11px/1.6 system-ui;letter-spacing:1.6px;text-transform:uppercase}.label{margin:12px 9px 5px}
+main{margin:56px var(--panel) 0 var(--nav);padding:40px clamp(20px,4vw,70px) 140px}article{max-width:860px;margin:auto;min-width:0;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(34px,4vw,56px);max-width:780px;margin:12px 0 22px}h2{font-size:clamp(27px,3vw,37px);border-top:1px solid var(--line);padding-top:32px;margin:46px 0 14px}small{margin-bottom:10px}h3{font-size:23px;margin-top:35px}
+article>p:first-of-type{font-size:1.18rem;line-height:1.65}li{margin:6px 0}article>ul,article>ol{padding-left:22px}
+code,pre,.mono{font:0.9em/1.6 ui-monospace,"SFMono-Regular",Consolas,monospace}code{padding:1px 4px;background:#edf3f3;border-radius:4px}a code{color:#075e69;background:#e6f4f3}pre{padding:16px 18px;overflow:auto;background:#f6f8fa;border:1px solid #dfe7ea;border-radius:8px}pre code{font:inherit;background:none;padding:0}
+.table{max-width:100%;overflow:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;text-align:left}th{background:#e8f1ef;color:#25474d;font-size:13px}td,th{padding:11px 13px;vertical-align:top}td{border-top:1px solid #e4ebea}tr:nth-child(even){background:#fafcfb}
+td:first-child{min-width:93px}td code{overflow-wrap:anywhere}tbody a:hover{background:#e1f4ef}
+img{display:block;width:auto;max-width:100%;max-height:490px;margin:24px auto;cursor:zoom-in}
+.callout,details{padding:15px 18px;margin:20px 0;border-left:4px solid #1f8879;background:#edf8f3;border-radius:0 8px 8px 0}summary{cursor:pointer;font-weight:650}.byline{font-size:15px}.hint{font-size:13px;border:1px solid var(--line);background:#f6fafa;padding:10px 14px;border-radius:8px;color:#476367}
+body.show{--panel:46vw;--nav:0px}body.show nav{display:none}aside{position:fixed;inset:56px 0 0 auto;width:var(--panel);background:#f8fafc;border-left:1px solid var(--line);display:none;z-index:3;flex-direction:column}body.show aside{display:flex}
+#toolstrip{display:flex;align-items:center;gap:12px;padding:10px 15px;border-bottom:1px solid var(--line);background:#eaf1f3}#filename{font:600 13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;flex:1}
+#source{overflow:auto;flex:1;padding:12px 0 35vh;counter-reset:line;white-space:pre;font:13px/1.6 ui-monospace,"SFMono-Regular",monospace}
+#source>div{counter-increment:line;min-width:100%;width:max-content;padding-right:24px}#source>div:before{content:counter(line);display:inline-block;width:4em;text-align:right;padding-right:1.2em;user-select:none;color:#819198}#source>div.focus{background:#feefb9;box-shadow:inset 4px 0 #e8ad41}
+dialog{border:none;border-radius:12px;max-width:96vw;max-height:95vh}dialog::backdrop{background:#122837bf}dialog img{max-width:none;max-height:none;min-width:min(70vw,900px);cursor:zoom-out}#menu{display:none}
+@media(max-width:930px){body{--nav:0px}nav{display:none;width:265px;box-shadow:3px 4px 16px #0e292c24}body.drawer nav,#menu{display:block}body.show{--panel:0px}body.show aside{width:100%;z-index:7;inset:0}header span{display:none}header{padding:0 12px;gap:10px}main{padding-top:26px}}
+@media(max-width:470px){header b{font-size:13px}header button{font-size:12px}body{font-size:15px}table{min-width:490px}}
+@media print{body{--nav:0px;--panel:0px}header,nav,aside,#progress,.hint{display:none!important}main{margin:0;padding:0}pre{white-space:pre-wrap}h2{break-before:page}tr,img{break-inside:avoid}}
+@@STYLE@@
+/* Indent guides sit behind the literal spaces. Gutters never enter the clipboard. */
+.snippet{border:1px solid #d4dfdd;border-radius:10px;overflow:hidden;margin:20px 0}
+.snippet-head{background:#edf5f2;display:flex;align-items:center;justify-content:space-between;padding:7px 14px;color:#24534b;font-size:13px;font-weight:650}
+.snippet-head button{font-size:12px;padding:3px 10px}
+.snippet pre.highlight{margin:0;border:none;border-radius:0;background:#f8fafb;padding:15px 16px 15px 0;overflow:auto}
+.snippet code.language-python{font:15px/1.7 "SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre;tab-size:4;display:block;padding:0;min-width:max-content;overflow-wrap:normal}
+.code-row{position:relative;display:inline-block;vertical-align:top;min-height:1.7em;min-width:100%;padding-left:5ch}
+.code-row::before{content:attr(data-n);position:absolute;left:0;top:0;width:3.6ch;text-align:right;color:#668085;user-select:none;font-weight:400}
+.code-row::after{content:"";position:absolute;left:5ch;top:0;height:100%;width:var(--indent);background:repeating-linear-gradient(to right,#a8c9c4 0 1px,transparent 1px 4ch);pointer-events:none}
+.code-row:hover{background:#edf4f7}
+details{border-left:3px solid #b8d5d0;background:#f7faf9}
+details[open] summary{margin-bottom:18px}
+details p{font-size:15px}
+article>p:first-of-type{font-size:1.15rem}
+article>blockquote{margin:18px 0;border-left:3px solid #d19b35;background:#fffbf0;padding:1px 22px}
+@media(max-width:700px){.snippet code.language-python{font-size:13px}.table table{font-size:13px}}
+@media print{.snippet-head button{display:none}.code-row{min-width:0}}
+</style></head>
+<body>
+<header><button id="menu">Contents</button><b>Learning Python</b><span>Build a question-answering assistant</span><span class="last">main / 9103e78</span><button id="index">Source map</button></header>
+<div id="progress"></div>
+<nav aria-label="Course contents">@@MENU@@</nav>
+<main><article><div class="eyebrow">Start here &nbsp; / &nbsp; No Python experience needed</div>@@DOC@@</article></main>
+<aside aria-label="Source viewer"><div id="toolstrip"><span id="filename"></span><button id="close">Close ×</button></div><div class="highlight" id="source" tabindex="0"></div></aside>
+<dialog id="diagram"><button>Close ×</button><img alt=""></dialog>
+<script type="application/json" id="sources">@@FILES@@</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const sources=JSON.parse($('#sources').textContent),body=document.body, panel=$('#source');
+let trigger;
+// The text inside code is exactly the original Python. CSS supplies the gutter.
+for (const button of document.querySelectorAll('button.copy')) {
+    button.addEventListener('click', async () => {
+        const code = button.closest('section').querySelector('code');
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = 'Copied';
+        } catch {
+            // Some browsers disallow clipboard writes on local files.
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = 'Selected · use Copy';
+        }
+        setTimeout(() => {button.textContent = 'Copy code'}, 2200);
+    });
+}
+function revealSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('details')) {
+        target.closest('details').open = true;
+        target.scrollIntoView();
+    }
+}
+window.addEventListener('hashchange', revealSection);
+revealSection();
+function restore(){
+ if(!body.classList.contains('show'))return;
+ const y=trigger.getBoundingClientRect().top;
+ body.classList.remove('show'); window.scrollBy(0,trigger.getBoundingClientRect().top-y);
+ trigger.focus({preventScroll:true})
+}
+function openfile(a){
+ const file=a.dataset.file,n=Number(a.dataset.line);
+ trigger=a;const y=a.getBoundingClientRect().top;
+ $('#filename').textContent=file+(n>1?' · L'+n:'');
+ panel.innerHTML=sources[file].split('\n').map((line,i)=>'<div'+(i+1===n?' class="focus"':'')+'>'+(line||' ')+'</div>').join('');
+ body.classList.remove('drawer');body.classList.add('show');
+ window.scrollBy(0,a.getBoundingClientRect().top-y);
+ panel.scrollTop=Math.max(0,panel.children[n-1].offsetTop-panel.offsetTop-88);
+ panel.scrollLeft=0;panel.focus({preventScroll:true});
+}
+$('#menu').onclick=()=>body.classList.toggle('drawer');
+$('#index').onclick=()=>{restore();body.classList.remove('drawer');location.hash='source-map'};
+$('#close').onclick=restore;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(a?.dataset.file){e.preventDefault();openfile(a)}
+ else if(a){body.classList.remove('drawer');restore()}
+});
+const pop=$('#diagram');
+$$('article img').forEach(im=>{im.onclick=()=>{$('#diagram img').src=im.src;$('#diagram img').alt=im.alt;pop.showModal()};im.onkeydown=e=>{if(e.key==='Enter')im.click()}});
+pop.onclick=()=>pop.close();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.open){body.classList.remove('drawer');restore()}});
+const titles=$$('article h1,article h2'),links=$$('nav a');
+function track(){let i=titles.findLastIndex(h=>h.getBoundingClientRect().top<=112);i=Math.max(0,i);
+ links.forEach((a,j)=>a.classList.toggle('active',i===j));
+ $('#progress').style.width=(100*window.scrollY/Math.max(1,body.scrollHeight-innerHeight))+'%'}
+window.addEventListener('scroll',track,{passive:true});track()
+</script></body></html>
