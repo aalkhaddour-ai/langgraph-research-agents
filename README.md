@@ -37,3 +37,7 @@ The [monthly audit](examples/02_monthly_audit.ipynb) requires [Docker](docs/pyth
 The [evaluation notebook](examples/03_evaluation.ipynb) compares exact matches with reviewer approval using aggregate counts from an earlier experiment. The [independent suite](evaluations/README.md) tests specific behaviors with synthetic tasks. The [course submission](https://huggingface.co/spaces/aalkhaddour/GAIA-Course-Agent) is a separate snapshot.
 
 For the offline checks, install the [review dependencies](requirements-review.txt) and run `python -m unittest discover -s tests`. Some checks require [local tools](docs/release.md#review-locally). Keep credentials, private datasets, traces and notebook output local.
+
+## License
+
+[MIT License](LICENSE)
