@@ -2,7 +2,7 @@
 
 A customer reports an outage just before midnight. A human replies the next morning. **Which month gets the credit?** One agent reads the support agreement and cites the rule. The other can audit a month of incidents in Python and show how each row affected the bill.
 
-[Start the 16 lessons](lessons/README.md) · [Run an example](examples/README.md) · [Explore the graphs](docs/architecture/README.md) · [Read the engineering case study](docs/case-study/engineering.md)
+[See how a question becomes an answer](docs/architecture/walkthrough.md) · [Start the 16 lessons](lessons/README.md) · [Run an example](examples/README.md) · [Explore the graphs](docs/architecture/README.md) · [Read the engineering case study](docs/case-study/engineering.md)
 
 ## Choose an agent
 

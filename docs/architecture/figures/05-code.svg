@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1472" viewBox="0 0 1200 1472" role="img">
+<title>Code agent  /  Six director decisions</title>
+<desc>Review mode  ·  Offline monthly audit  ·  Scripted model replies and a local Docker execution</desc>
+<rect x="0" y="0" width="1200" height="1472" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="34" y="39" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="800">RESEARCH AGENTS     /     EXECUTION SWIMLANES</text>
+<text x="1165" y="39" fill="#41596E" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="700">05   /   07</text>
+<text x="34" y="87" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="38" font-weight="800">Code agent  /  Six director decisions</text>
+<text x="34" y="122" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="500">Review mode  ·  Offline monthly audit  ·  Scripted model replies and a local Docker execution</text>
+<text x="34" y="163" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="20" font-weight="800">One CodeAgentController instance</text>
+<text x="1165" y="163" fill="#2250AD" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Highlighted rows revisit the same next_step() method.</text>
+<text x="83" y="209" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="800">GRAPH NODE</text>
+<text x="291" y="209" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="800">PYTHON CALL</text>
+<text x="543" y="209" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="800">STATE READ</text>
+<text x="757" y="209" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="800">STATE UPDATED</text>
+<text x="994" y="209" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="800">NEXT NODE</text>
+<polyline points="34,219 1166,219" fill="none" stroke="#C7D4DF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="230" width="1132" height="57" rx="7" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<text x="59" y="265" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">01</text>
+<text x="83" y="265" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">planner</text>
+<text x="291" y="265" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="500">planner()</text>
+<text x="543" y="265" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">question · memory</text>
+<text x="757" y="265" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">plan · outcome</text>
+<text x="994" y="265" fill="#2250AD" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">director</text>
+<polyline points="283,241 283,276" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,241 535,276" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,241 749,276" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,241 986,276" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="298" width="1132" height="57" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="298" width="5" height="57" rx="2" fill="#2250AD" stroke="none" stroke-width="1.5"/>
+<polyline points="59,280 59,305" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,294.4690092573155 59,305 64.75310646325043,294.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="333" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">02</text>
+<text x="83" y="333" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">director</text>
+<text x="291" y="333" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="700">next_step()</text>
+<text x="543" y="333" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">plan · outcome</text>
+<text x="757" y="333" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">route</text>
+<text x="994" y="333" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">code_writer</text>
+<polyline points="283,309 283,344" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,309 535,344" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,309 749,344" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,309 986,344" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="366" width="1132" height="57" rx="7" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<polyline points="59,348 59,373" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,362.4690092573155 59,373 64.75310646325043,362.4690092573155" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="401" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">03</text>
+<text x="83" y="401" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">code_writer</text>
+<text x="291" y="401" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="500">code_writer()</text>
+<text x="543" y="401" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">plan · memory</text>
+<text x="757" y="401" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">program · outcome</text>
+<text x="994" y="401" fill="#2250AD" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">director</text>
+<polyline points="283,377 283,412" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,377 535,412" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,377 749,412" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,377 986,412" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="434" width="1132" height="57" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="434" width="5" height="57" rx="2" fill="#2250AD" stroke="none" stroke-width="1.5"/>
+<polyline points="59,416 59,441" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,430.4690092573155 59,441 64.75310646325043,430.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="469" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">04</text>
+<text x="83" y="469" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">director</text>
+<text x="291" y="469" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="700">next_step()</text>
+<text x="543" y="469" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">outcome</text>
+<text x="757" y="469" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">route</text>
+<text x="994" y="469" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">python_runner</text>
+<polyline points="283,445 283,480" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,445 535,480" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,445 749,480" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,445 986,480" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="502" width="1132" height="57" rx="7" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<polyline points="59,484 59,509" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,498.4690092573155 59,509 64.75310646325043,498.4690092573155" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="537" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">05</text>
+<text x="83" y="537" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">python_runner</text>
+<text x="291" y="537" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="500">python_runner()</text>
+<text x="543" y="537" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">program · memory</text>
+<text x="757" y="537" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">output · bound_inputs</text>
+<text x="994" y="537" fill="#2250AD" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">director</text>
+<polyline points="283,513 283,548" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,513 535,548" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,513 749,548" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,513 986,548" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="570" width="1132" height="57" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="570" width="5" height="57" rx="2" fill="#2250AD" stroke="none" stroke-width="1.5"/>
+<polyline points="59,552 59,577" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,566.4690092573155 59,577 64.75310646325043,566.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="605" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">06</text>
+<text x="83" y="605" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">director</text>
+<text x="291" y="605" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="700">next_step()</text>
+<text x="543" y="605" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">outcome</text>
+<text x="757" y="605" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">route</text>
+<text x="994" y="605" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">program_reviewer</text>
+<polyline points="283,581 283,616" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,581 535,616" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,581 749,616" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,581 986,616" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="638" width="1132" height="57" rx="7" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<polyline points="59,620 59,645" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,634.4690092573155 59,645 64.75310646325043,634.4690092573155" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="673" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">07</text>
+<text x="83" y="673" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">program_reviewer</text>
+<text x="291" y="673" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="500">program_reviewer()</text>
+<text x="543" y="673" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">program · output</text>
+<text x="757" y="673" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">computed · outcome</text>
+<text x="994" y="673" fill="#2250AD" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">director</text>
+<polyline points="283,649 283,684" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,649 535,684" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,649 749,684" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,649 986,684" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="706" width="1132" height="57" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="706" width="5" height="57" rx="2" fill="#2250AD" stroke="none" stroke-width="1.5"/>
+<polyline points="59,688 59,713" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,702.4690092573155 59,713 64.75310646325043,702.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="741" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">08</text>
+<text x="83" y="741" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">director</text>
+<text x="291" y="741" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="700">next_step()</text>
+<text x="543" y="741" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">output · outcome</text>
+<text x="757" y="741" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">route</text>
+<text x="994" y="741" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">researcher</text>
+<polyline points="283,717 283,752" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,717 535,752" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,717 749,752" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,717 986,752" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="774" width="1132" height="57" rx="7" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<polyline points="59,756 59,781" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,770.4690092573155 59,781 64.75310646325043,770.4690092573155" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="809" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">09</text>
+<text x="83" y="809" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">researcher</text>
+<text x="291" y="809" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="500">researcher()</text>
+<text x="543" y="809" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">plan · output</text>
+<text x="757" y="809" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">proposal_support · outcome</text>
+<text x="994" y="809" fill="#2250AD" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">director</text>
+<polyline points="283,785 283,820" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,785 535,820" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,785 749,820" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,785 986,820" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="842" width="1132" height="57" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="842" width="5" height="57" rx="2" fill="#2250AD" stroke="none" stroke-width="1.5"/>
+<polyline points="59,824 59,849" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,838.4690092573155 59,849 64.75310646325043,838.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="877" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">10</text>
+<text x="83" y="877" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">director</text>
+<text x="291" y="877" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="700">next_step()</text>
+<text x="543" y="877" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">output · outcome</text>
+<text x="757" y="877" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">output · route</text>
+<text x="994" y="877" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">answer_evaluator</text>
+<polyline points="283,853 283,888" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,853 535,888" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,853 749,888" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,853 986,888" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="910" width="1132" height="57" rx="7" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<polyline points="59,892 59,917" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,906.4690092573155 59,917 64.75310646325043,906.4690092573155" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="945" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">11</text>
+<text x="83" y="945" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">answer_evaluator</text>
+<text x="291" y="945" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="500">answer_evaluator()</text>
+<text x="543" y="945" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">output · memory</text>
+<text x="757" y="945" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">attempts · outcome</text>
+<text x="994" y="945" fill="#2250AD" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">director</text>
+<polyline points="283,921 283,956" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,921 535,956" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,921 749,956" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,921 986,956" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="978" width="1132" height="57" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="978" width="5" height="57" rx="2" fill="#2250AD" stroke="none" stroke-width="1.5"/>
+<polyline points="59,960 59,985" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,974.4690092573155 59,985 64.75310646325043,974.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="1013" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">12</text>
+<text x="83" y="1013" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">director</text>
+<text x="291" y="1013" fill="#2250AD" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="700">next_step()</text>
+<text x="543" y="1013" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">attempts · outcome</text>
+<text x="757" y="1013" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">answer · route</text>
+<text x="994" y="1013" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">answer_assembler</text>
+<polyline points="283,989 283,1024" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,989 535,1024" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,989 749,1024" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,989 986,1024" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="1046" width="1132" height="57" rx="7" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<polyline points="59,1028 59,1053" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,1042.4690092573155 59,1053 64.75310646325043,1042.4690092573155" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="1081" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">13</text>
+<text x="83" y="1081" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">answer_assembler</text>
+<text x="291" y="1081" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="500">answer_assembler()</text>
+<text x="543" y="1081" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">answer · attempts</text>
+<text x="757" y="1081" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">verified · explanation</text>
+<text x="994" y="1081" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">formatter</text>
+<polyline points="283,1057 283,1092" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,1057 535,1092" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,1057 749,1092" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,1057 986,1092" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="1114" width="1132" height="57" rx="7" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<polyline points="59,1096 59,1121" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.24689353674956,1110.4690092573155 59,1121 64.75310646325043,1110.4690092573155" fill="none" stroke="#41596E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59" y="1149" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700">14</text>
+<text x="83" y="1149" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="19" font-weight="700">formatter</text>
+<text x="291" y="1149" fill="#112C43" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="500">formatter()</text>
+<text x="543" y="1149" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">answer · plan</text>
+<text x="757" y="1149" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">answer · format_status</text>
+<text x="994" y="1149" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">END</text>
+<polyline points="283,1125 283,1160" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="535,1125 535,1160" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,1125 749,1160" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="986,1125 986,1160" fill="none" stroke="#CBDAE6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="1190" width="1132" height="58" rx="10" fill="#E2F4F0" stroke="none" stroke-width="1.5"/>
+<text x="51" y="1226" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">Worked example</text>
+<text x="244" y="1226" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="500">The 13 rows yield USD 336 before the cap and USD 288 after it.</text>
+<rect x="34" y="1258" width="1132" height="58" rx="10" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="51" y="1294" fill="#2250AD" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">If input is missing</text>
+<text x="244" y="1294" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="500">Director → tool executor → director → same program with the acquired input.</text>
+<rect x="34" y="1326" width="1132" height="58" rx="10" fill="#FFF1DB" stroke="none" stroke-width="1.5"/>
+<text x="51" y="1362" fill="#924812" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">If code needs repair</text>
+<text x="244" y="1362" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="500">A repairable execution error can send the director back to the writer for a new version.</text>
+<polyline points="34,1414 1166,1414" fill="none" stroke="#C7D4DF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="1449" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="600">Selected state fields only. The formatter is a standalone function. The runtime converts the final state into a Prediction.</text>
+</svg>

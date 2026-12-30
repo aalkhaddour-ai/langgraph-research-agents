@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="932" viewBox="0 0 1200 932" role="img">
+<title>From a question to a prediction</title>
+<desc>Both agents expose the same interface. Each builds its own graph and uses the same kinds of run services.</desc>
+<rect x="0" y="0" width="1200" height="932" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="34" y="39" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="800">RESEARCH AGENTS     /     SYSTEM OVERVIEW</text>
+<text x="1165" y="39" fill="#41596E" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="700">01   /   07</text>
+<text x="34" y="87" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="38" font-weight="800">From a question to a prediction</text>
+<text x="34" y="122" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="500">Both agents expose the same interface. Each builds its own graph and uses the same kinds of run services.</text>
+<rect x="34" y="161" width="267" height="110" rx="10" fill="#E2F4F0" stroke="none" stroke-width="1.5"/>
+<text x="167.5" y="195.0" fill="#00695F" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="21" font-weight="800">Task</text>
+<text x="167.5" y="223.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">Question, ID and</text>
+<text x="167.5" y="251.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">optional attachment</text>
+<rect x="389" y="161" width="422" height="110" rx="10" fill="#F4F7FA" stroke="#C7D4DF" stroke-width="1.5"/>
+<text x="600.0" y="195.0" fill="#112C43" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="21" font-weight="800">BaseWorkflowAgent.__call__</text>
+<text x="600.0" y="223.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">Prepares the run and calls solve()</text>
+<text x="600.0" y="251.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">Builds the result from the final state</text>
+<rect x="899" y="161" width="267" height="110" rx="10" fill="#E2F4F0" stroke="none" stroke-width="1.5"/>
+<text x="1032.5" y="195.0" fill="#00695F" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="21" font-weight="800">Prediction</text>
+<text x="1032.5" y="223.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">Answer, source URLs</text>
+<text x="1032.5" y="251.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">and metadata</text>
+<polyline points="301,216 389,216" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="378.4690092573155,221.75310646325045 389,216 378.4690092573155,210.24689353674955" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="811,216 899,216" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="888.4690092573155,221.75310646325045 899,216 888.4690092573155,210.24689353674955" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="495,271 495,353" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="489.24689353674955,342.4690092573155 495,353 500.75310646325045,342.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="705,353 705,271" fill="none" stroke="#00695F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<polyline points="710.7531064632504,281.5309907426845 705,271 699.2468935367496,281.5309907426845" fill="none" stroke="#00695F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="477" y="318" fill="#2250AD" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Initial state</text>
+<text x="725" y="318" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Final state</text>
+<rect x="34" y="353" width="1132" height="285" rx="10" fill="#F4F7FA" stroke="none" stroke-width="1.5"/>
+<text x="600" y="388" fill="#112C43" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="22" font-weight="800">Choose one main workflow per call</text>
+<rect x="58" y="412" width="335" height="116" rx="10" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="225.5" y="449.0" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="800">LLM agent</text>
+<text x="225.5" y="477.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">A model chooses actions.</text>
+<text x="225.5" y="505.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">It can delegate a computation.</text>
+<rect x="807" y="412" width="335" height="116" rx="10" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="974.5" y="449.0" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="800">Code agent</text>
+<text x="974.5" y="477.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">Python routes the work.</text>
+<text x="974.5" y="505.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">A model writes the program.</text>
+<rect x="453" y="412" width="294" height="116" rx="10" fill="#FFFFFF" stroke="#C7D4DF" stroke-width="1.5"/>
+<text x="600.0" y="449.0" fill="#112C43" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="800">Graph + controller</text>
+<text x="600.0" y="477.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">Graph follows the route.</text>
+<text x="600.0" y="505.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">Controller runs the step.</text>
+<polyline points="393,470 453,470" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="442.4690092573155,475.75310646325045 453,470 442.4690092573155,464.24689353674955" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="807,470 747,470" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="757.5309907426845,464.24689353674955 747,470 757.5309907426845,475.75310646325045" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="150" y="553" width="900" height="60" rx="10" fill="#E2F4F0" stroke="none" stroke-width="1.5"/>
+<text x="600.0" y="590.0" fill="#00695F" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="800">Shared within one run     ·     Working memory     ·     Evidence catalog     ·     Budget</text>
+<polyline points="220,638 220,705" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="214.24689353674955,694.4690092573155 220,705 225.75310646325045,694.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="600,638 600,705" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="594.2468935367496,694.4690092573155 600,705 605.7531064632504,694.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="980,638 980,705" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="974.2468935367496,694.4690092573155 980,705 985.7531064632504,694.4690092573155" fill="none" stroke="#2250AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="682" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="15" font-weight="800">RUN SERVICES</text>
+<rect x="34" y="705" width="355" height="118" rx="10" fill="#F4F7FA" stroke="#C7D4DF" stroke-width="1.5"/>
+<text x="211.5" y="743.0" fill="#112C43" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="800">Models</text>
+<text x="211.5" y="771.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">Planning, decisions, reading</text>
+<text x="211.5" y="799.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">and independent review</text>
+<rect x="422" y="705" width="356" height="118" rx="10" fill="#F4F7FA" stroke="#C7D4DF" stroke-width="1.5"/>
+<text x="600.0" y="743.0" fill="#112C43" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="800">Toolbox</text>
+<text x="600.0" y="771.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">File access, web research</text>
+<text x="600.0" y="799.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">and other capabilities</text>
+<rect x="811" y="705" width="355" height="118" rx="10" fill="#F4F7FA" stroke="#C7D4DF" stroke-width="1.5"/>
+<text x="988.5" y="743.0" fill="#112C43" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="800">Python workspace</text>
+<text x="988.5" y="771.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">Runs generated programs</text>
+<text x="988.5" y="799.0" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="500">inside isolated Docker</text>
+<polyline points="34,874 1166,874" fill="none" stroke="#C7D4DF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="909" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="600">The caller chooses the agent. If the LLM agent delegates code, the computation stays inside the same run.</text>
+</svg>

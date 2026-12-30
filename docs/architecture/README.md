@@ -1,5 +1,7 @@
 # Read the graphs and the Python together
 
+Start with the [illustrated walkthrough](walkthrough.md) to follow two example runs through their Python methods and state updates. The graphs below show the other routes each agent can take.
+
 Open [04 Architecture](../../notebooks/04_architecture.ipynb) to inspect LangGraph offline. For a trace you can generate yourself, open the [incident notebook](../../examples/01_incident.ipynb).
 
 ![Code review workflow](../diagrams/code-review.svg)

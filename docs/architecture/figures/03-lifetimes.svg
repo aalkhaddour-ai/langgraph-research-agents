@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="951" viewBox="0 0 1200 951" role="img">
+<title>What survives a second question?</title>
+<desc>Two successful calls on one agent. Each call gets its own investigation, even for the same task.</desc>
+<rect x="0" y="0" width="1200" height="951" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="34" y="39" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="800">RESEARCH AGENTS     /     OBJECT LIFETIMES</text>
+<text x="1165" y="39" fill="#41596E" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="700">03   /   07</text>
+<text x="34" y="87" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="38" font-weight="800">What survives a second question?</text>
+<text x="34" y="122" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="21" font-weight="500">Two successful calls on one agent. Each call gets its own investigation, even for the same task.</text>
+<text x="34" y="175" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="800">OWNER OR OBJECT</text>
+<text x="463" y="175" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="800">FIRST CALL</text>
+<text x="737" y="175" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="800">BETWEEN CALLS</text>
+<text x="1008" y="175" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="800">SECOND CALL</text>
+<polyline points="323,191 323,750" fill="none" stroke="#C7D4DF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<polyline points="605,191 605,750" fill="none" stroke="#C7D4DF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<polyline points="867,191 867,750" fill="none" stroke="#C7D4DF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<polyline points="1152,191 1152,750" fill="none" stroke="#C7D4DF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="34" y="224" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">Agent instance</text>
+<text x="34" y="248" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="500">Created by the caller</text>
+<rect x="324" y="205" width="828" height="53" rx="7" fill="#E2F4F0" stroke="none" stroke-width="1.5"/>
+<text x="738.0" y="238" fill="#00695F" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">One agent with the same client and settings</text>
+<text x="34" y="304" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">Task</text>
+<text x="34" y="328" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="500">Supplied by the caller</text>
+<rect x="324" y="285" width="280" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="464.0" y="318" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Input to call A</text>
+<rect x="868" y="285" width="284" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="1010.0" y="318" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Input to call B</text>
+<text x="736" y="318" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="500">Can be reused</text>
+<text x="34" y="384" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">RunBudget and Models</text>
+<text x="34" y="408" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="500">Created by the runtime</text>
+<rect x="324" y="365" width="280" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="464.0" y="398" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Call budget + models A</text>
+<rect x="868" y="365" width="284" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="1010.0" y="398" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Call budget + models B</text>
+<text x="735" y="398" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="600">Fresh budget</text>
+<text x="34" y="452" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">Toolbox and catalog</text>
+<text x="34" y="476" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="500">Allowed inputs for this run</text>
+<rect x="324" y="433" width="280" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="464.0" y="466" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Tools + allowed files A</text>
+<rect x="868" y="433" width="284" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="1010.0" y="466" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Tools + allowed files B</text>
+<text x="735" y="466" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="600">Fresh catalog</text>
+<text x="34" y="520" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">WorkingMemory</text>
+<text x="34" y="544" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="500">Observations and events</text>
+<rect x="324" y="501" width="280" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="464.0" y="534" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Memory A</text>
+<rect x="868" y="501" width="284" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="1010.0" y="534" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Memory B</text>
+<text x="735" y="534" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="600">No automatic copy</text>
+<text x="34" y="588" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">Controller and graph</text>
+<text x="34" y="612" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="500">Constructed in solve()</text>
+<rect x="324" y="569" width="280" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="464.0" y="602" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Controller + graph A</text>
+<rect x="868" y="569" width="284" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="1010.0" y="602" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Controller + graph B</text>
+<text x="735" y="602" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="600">New instance</text>
+<text x="34" y="656" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">Code workspace</text>
+<text x="34" y="680" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="500">Only when used</text>
+<rect x="324" y="637" width="280" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="464.0" y="670" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Workspace A</text>
+<rect x="868" y="637" width="284" height="53" rx="7" fill="#E9F0FF" stroke="none" stroke-width="1.5"/>
+<text x="1010.0" y="670" fill="#2250AD" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Workspace B</text>
+<text x="735" y="670" fill="#41596E" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="600">Closed on exit</text>
+<text x="34" y="728" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">agent.last_run</text>
+<text x="34" y="752" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="17" font-weight="500">Latest recorded result</text>
+<rect x="324" y="709" width="280" height="53" rx="7" fill="#FFF1DB" stroke="none" stroke-width="1.5"/>
+<text x="464.0" y="742" fill="#924812" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Cleared at start</text>
+<rect x="609" y="709" width="253" height="53" rx="7" fill="#E2F4F0" stroke="none" stroke-width="1.5"/>
+<text x="735.5" y="742" fill="#00695F" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Points to run A</text>
+<rect x="868" y="709" width="284" height="53" rx="7" fill="#FFF1DB" stroke="none" stroke-width="1.5"/>
+<text x="1010.0" y="742" fill="#924812" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700">Cleared, then set to B</text>
+<rect x="34" y="794" width="1132" height="58" rx="10" fill="#E2F4F0" stroke="none" stroke-width="1.5"/>
+<text x="51" y="830" fill="#00695F" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="800">Within a call</text>
+<text x="244" y="830" fill="#112C43" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="19" font-weight="500">A coding delegate shares its parent’s memory, budget and toolbox. It has a separate controller.</text>
+<polyline points="34,893 1166,893" fill="none" stroke="#C7D4DF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="928" fill="#41596E" text-anchor="start" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="600">Bars show active use. Saved run records can retain observations and the store after a call ends.</text>
+</svg>
