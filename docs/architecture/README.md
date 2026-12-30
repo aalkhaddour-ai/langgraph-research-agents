@@ -20,7 +20,7 @@ Start with the graph to see the possible routes. Open the corresponding controll
 | Read or update run state | [LLMAgentState](../../gaia_agent/agents/llm/state.py) | [CodeAgentState](../../gaia_agent/agents/code/state.py) |
 | Give the model instructions | [prompts.py](../../gaia_agent/agents/llm/prompts.py) | [prompts.py](../../gaia_agent/agents/code/prompts.py) |
 
-See [updating local callers](workflow-migration.md#updating-local-callers) for imports, configuration names and older trace labels.
+Import `LLMAgent`, `CodeAgent` or `create_agent` from `gaia_agent`. See [run settings](../experiments.md#run-settings) for configuration and [names inside a trace](glossary.md#names-inside-a-trace) to match recorded roles to graph nodes.
 
 ## Follow state across one attempt
 

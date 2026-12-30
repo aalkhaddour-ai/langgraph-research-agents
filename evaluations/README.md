@@ -21,28 +21,20 @@ python -m evaluations score results/workflow-current
 
 Check the [decision handoff protocol](HANDOFF.md) alongside the original score. An older script can end after the calculation, before the next director decision. The [context study](CONTEXT.md) separately checks what the model can see.
 
-## Reproduce the baseline
+## Establish a local baseline
 
-Use Python 3.11 or later with the [repository dependencies](../README.md),
-FFmpeg, FFprobe, and the [pinned local Docker image](../docs/python-workspace.md#set-up-local-docker).
-Use a separate checkout of `de7a547`. That revision adds the evaluation code to the frozen agent. The baseline commit is `b3263e7b537bf25bb7ca0a890a63e694959230f4`. Its working
-implementation was frozen before adding the evaluation code. The commands
-below verify that the Python runtime source files still match that commit. The pinned digest will reject the current runtime by design.
+The [original protocol](PROTOCOL.md) identifies the runtime used in the
+first study. That build predates this repository. For a comparison here,
+keep the `results/workflow-current` recording above as your baseline.
+The recorder requires a fresh directory for each run.
 
-```sh
-python -m unittest discover -s tests
-python scripts/profile_workflow.py
+The [recorder](archive.py) saves the runtime digest in the baseline manifest.
+Pass it to a follow-up with `--expect-runtime` to catch accidental source
+changes before the first trial. See [follow-up experiments](#follow-up-experiments-and-comparisons) for the commands.
 
-runtime=d6894dc980743411c362c51f7139f73ce86410dfcfa9d506fd31c72b9e71ad13
-python -m evaluations record results/workflow-baseline --expect-runtime "$runtime"
-python -m evaluations score results/workflow-baseline
-```
-
-Choose new directories for collection. The baseline intentionally exits with
-status 1 at scoring because it has findings. Exit 0 means no failed or unstable
-trials. Exit 2 indicates invalid trial data in the result. A failed initialization,
-integrity error or incompatible comparison raises an exception. Check stderr
-and the report before treating an exit status as an evaluation result.
+Scoring exits with status 0 when all trials pass, 1 for failed or unstable
+trials and 2 for invalid trial data. Inspect the report and standard error
+before interpreting a nonzero exit status.
 
 Recording uses the real task interface, graphs, response parser, source checks,
 evidence stores, readers, image extraction, restricted Python execution and
@@ -73,7 +65,7 @@ these requests. Local timing includes Docker and media decoding.
 | Programs | 5 | Posted records, permutations, missing source, execution error and audit rejection |
 | Visual evidence | 18 | Presence, absence, obscured signal, first and last occurrence, scope and answer modes |
 
-The initial run used seeds 731 and 1480 with two repeats. Each agent completed
+The original study used seeds 731 and 1480 with two repeats. Each agent completed
 76 tasks and reached 80 predeclared checkpoints. Both passed 35 of the 39 designs.
 The four failures concern a whole-task measurement with an obscured instant.
 Three are failures of the proposed readiness rule at the Final handoff. One
@@ -88,13 +80,16 @@ per second. The separate sampling experiment below exercises automatic density.
 
 ## Follow-up experiments and comparisons
 
+Run the diagnostics on the same checkout as the local baseline. When you change the runtime, keep the suite fixed and compare with that baseline.
+
 ```sh
+runtime=$(python -c 'import json; print(json.load(open("results/workflow-current/manifest.json"))["runtime"])')
 python -m evaluations.diagnostics record results/follow-up --expect-runtime "$runtime"
 python -m evaluations.diagnostics inspect results/follow-up
 
 # After a future implementation change, keep the same evaluation code.
 python -m evaluations record results/workflow-next
-python -m evaluations score results/workflow-next --compare results/workflow-baseline
+python -m evaluations score results/workflow-next --compare results/workflow-current
 ```
 
 The diagnostics write `diagnostics.json` with outcomes and trace identifiers.

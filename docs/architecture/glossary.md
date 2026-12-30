@@ -137,7 +137,7 @@ Read the graph node, request role and tool operation separately. A single `direc
 
 New requests from both workflows use the same role names in code, receipts and traces. The director uses `director` to choose an action and `final_decision` for a tool-free selection. An API message with `role="assistant"` identifies the speaker. To identify the work being priced, read the receipt’s `model_role`. Older recordings may only have a raw `role` and cannot always distinguish those two calls. See [role settings](../experiments.md#role-settings).
 
-Older recordings use `assistant` or `control` for the director, `compiler` for the code writer, `execute` for the Python runner, `reviewer` for program review and `evaluator` for answer review. Historical `finalizer`, `submit` and `final_answer` nodes had different responsibilities depending on mode. See the [historical diagrams](README.md#five-historical-builders).
+Older recordings can use `assistant` or `control` for the director, `final_selection` for the final decision, `investigator` for delegated research, `compiler` for the code writer, `execute` for the Python runner, `reviewer` for program review and `evaluator` for answer review. Historical `finalizer`, `submit` and `final_answer` nodes had different responsibilities depending on mode. See the [historical diagrams](README.md#five-historical-builders).
 
 ## Tool reference
 

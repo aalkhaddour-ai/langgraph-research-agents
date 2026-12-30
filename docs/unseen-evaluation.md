@@ -1,6 +1,6 @@
 # GAIA evaluation and split policy
 
-See the [first frozen Luna results](unseen-eac0cb8.md) and the
+See the [first frozen Luna results](experiments/README.md#first-transfer-test) and the
 [final evaluation](review-log.md#021--course-regression-and-one-time-holdout).
 
 The 20 course questions are a regression set. The next 20 have already
@@ -28,33 +28,36 @@ predictions and cache cleanup. Only then can it read the corresponding
 reference column. The scorer sees the locked predictions and references.
 Report the cohorts separately. Keep misses, errors and outages visible.
 
-To inspect an already scored run offline, use the commands below. Each HTML
-file contains private questions, references, requests and tool results.
-
-```sh
-python scripts/trace_report.py results/final-low-7a0803f/course
-python scripts/trace_report.py results/final-low-7a0803f/reserved
-```
+If you have a sealed trial directory, run `python scripts/trace_report.py` with
+its path to inspect the results offline. Private trial directories are excluded
+from this repository. The report can contain questions, references, requests
+and tool results.
 
 ## Reproduce the Level 1 split
 
-The frozen agent tag is `gaia-frozen-eac0cb8`. Commit `6f0f11b` includes the
-evaluation scripts alongside those exact agents. For the original comparison,
-use that commit in a separate checkout with your private regression manifest
-and speech assets available at the paths below. Later agent changes should
-use a fresh trial directory. The [matched trial guide](matched-trials.md) covers Docker,
-FFmpeg, local speech and provider setup. Install the optional data dependencies
-and sign in to a Hugging Face account with access to
-[GAIA](https://huggingface.co/datasets/gaia-benchmark/GAIA).
+The [split protocol](gaia-level1-split.json) fixes the dataset revision and
+question IDs. You can recreate the split with the current agents. The original
+agent build and private inputs are outside this repository, so a new run tests
+the code in your checkout.
+
+Use the [matched trial guide](matched-trials.md) to prepare Docker, FFmpeg,
+local speech and providers. The example assumes you have an authorized course
+manifest at `results/head-to-head/inputs/questions.json`, a speech helper and
+access to [GAIA](https://huggingface.co/datasets/gaia-benchmark/GAIA).
+Choose a new trial directory for each recording.
 
 ```sh
 python -m pip install -r requirements-evaluation.txt
-git diff --exit-code gaia-frozen-eac0cb8 -- gaia_agent
-
-trial=results/unseen-reproduction
+trial=results/development-$(git rev-parse --short HEAD)
 python scripts/prepare_gaia.py prepare "$trial" \
   --regression results/head-to-head/inputs/questions.json
 ln -s ../head-to-head/speech "$trial/speech"
+```
+
+The next commands run a **paid live comparison**, seal the predictions and
+score them locally. Keep the same trial directory and code throughout.
+
+```sh
 python scripts/run_trials.py "$trial" gpt --gpt-model gpt-5.6-luna \
   --search-provider auto --trace-methods
 python scripts/prepare_gaia.py seal "$trial" --backend gpt
@@ -91,10 +94,11 @@ Use a previous sealed run with its original input and reference locks. This
 path does not contact the dataset host. It checks the original inputs, copies
 only the selected questions and attachments, then pins the new agent code.
 Sealing requires both agents to finish at the chosen setting before reading
-the previous references. The example uses low effort and Tavily.
+the previous references. Set `previous` to your sealed development run. The
+example uses low effort and Tavily and incurs live provider charges.
 
 ```sh
-previous=results/gaia-l1-unseen-eac0cb8
+previous="$trial"  # The sealed development run from the preceding example
 trial=results/dev-low-$(git rev-parse --short HEAD)
 python scripts/prepare_gaia.py repeat "$trial" --previous "$previous" --mode on
 git rev-parse HEAD > "$trial/revision"

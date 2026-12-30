@@ -61,7 +61,7 @@ settings = AgentConfig.resolve(
 
 Pass `settings=settings` to `create_agent`. A role can also be a model name or a mapping with `model`, `reasoning_effort`, `verbosity` and `max_output_tokens`. Later settings override only the options they specify. The final decision inherits the director's options first. An explicit output limit holds across retries. A low limit may truncate a program or use up the allowance on reasoning before an answer appears. Transcription accepts a speech model name only.
 
-Use the same role names for model settings, context budgets and request receipts. For example, `code_writer` selects the model that writes Python and its evidence allowance. A retired name such as `compiler` will fail validation before dispatch. The [migration guide](architecture/workflow-migration.md#updating-local-callers) lists the current names. Historical reports can still group older receipts by role.
+Use the same role names for model settings, context budgets and request receipts. For example, `code_writer` selects the model that writes Python and its evidence allowance. A retired name such as `compiler` will fail validation before dispatch. See [accepted model roles](../gaia_agent/config.py#L160) for configuration and [trace labels](architecture/glossary.md#names-inside-a-trace) for older receipts.
 
 ### Evidence context
 
@@ -90,22 +90,17 @@ The [offline context comparison](../evaluations/CONTEXT.md) measures which readi
 
 ## Comparing two local revisions
 
-`python -m scripts.workflow_comparison` prints the synthetic fixture matrix offline. It has four matched questions for LLM and Code on both revisions and one additional two-file question for both revised agents. Review mode uses low native reasoning. All 18 attempts share a private ledger. The money columns in the SQLite ledger use integer nanodollars. Divide `spent` by one billion for USD. Verify the pinned model, pricing, daily usage and checkout revisions before enabling any paid work.
+Use the [independent evaluation suite](../evaluations/README.md#establish-a-local-baseline) to record a local baseline and compare it with a later checkout. Keep the scenario matrix and scoring rules fixed. The suite uses synthetic inputs and scripted model replies. Use [matched live trials](matched-trials.md) to compare accuracy, latency and billed usage.
 
-The live comparison below was designed for a specific historical checkout that is absent from this repository. For a fresh experiment with the current source, use [Live runs](#live-runs).
-
-A live invocation of that historical comparison requires `--live --baseline PATH --project PATH --used-today N` with a clean pinned baseline checkout, the authorized configuration root and known earlier Madrid-day Tavily requests. A missing receipt leaves the full reservation outstanding and stops dispatch. Avoid restarting or deleting the ledger to bypass an interruption. Only a complete set of frozen predictions can be scored with `--report`. The smoke comparison exercises workflows and cannot establish benchmark accuracy.
-
-Read the metrics separately. `plans` counts planner requests, which include calls for missing context. `accepted_plans` counts complete plans and `replans` counts their replacements. Each assessment distinguishes evidence available in memory, the IDs that reached the evaluator and the subset cited. A reference answer can match even when a required search was skipped. The report flags that condition separately. Earlier checkpoints may lack those details.
+The [workflow comparison script](../scripts/workflow_comparison.py) also prints its example matrix offline with `python -m scripts.workflow_comparison`. Its live mode requires a historical checkout outside this repository.
 
 ## Live runs
 
 For the original 20 course questions with a local trace viewer and optional
 Langfuse upload, see [traced experiments](traced-experiments.md) and the
-[Luna and Mini results](course-a5ecd1b.md).
+[Luna and Mini results](experiments/README.md#luna-and-mini-on-the-course-set).
 
-For a fresh benchmark sample with a frozen agent and a separate holdout,
-follow the [unseen evaluation guide](unseen-evaluation.md).
+The [split guide](unseen-evaluation.md) explains how to repeat the development set. The 13 former holdout questions have already been scored. Use fresh inputs for a new transfer test.
 
 Set up [Docker](python-workspace.md) for Python execution. Local media processing
 uses FFmpeg and ffprobe. YouTube downloads can require Deno or Node.js.
@@ -131,7 +126,7 @@ search with optional Brave fallback. The comparison defaults to OpenAI search.
 
 For a separate process and empty store per attempt, see the [native GPT runner](native-gpt.md)
 and [matched GPT and Qwen trials](matched-trials.md). Both use prepared local inputs.
-The [historical scores](progress.md) came from earlier versions.
+See the [experiment record](experiments/README.md) for earlier results and their limitations.
 
 ## Expenses and diagnostics
 

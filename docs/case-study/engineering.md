@@ -8,6 +8,8 @@ The most useful finding was a failure. A program correctly summed every number i
 
 The [frozen course and holdout comparison](../review-log.md#021--course-regression-and-one-time-holdout) used **Luna with low reasoning and answer review**, frozen at `7a0803f`. Code matched 19 of 20 familiar questions and 10 of 13 previously reserved questions. LLM matched 14 and 9 respectively. The second comparison amounts to a one-question lead. These are local results with different reference sources. The current default is [Final](../review-log.md#022--default-answer-selection). The scores here describe the frozen Review configuration. No official benchmark result is claimed.
 
+Short revision labels identify the original experiments. The [experiment record](../experiments/README.md) preserves the measurements, and the [graph gallery](../architecture/README.md#five-historical-builders) includes the earlier diagrams. This checkout has its own Git history.
+
 ## 1. Start with one action at a time
 
 The [basic agent](../../gaia_agent/agents/basic/graph.py) preserves the teaching version. The model receives a question, asks for a tool or answers, and reads any tool result on its next turn. LangGraph stores messages and routes control. The graph below comes from the current builder. The original course exercise predates the first recoverable Git snapshot.
@@ -46,7 +48,7 @@ The LLM agent can also use Python. Its `code_delegate` enters the Code graph at 
 
 An early Qwen run matched all 20 course references with curated inputs, including previous observations and task-specific joins. In another experiment the best GPT result with fresh stores and common tools was 12/20. Subsequent tuned Mini runs reached 20/20 on the familiar set, with specialized readers and answer corrections. In one, 17 were supported and three were best efforts. Those experiments changed the evidence and the application as well as the model.
 
-At `59e980d` the project removed the question-specific solvers and routing rules. The [general baseline](../baseline-59e980d.md) recorded 11/20 for each Mini low-reasoning agent. The drop made a shortcut visible. It also created a useful engineering baseline. A reusable fix must still work when the inputs, labels, domain and correct answer change.
+At `59e980d` the project removed the question-specific solvers and routing rules. The [general baseline](../experiments/README.md#general-baseline) recorded 11/20 for each Mini low-reasoning agent. The drop made a shortcut visible. It also created a useful engineering baseline. A reusable fix must still work when the inputs, labels, domain and correct answer change.
 
 | Stage | What was available | Local matches | What it establishes |
 |---|---|---:|---|
@@ -55,7 +57,7 @@ At `59e980d` the project removed the question-specific solvers and routing rules
 | Tuned Mini | Specialized readers and routing | 20/20 | Familiar cases could be solved |
 | General Mini low | Targeted paths removed | 11/20 each | Baseline after cleanup |
 
-These are separate experiments. The table cannot isolate a single change. See the [earlier run log](../progress.md) for conditions and the [experiment index](../experiments/README.md) for comparison boundaries.
+These are separate experiments. The table cannot isolate a single change. See the [early trials](../experiments/README.md#early-trials) for conditions and the [scoring notes](../experiments/README.md#what-a-comparison-means) for comparison limits.
 
 ## 4. Specify what a plan must accomplish
 
